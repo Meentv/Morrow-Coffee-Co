@@ -1,6 +1,9 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
+import { Link } from "react-router-dom";
+
 import { ProductImage } from "./ProductImage";
+import { FavouriteButton } from "@/features/favourites/components/FavouriteButton";
 import { useAddedFeedback } from "../hooks/useAddedFeedback";
 import { useCartStore } from "@/features/cart/store/cart.store";
 import { toast } from "@/components/feedback/toast.store";
@@ -55,38 +58,49 @@ export function MenuCard({
       aria-labelledby={`item-${item.id}-name`}
     >
       <div className="relative">
-        <ProductImage
-          src={item.image}
-          alt={item.alt}
-          width={item.width}
-          height={item.height}
-          className="aspect-[4/3] w-full"
-          imgClassName="group-hover:scale-[1.06] duration-[600ms] ease-brand motion-reduce:transform-none"
-          // First four cards are above the fold on the menu page.
-          priority={index < 2 && layout === "list"}
-          sizes={
-            layout === "list"
-              ? "(max-width: 640px) 92vw, (max-width: 1060px) 46vw, 44vw"
-              : "(max-width: 640px) 92vw, (max-width: 1060px) 46vw, 23vw"
-          }
+        {/* The photo and badges live inside the detail link; the heart sits
+            outside it — a button inside a link would be nested controls. */}
+        <Link to={`/menu/${item.id}`} className="block" aria-labelledby={`item-${item.id}-name`}>
+          <ProductImage
+            src={item.image}
+            alt={item.alt}
+            width={item.width}
+            height={item.height}
+            className="aspect-[4/3] w-full"
+            imgClassName="group-hover:scale-[1.06] duration-[600ms] ease-brand motion-reduce:transform-none"
+            // First four cards are above the fold on the menu page.
+            priority={index < 2 && layout === "list"}
+            sizes={
+              layout === "list"
+                ? "(max-width: 640px) 92vw, (max-width: 1060px) 46vw, 44vw"
+                : "(max-width: 640px) 92vw, (max-width: 1060px) 46vw, 23vw"
+            }
+          />
+
+          {item.badge ? (
+            <span className="absolute top-[11px] left-[11px] rounded-full bg-cream/94 px-[11px] py-[5px] text-[10px] font-bold tracking-[0.08em] text-espresso uppercase backdrop-blur-sm">
+              {item.badge}
+            </span>
+          ) : null}
+
+          {/* Honest flag for the two cards whose only available photo is the wrong
+              product. Visible in the UI rather than hidden — see docs/IMAGE_AUDIT.md. */}
+          {item.imageMismatch ? (
+            <span
+              className="absolute right-[11px] bottom-[11px] rounded-full border border-dashed border-cream/60 bg-white/92 px-2.5 py-1 text-[9.5px] font-bold tracking-[0.08em] text-espresso uppercase backdrop-blur-sm"
+              title="The photo for this item does not match the product yet — a correct photo has been requested."
+            >
+              photo pending
+            </span>
+          ) : null}
+        </Link>
+
+        <FavouriteButton
+          id={item.id}
+          name={item.name}
+          size="sm"
+          className="absolute top-[11px] right-[11px]"
         />
-
-        {item.badge ? (
-          <span className="absolute top-[11px] left-[11px] rounded-full bg-cream/94 px-[11px] py-[5px] text-[10px] font-bold tracking-[0.08em] text-espresso uppercase backdrop-blur-sm">
-            {item.badge}
-          </span>
-        ) : null}
-
-        {/* Honest flag for the two cards whose only available photo is the wrong
-            product. Visible in the UI rather than hidden — see docs/IMAGE_AUDIT.md. */}
-        {item.imageMismatch ? (
-          <span
-            className="absolute right-[11px] bottom-[11px] rounded-full border border-dashed border-cream/60 bg-white/92 px-2.5 py-1 text-[9.5px] font-bold tracking-[0.08em] text-espresso uppercase backdrop-blur-sm"
-            title="The photo for this item does not match the product yet — a correct photo has been requested."
-          >
-            photo pending
-          </span>
-        ) : null}
       </div>
 
       <div className="flex flex-1 flex-col p-[18px] pt-[18px] pb-4">
@@ -97,7 +111,9 @@ export function MenuCard({
           id={`item-${item.id}-name`}
           className="mt-2 mb-[7px] text-[19px] leading-tight tracking-[-0.04em]"
         >
-          {item.name}
+          <Link to={`/menu/${item.id}`} className="transition-colors group-hover:text-gold-ink">
+            {item.name}
+          </Link>
         </h3>
         <p className="flex-1 text-[13px] leading-[1.65] text-muted-strong">{item.description}</p>
 

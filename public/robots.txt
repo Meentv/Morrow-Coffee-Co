@@ -1,0 +1,3 @@
+# Morrow Coffee Co. — static site
+User-agent: *
+Allow: /

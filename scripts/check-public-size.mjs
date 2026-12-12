@@ -6,10 +6,9 @@
  * anything placed there is deployed AND downloadable at a predictable URL even
  * if no code references it. That already happened once — a 22.8 MB video master
  * sat in `public/images/` and shipped on every build while the site actually
- * served the ~1 MB encodes from `public/media/`.
+ * served the ~1 MB encodes beside it.
  *
- * Masters belong in `assets/source/`, which is never published. See
- * docs/VIDEO_SETUP.md.
+ * Masters belong in `assets/source/`, which is never published.
  *
  * Runs as part of `npm run build`, so the regression cannot reach production.
  */
@@ -21,13 +20,12 @@ const PUBLIC_DIR = "public";
 const LIMIT_BYTES = 1.5 * 1024 * 1024;
 
 /**
- * Deliberately large, and reviewed.
+ * Deliberately large, and reviewed — currently empty.
  *
- * The hero video is the one asset legitimately over the limit: 24s of 736px
- * footage cannot get under 1.5 MB without looking visibly compressed, and the
- * source is only 736px wide so there is no larger rung to lean on.
+ * (The hero video encodes used to live here. The hero is a real-time3D
+ * scene now, so there is nothing over the limit left to allow.)
  */
-const ALLOWED = new Set(["media/hero-736.mp4"]);
+const ALLOWED = new Set([]);
 
 function walk(dir) {
   const out = [];

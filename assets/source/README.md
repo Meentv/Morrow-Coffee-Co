@@ -6,12 +6,12 @@ kept there would be deployed and downloadable even though nothing references it.
 That is not hypothetical — it happened, and `scripts/check-public-size.mjs` now
 fails the build if it happens again.
 
-- `873909502718799330.mov` — the **current** hero footage master (2.55 MB,
-  736×414, 25.65 s). The web versions in `public/media/` are derived from it.
-  See `docs/VIDEO_SETUP.md` for the exact `ffmpeg` pipeline.
+- `873909502718799330.mov` — the hero footage master supplied by the business
+  (2.55 MB, 736×414, 25.65 s). It powered the old video hero; the site's hero
+  is a real-time3D scene now, so nothing is encoded from it. Kept as the
+  original supplied asset — never published, never referenced by the build.
 
 > The previous 1664×1248 master has been removed from the repo; it is no longer
 > referenced by any encode.
 
-If you re-export the footage, drop the new master here and re-run the pipeline.
-Do not put masters in `public/`.
+If the video hero ever returns, drop new masters here — never in `public/`.

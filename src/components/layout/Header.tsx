@@ -8,6 +8,7 @@ import { MobileNav } from "@/components/navigation/MobileNav";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { NAV_LINKS } from "@/lib/constants";
+import { useSearchStore } from "@/features/search/search.store";
 import { cn } from "@/lib/utils";
 
 const MOBILE_NAV_ID = "mobile-navigation";
@@ -17,8 +18,9 @@ const MOBILE_NAV_ID = "mobile-navigation";
  * Desktop shows inline links; below 900px the disclosure panel takes over,
  * matching the original breakpoint.
  */
-export function Header() {
+export function Header({ inert = false }: { inert?: boolean } = {}) {
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const openSearch = useSearchStore((state) => state.openSearch);
   const location = useLocation();
   const reduceMotion = useReducedMotion();
 
@@ -49,7 +51,7 @@ export function Header() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-60 border-b border-line-soft glass-light">
+    <header inert={inert} className="sticky top-0 z-60 border-b border-line-soft glass-light">
       <div className="relative">
         <Container className="flex h-[var(--header-h)] items-center justify-between gap-6">
           <Brand />
@@ -87,6 +89,14 @@ export function Header() {
             >
               Order now
             </Button>
+            <button
+              type="button"
+              onClick={openSearch}
+              aria-label="Open smart search (Control or Command K)"
+              className="grid size-10 place-items-center rounded-full border border-line bg-white text-[16px] text-espresso transition-colors hover:border-gold"
+            >
+              <span aria-hidden="true">⌕</span>
+            </button>
             <CartButton onNavigate={closeMobile} />
             <button
               ref={toggleRef}

@@ -64,10 +64,10 @@ function renderCart() {
         <div class="cart-line-right">
           <span>${money(item.price * item.qty)}</span>
           <button class="cart-remove" data-remove-index="${idx}" aria-label="Remove ${escapeHtml(
-          item.name
-        )}" title="Remove">×</button>
+            item.name,
+          )}" title="Remove">×</button>
         </div>
-      </div>`
+      </div>`,
       )
       .join("");
   });
@@ -132,7 +132,7 @@ function initMobileNav() {
       links.classList.remove("open");
       toggle.setAttribute("aria-expanded", "false");
       toggle.textContent = "☰";
-    })
+    }),
   );
 }
 
@@ -219,9 +219,7 @@ function initFaq() {
     btn.addEventListener("click", () => {
       const item = btn.closest(".faq-item");
       const wasOpen = item.classList.contains("open");
-      document
-        .querySelectorAll(".faq-item.open")
-        .forEach((open) => open.classList.remove("open"));
+      document.querySelectorAll(".faq-item.open").forEach((open) => open.classList.remove("open"));
       if (!wasOpen) item.classList.add("open");
     });
   });
@@ -243,7 +241,7 @@ function initCheckout() {
 /* ---------- Scroll reveal ---------- */
 function initReveal() {
   const targets = document.querySelectorAll(
-    ".menu-card, .quote, .service-card, .story-image, .chef-feature, .chef-side, .gallery figure, .cta-card"
+    ".menu-card, .quote, .service-card, .story-image, .chef-feature, .chef-side, .gallery figure, .cta-card",
   );
   targets.forEach((el) => el.classList.add("reveal"));
 
@@ -261,7 +259,7 @@ function initReveal() {
         }
       });
     },
-    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
   );
 
   targets.forEach((el) => io.observe(el));
