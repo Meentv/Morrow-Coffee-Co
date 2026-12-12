@@ -11,23 +11,31 @@ byte-for-byte in [`legacy/vanilla/`](./legacy/vanilla) for reference.
 
 ## 1. Project overview
 
-|                     |                                                                                                                        |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| **Brand**           | Morrow Coffee Co. — coffee · food · good company                                                                       |
-| **Pages**           | 5 (Home, Menu, Kitchen, Order, Enquire) + 404                                                                          |
-| **Design language** | Warm editorial: espresso brown, cream, muted gold, Inter + Fraunces italic                                             |
-| **Status**          | Front-end complete. Form submissions run against a **mock service layer** (demo mode) until a backend URL is supplied. |
-| **Live site**       | _placeholder — not yet deployed_                                                                                       |
+|                     |                                                                                                                                 |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Brand**           | Morrow Coffee Co. — coffee · food · good company                                                                                |
+| **Pages**           | 13 routes: Home, Menu (+ item detail), Shop (+ bean detail), Journal (+ article), Kitchen, Order, Contact, Privacy, Terms + 404 |
+| **Design language** | Warm editorial: espresso brown, cream, muted gold, Inter + Fraunces italic                                                      |
+| **Status**          | Front-end complete. Form submissions run against a **mock service layer** (demo mode) until a backend URL is supplied.          |
+| **Live site**       | _placeholder — not yet deployed_                                                                                                |
 
 ### What it does
 
+- **Act I entrance** — every entry plays the wordmark/bean/cup entrance with a
+  visible skip; reduced-motion gets a static card (see `docs/RITUAL_3D.md`)
+- **Act II hero** — a real-time 3D coffee built in eight stages: auto-play,
+  then scroll-scrubbed, no scroll hijack, honest photo fallback
 - **Shop** — retail coffee. 6 coffees, 3 bag sizes, 5 grind options, live per-100g pricing
-- **Menu** — 12 café products in 4 categories, live search, `?cat=` deep links, featured grid
+- **Menu** — 12 verified products in 4 categories, live search, `?cat=` deep links,
+  detail pages, plus a clearly-labelled **concept menu** (8 proposals, no prices,
+  never orderable — see `docs/MENU_PROPOSALS.md`)
+- **Journal** — index + article routes with original brewing notes
+- **Smart Search** — ⌘K/Ctrl+K over menu, concepts, coffees, journal and pages
+- **Favourites & Your Next Cup** — local-only saves; a 3-question quiz over verified products only
 - **Cart** — one persistent basket for drinks, food _and_ beans; integer-cent maths, cross-tab sync
-- **Order** — checkout with pickup/delivery rules and a validated submission payload
+- **Order** — checkout with pickup/delivery rules and a validated submission payload (no payments)
 - **Kitchen** — private-chef enquiry (coffee bar, breakfast table, full evening)
 - **Enquire** — contact form, visit details, FAQ accordion
-- **Hero** — the supplied coffee-journey film, re-cut to loop seamlessly, 22.8 MB → 0.98 MB on mobile
 - **Email** — every form really sends, via EmailJS, with a `reply_to` that reaches the customer
 - **Newsletter** — validated subscription with loading/success/error states
 
@@ -134,10 +142,16 @@ legacy/vanilla/           the untouched original site
 
 | Area       | Detail                                                                                                                                                                                                                                             |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Routing    | 6 routes + 404, all lazy-loaded via `React.lazy` + `Suspense`                                                                                                                                                                                      |
+| Routing    | 13 routes + 404, all lazy-loaded via `React.lazy` + `Suspense` (incl. `/menu/:id`, `/shop/:slug`, `/journal/:slug`, `/privacy`, `/terms`)                                                                                                          |
 | Shop       | 6 coffees × 3 bag sizes × 5 grinds; variant price + price-per-100g computed from integer cents; roast filter with `aria-pressed`; variant identity in the basket id so the same bean at two grinds is two lines                                    |
 | Email      | EmailJS transport, one template for all five forms, `reply_to` wired from each form, rate-limit and misconfiguration surfaced distinctly, never a fake success                                                                                     |
-| Menu       | Typed data, category filter (`aria-pressed`), search over name/description/category, `?cat=` and `?q=` URL state, empty state with reset, result counter, `/` keyboard shortcut for search                                                         |
+| Menu       | Typed data with a **verified/proposed truth split** (proposals carry `priceCents: null` and cannot reach the cart), category filter (`aria-pressed`), search over name/description/category, `?cat=`/`?q=` URL state, detail pages, concept sheets |
+| Ritual     | Act I entrance (plays every entry, visible skip, persisted preference) + Act II eight-stage 3D hero (auto-play → scroll scrub, stage rail skip, still-photo fallback) — `docs/RITUAL_3D.md`                                                        |
+| Concepts   | 8 proposed drinks grouped by family behind an explicit notice; PROPOSED stamp on every photo; "Price on approval"; seasonal family gated by one data switch                                                                                        |
+| Search     | Smart Search dialog (⌘K / Ctrl+K), indexes the same data files the pages render, concepts labelled as proposals, hotkey silent while the entrance owns the page                                                                                    |
+| Favourites | Local-only hearts on menu cards, "Saved" filter pill, sanitised localStorage persistence (no accounts, nothing leaves the device)                                                                                                                  |
+| Quiz       | "Your Next Cup" — 3 questions scored from menu facts over verified drinks only; honest answer for "something without coffee"                                                                                                                       |
+| Journal    | 4 original brewing notes, index + article routes, drop-cap typography, related-product links that only render when the product exists                                                                                                              |
 | Cart       | Add/remove/increment/decrement, integer cents, `localStorage` persistence under the **original** `morrow-cart` key with legacy migration, cross-tab sync, 99-per-line / 50-line caps                                                               |
 | Order      | Empty-cart block, delivery-address rule, full line-item payload (ids, quantities, unit + line totals, currency), double-submit guard, basket cleared only on success                                                                               |
 | Kitchen    | 5-field private-chef enquiry, email-or-phone union validation                                                                                                                                                                                      |
@@ -145,7 +159,6 @@ legacy/vanilla/           the untouched original site
 | FAQ        | `aria-expanded`/`aria-controls`, measured-height animation, keyboard operable                                                                                                                                                                      |
 | Newsletter | Zod email validation, loading/success/error, honest demo notice                                                                                                                                                                                    |
 | Toasts     | success/error/info, deduped, capped stack, auto-dismiss, dismiss button, single `aria-live="polite"` region                                                                                                                                        |
-| Hero video | Seamless 6.88 s loop built by crossfading the source's tail into its head; H.264 + VP9 resolution ladder so phones fetch 0.98 MB rather than 3.4 MB; poster-only for reduced-motion, data-saver and 2 g connections; pauses when the tab is hidden |
 | Footer     | Gooey bubble animation via SVG `feGaussianBlur` + `feColorMatrix` (no JS animation loop), oversized display headline, real newsletter form, four-column directory, and a WCAG 2.2.2 Pause/Play control that defaults to the OS motion preference   |
 | Glass      | Three tokenised surfaces (`glass`, `glass-light`, `glass-dark`) reserved for floating UI and panels over photography, each with a solid `@supports` fallback so contrast never depends on `backdrop-filter`                                        |
 | Forms      | Floating-label fields with a persistent real `<label>`, 48px touch targets, 16px mobile text, inline errors with icons, segmented radio groups, `aria-invalid` + `role="alert"`                                                                    |
@@ -236,24 +249,21 @@ netlify deploy --build --prod     # production
 `/index.html`, otherwise deep links (`/menu?cat=coffee`) 404 on refresh.
 Set the env vars in the platform's dashboard, not in a committed file.
 
-## 12. Photography and the removed 3D layer
+## 12. Photography & the ritual 3D layer
 
-**The 3D layer has been removed.** The homepage hero previously layered an
-interactive Three.js cup over the photograph, with a procedural croissant
-preview on featured menu cards. It was removed on request: it was the heaviest
-part of the app (a separate **940 kB / 252 kB gzip** chunk) and it competed with
-the real hero photography rather than complementing it.
+**Photography** is documented file-by-file in
+[`docs/IMAGE_AUDIT.md`](./docs/IMAGE_AUDIT.md): 20 supplied photographs cropped
+into 23 delivered files, plus 9 **AI-generated** images (8 concept photos and
+First Light's iced coffee) that are disclosed there and flagged for replacement
+with real photography if the owner prefers.
 
-What that removed, concretely:
-
-- `three`, `@react-three/fiber`, `@react-three/drei`, `@types/three` — four
-  dependencies and their transitive tree.
-- `src/features/three/**` — the scenes, models, WebGL detection and pointer hook.
-- The "view in 3D" trigger on featured cards, and `public/models/`.
-
-The 6 route chunks and the eager payload were unaffected (167.6 kB gzip before
-and after); the win is that the 3D graph no longer exists at all. Photography is
-unchanged and documented in [`docs/IMAGE_AUDIT.md`](./docs/IMAGE_AUDIT.md).
+**The 3D layer is back — as the ritual.** An earlier iteration removed a
+decorative Three.js cup; the redesign reintroduces three.js for a purpose the
+photograph cannot serve: the entrance and the eight-stage coffee build
+(`src/features/ritual/`). It is strictly lazy — three.js lives in its own
+chunk (≈937 kB / 252 kB gzip) that is only fetched when a canvas actually
+mounts, jsdom never evaluates it, and reduced-motion/no-WebGL visitors get the
+photo hero instead. Details and tuning knobs: [`docs/RITUAL_3D.md`](./docs/RITUAL_3D.md).
 
 ## 13. Licensing
 
@@ -267,7 +277,8 @@ unchanged and documented in [`docs/IMAGE_AUDIT.md`](./docs/IMAGE_AUDIT.md).
   [`docs/IMAGE_AUDIT.md`](./docs/IMAGE_AUDIT.md). **9 of the 20 source frames
   carry a visible stock-site watermark** and should be replaced with licensed or
   original photography before launch.
-- **3D**: removed. No 3D assets, models or licences remain in the project.
+- **3D**: three.js (MIT) and @react-three/fiber (MIT); all geometry/textures
+  are hand-built in code — no third-party models or assets.
 
 ## 14. Important architectural decisions
 
@@ -282,11 +293,14 @@ unchanged and documented in [`docs/IMAGE_AUDIT.md`](./docs/IMAGE_AUDIT.md).
    Demo vs live is decided inside that module, and the result is tagged
    `mode: "demo" | "live"` so the UI can be honest instead of promising an order
    reached a kitchen.
-4. **The 3D layer was removed rather than optimised.** It was the single largest
-   dependency in the project and it duplicated what the hero photograph already
-   showed. Deleting it removed four packages and a 940 kB chunk outright. The
-   page chunks and eager payload were unchanged — the win is maintenance surface
-   and total bytes, not first-paint.
+4. **Verified vs proposed is enforced by types, not by convention.**
+   `MenuItem` requires integer cents and `status: "verified"`; `ProposedItem`
+   forces `priceCents: null` and `status: "proposed"`. The cart accepts only
+   `Purchasable`, so a concept _cannot_ be added even by mistake, and
+   `truthSplit.test.ts` fails the build if someone activates one in place.
+   The entrance/hero 3D follows the same discipline: one timeline module owns
+   every keyframe, scenes only read it, and three.js never enters the eager
+   bundle.
 5. **URL is the state for menu filtering.** `?cat=` / `?q=` means deep links,
    refreshes, shares and the back button all work for free.
 6. **Demo mode is never dressed up as success.** Success panels state "Demo
@@ -308,8 +322,15 @@ See the delivery report for the full list. In short:
   product ("Vanilla Cloud" is a matcha drink, "Burnt Honey Cake" is a pastry
   tray). Both are flagged in the UI with a "photo pending" badge and listed for
   replacement in `docs/IMAGE_AUDIT.md` rather than silently re-captioned.
-- **Forms submit to a mock.** No email, CRM or kitchen printer is connected.
-- **No E2E run** in this environment (no browser available).
+- **Forms submit to a mock.** No email, CRM or kitchen printer is connected;
+  the UI says so honestly (demo-mode receipts).
+- **No E2E run and no screenshots** in this environment (no browser binary;
+  Playwright's CDN is outside the sandbox allowlist). The spec was
+  hand-reconciled with the new DOM and must run in CI before merge.
+- **No visual/device QA** — the responsive work is code-level only; a real
+  browser pass is still pending.
+- **9 AI-generated concept/product images** (disclosed in `IMAGE_AUDIT.md`)
+  stand in for photography that doesn't exist yet.
 - **No Lighthouse measurement** — targets were not verified.
 - **SPA SEO**: titles/OG are set at runtime, so crawlers that don't run JS see the
   static defaults in `index.html`. Add prerendering if per-route SEO matters.
@@ -323,12 +344,18 @@ See the delivery report for the full list. In short:
 - [`docs/MIGRATION.md`](./docs/MIGRATION.md) — page/section/component mapping, every
   original interaction, all 26 documented changes and bug fixes, and the token
   translation table.
-- [`docs/VIDEO_SETUP.md`](./docs/VIDEO_SETUP.md) — the hero encode: why the source
-  wasn't web-ready, how the loop seam was closed, the exact `ffmpeg` commands,
-  and the honest limits of a 1664-wide master.
+- [`docs/REDESIGN_REPORT.md`](./docs/REDESIGN_REPORT.md) — the full redesign
+  delivery: creative/product/engineering/verification reports and the approval
+  gates.
+- [`docs/RITUAL_3D.md`](./docs/RITUAL_3D.md) — the entrance + scroll-built hero:
+  contracts, file map, tuning knobs, verification.
+- [`docs/MENU_PROPOSALS.md`](./docs/MENU_PROPOSALS.md) — the 8 concepts and the
+  exact checklist for activating (or rejecting) them.
+- [`docs/OWNER_APPROVALS.md`](./docs/OWNER_APPROVALS.md) — everything that needs
+  the owner's sign-off before merge, deploy or publication.
 - [`docs/EMAIL_SETUP.md`](./docs/EMAIL_SETUP.md) — connecting real email in 5 minutes,
   including the template body and every variable it receives.
-- [`docs/IMAGE_AUDIT.md`](./docs/IMAGE_AUDIT.md) — the 23 delivered files with true
+- [`docs/IMAGE_AUDIT.md`](./docs/IMAGE_AUDIT.md) — the delivered files with true
   dimensions and weights, which upload each one came from, the watermark
   disclosure, the crop decisions, and the replacement list.
 - [`legacy/vanilla/`](./legacy/vanilla) — the original site, untouched.

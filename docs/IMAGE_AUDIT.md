@@ -211,3 +211,31 @@ convert public/images/honey-oat-latte.jpg -quality 78 \
 ```
 
 Keep JPEG quality ≈82 and WebP ≈78; that pair lands every file well under 200 KB.
+
+---
+
+## 8. AI-generated images (redesign additions)
+
+The redesign added nine photographs that **do not come from the owner's
+supplied set**. They were generated for this branch and are disclosed here so
+no one mistakes them for product photography:
+
+| File                                         | Used by                     | Why it exists                                                                                                             | Status                                                    |
+| -------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `concepts/daybreak-latte.jpg` (+webp)        | proposed concept            | no photo exists for an unapproved drink                                                                                   | AI-generated — replace if real photography arrives        |
+| `concepts/velvet-mocha.jpg` (+webp)          | proposed concept            | same                                                                                                                      | AI-generated                                              |
+| `concepts/amber-americano.jpg` (+webp)       | proposed concept            | same                                                                                                                      | AI-generated                                              |
+| `concepts/slow-affogato.jpg` (+webp)         | proposed concept            | same                                                                                                                      | AI-generated                                              |
+| `concepts/spiced-pear-cold-brew.jpg` (+webp) | proposed concept (seasonal) | same                                                                                                                      | AI-generated                                              |
+| `concepts/toasted-sesame-latte.jpg` (+webp)  | proposed concept (seasonal) | same                                                                                                                      | AI-generated                                              |
+| `concepts/mint-honey-iced-tea.jpg` (+webp)   | proposed concept            | same                                                                                                                      | AI-generated                                              |
+| `concepts/house-chai-latte.jpg` (+webp)      | proposed concept            | same                                                                                                                      | AI-generated                                              |
+| `iced-coffee.jpg` (+webp)                    | `beans.first-light`         | the file the data referenced never existed (the supplied iced-coffee frame had been delivered as the two cold-brew crops) | AI-generated to match the existing alt text — replaceable |
+
+All are ~1200×896 (4:3), JPEG ≤180 KB with a WebP derivative at quality 80
+(the WebP sibling matters: `ProductImage` derives a `<source type="image/webp">`
+for every `.jpg`, and a missing sibling breaks the image in modern browsers).
+
+**Owner decision pending:** accept these as concept art (they are labelled as
+concepts on the page) or supply real photography — see
+`docs/OWNER_APPROVALS.md` item 9.
