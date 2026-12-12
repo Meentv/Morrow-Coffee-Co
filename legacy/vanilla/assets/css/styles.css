@@ -169,8 +169,12 @@ section {
   font-weight: 600;
   letter-spacing: -0.01em;
   cursor: pointer;
-  transition: transform 0.25s var(--ease), background 0.25s ease, color 0.25s ease,
-    border-color 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s var(--ease),
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
   white-space: nowrap;
 }
 
@@ -207,7 +211,9 @@ section {
   font-size: 15px;
   border-bottom: 1px solid var(--line);
   padding-bottom: 3px;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .text-link:hover {
@@ -273,7 +279,9 @@ section {
   color: var(--muted);
   padding: 6px 0;
   border-bottom: 1.5px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .nav-links a:hover {
@@ -307,7 +315,9 @@ section {
   background: var(--white);
   font-size: 15px;
   cursor: pointer;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .cart-wrap:hover .nav-icon {
@@ -544,7 +554,10 @@ section {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s var(--ease), box-shadow 0.3s ease, border-color 0.3s ease;
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .menu-card:hover {
@@ -636,7 +649,10 @@ section {
   font-weight: 500;
   line-height: 1;
   cursor: pointer;
-  transition: background 0.25s ease, transform 0.25s var(--ease), color 0.25s ease;
+  transition:
+    background 0.25s ease,
+    transform 0.25s var(--ease),
+    color 0.25s ease;
 }
 
 .add-button:hover {
@@ -825,7 +841,9 @@ section {
   border: 1px solid var(--line);
   border-radius: var(--r);
   padding: 27px 26px;
-  transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s ease;
 }
 
 .quote:hover {
@@ -976,7 +994,8 @@ section {
 /* ---------- Page hero (inner pages) ---------- */
 .page-hero {
   padding: clamp(52px, 7vw, 88px) 0 clamp(40px, 5vw, 64px);
-  background: radial-gradient(ellipse 90% 120% at 80% -20%, rgba(201, 138, 69, 0.16), transparent 60%),
+  background:
+    radial-gradient(ellipse 90% 120% at 80% -20%, rgba(201, 138, 69, 0.16), transparent 60%),
     var(--cream);
   border-bottom: 1px solid var(--line-soft);
 }
@@ -1019,7 +1038,10 @@ section {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .filter:hover {
@@ -1137,7 +1159,9 @@ section {
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
 .cart-remove:hover {
@@ -1176,7 +1200,9 @@ section {
   border: 1px solid var(--line);
   border-radius: var(--r);
   padding: clamp(24px, 3vw, 32px);
-  transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s ease;
 }
 
 .service-card:hover {
@@ -1296,7 +1322,10 @@ section {
   font-family: inherit;
   font-size: 14px;
   outline: 0;
-  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .field input::placeholder,
@@ -1374,7 +1403,9 @@ section {
   font-size: 14px;
   line-height: 1.75;
   color: var(--muted);
-  transition: max-height 0.4s var(--ease), padding 0.4s var(--ease);
+  transition:
+    max-height 0.4s var(--ease),
+    padding 0.4s var(--ease);
 }
 
 .faq-item.open .faq-answer {
@@ -1399,7 +1430,9 @@ section {
   font-weight: 600;
   letter-spacing: -0.01em;
   box-shadow: var(--shadow);
-  transition: opacity 0.3s ease, transform 0.3s var(--ease);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s var(--ease);
   max-width: calc(100vw - 40px);
   text-align: center;
 }
@@ -1472,7 +1505,9 @@ section {
 .reveal {
   opacity: 0;
   transform: translateY(26px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease);
 }
 
 .reveal.in {

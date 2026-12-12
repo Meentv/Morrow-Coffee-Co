@@ -3,11 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import { useSearchStore } from "./search.store";
-import {
-  defaultSuggestions,
-  searchIndex,
-  type SearchEntry,
-} from "./searchIndex";
+import { defaultSuggestions, searchIndex, type SearchEntry } from "./searchIndex";
 import { cn } from "@/lib/utils";
 
 /**
@@ -66,7 +62,8 @@ export function SearchDialog() {
   useEffect(() => {
     if (!open) return;
 
-    openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    openerRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const panel = panelRef.current;
     const input = panel?.querySelector<HTMLInputElement>("#smart-search-input");
     input?.focus({ preventScroll: true });
@@ -85,7 +82,9 @@ export function SearchDialog() {
       const panel = panelRef.current;
       if (!panel) return;
       const focusables = Array.from(
-        panel.querySelectorAll<HTMLElement>('a[href], button, input, [tabindex]:not([tabindex="-1"])'),
+        panel.querySelectorAll<HTMLElement>(
+          'a[href], button, input, [tabindex]:not([tabindex="-1"])',
+        ),
       );
       if (focusables.length === 0) return;
       const first = focusables[0];
@@ -162,8 +161,7 @@ function SearchResult({
             list?.querySelectorAll<HTMLElement>("[data-search-result]") ?? [],
           );
           const index = links.indexOf(event.currentTarget);
-          const target =
-            event.key === "ArrowDown" ? links[index + 1] : links[index - 1];
+          const target = event.key === "ArrowDown" ? links[index + 1] : links[index - 1];
           if (target) {
             target.focus();
           } else {
@@ -193,7 +191,15 @@ function SearchResult({
                   : "border border-line text-muted-strong",
         )}
       >
-        {entry.kind === "menu" ? "M" : entry.kind === "concept" ? "?" : entry.kind === "coffee" ? "B" : entry.kind === "journal" ? "J" : "·"}
+        {entry.kind === "menu"
+          ? "M"
+          : entry.kind === "concept"
+            ? "?"
+            : entry.kind === "coffee"
+              ? "B"
+              : entry.kind === "journal"
+                ? "J"
+                : "·"}
       </span>
 
       <span className="min-w-0 flex-1">
@@ -211,7 +217,6 @@ function SearchResult({
     </Link>
   );
 }
-
 
 /**
  * The panel body — input, results, hints.
@@ -249,9 +254,7 @@ function SearchPanel({ onNavigate }: { onNavigate: () => void }) {
           onKeyDown={(event) => {
             if (event.key === "ArrowDown") {
               event.preventDefault();
-              const first = document.querySelector<HTMLAnchorElement>(
-                "[data-search-result]",
-              );
+              const first = document.querySelector<HTMLAnchorElement>("[data-search-result]");
               first?.focus();
             } else if (event.key === "Escape") {
               event.preventDefault();
@@ -296,9 +299,7 @@ function SearchPanel({ onNavigate }: { onNavigate: () => void }) {
       {/* Footer hint */}
       <div className="flex items-center justify-between border-t border-line bg-cream-2/60 px-5 py-2.5 text-[11px] font-semibold tracking-wide text-muted-strong">
         <span aria-hidden="true">↑ ↓ to navigate · ⏎ to open</span>
-        <span className="hidden min-[480px]:inline">
-          Smart Search · nothing leaves your device
-        </span>
+        <span className="hidden min-[480px]:inline">Smart Search · nothing leaves your device</span>
       </div>
     </>
   );

@@ -1,25 +1,62 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 /**
  * End-to-end order flow (the smoke test required by the brief).
  *
  * Runs against the production build with the mock service layer — no real
  * payment processing and no external API.
+ *
+ * Reconciled by hand with the redesigned site (the sandbox this branch was
+ * built in has no browser binary, so this file was NOT executed — see the
+ * verification report). Three deliberate choices:
+ *
+ *  1. `reducedMotion: "reduce"` — the entrance shows its static card instead
+ *     of the WebGL scene and the hero renders its photo fallback, so CI stays
+ *     deterministic and never needs a GPU. The entrance still plays (with its
+ *     skip control) and is dismissed below.
+ *  2. Product articles are selected by their `aria-labelledby^="item-"`
+ *     prefix, because the menu page also renders proposed-concept articles on
+ *     purpose.
+ *  3. The newsletter query is scoped to <main>: the homepage carries the
+ *     closing-chapter form and the footer carries its own.
  */
+
+test.use({ reducedMotion: "reduce" });
+
+/** Dismiss the entrance (Escape is its documented skip) and wait for the page. */
+async function enterSite(page: Page, path = "/") {
+  await page.goto(path);
+  const intro = page.getByRole("dialog", { name: /the morrow coffee ritual/i });
+  if (await intro.isVisible().catch(() => false)) {
+    await page.keyboard.press("Escape");
+    await expect(intro).toBeHidden();
+  }
+}
+
+/** Only the catalogue's verified product cards — never the concept cards. */
+function productArticles(page: Page) {
+  return page.locator('article[aria-labelledby^="item-"]');
+}
+
 test.describe("order flow", () => {
   test("browse the menu, add an item, change quantity, and place an order", async ({ page }) => {
-    // 1. Open the website.
-    await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Good mornings");
+    // 1. Open the website (through the entrance).
+    await enterSite(page);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "Some moments are made to be savored",
+    );
 
     // 2. Navigate to the menu.
-    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Menu" }).click();
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "Menu" })
+      .click();
     await expect(page).toHaveURL(/\/menu$/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Take your");
 
     // 3. Find a product (search is part of finding it).
     await page.getByRole("searchbox", { name: "Search the menu" }).fill("latte");
-    const latteCard = page.getByRole("article").filter({ hasText: "Honey Oat Latte" });
+    const latteCard = productArticles(page).filter({ hasText: "Honey Oat Latte" });
     await expect(latteCard).toBeVisible();
 
     // 4. Add it to the cart.
@@ -54,9 +91,7 @@ test.describe("order flow", () => {
     await page.getByRole("button", { name: /Place request/i }).click();
 
     // 9. Verify the expected success state.
-    await expect(
-      page.getByRole("heading", { name: /Your order request is in/i }),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Your order request is in/i })).toBeVisible();
     await expect(page.getByText(/Demo mode/i)).toBeVisible();
     await expect(page.getByRole("link", { name: /basket is empty/i })).toBeVisible();
   });
@@ -75,23 +110,61 @@ test.describe("navigation and content", () => {
     const pages = [
       { path: "/", title: /Good coffee, made human/i },
       { path: "/menu", title: /Menu/i },
+      { path: "/menu/honey-oat-latte", title: /Honey Oat Latte/i },
+      { path: "/shop", title: /Shop coffee beans/i },
+      { path: "/shop/first-light", title: /First Light/i },
+      { path: "/journal", title: /The Journal/i },
+      { path: "/journal/a-simple-way-to-brew-filter-coffee", title: /A simple way to brew/i },
       { path: "/kitchen", title: /Kitchen/i },
       { path: "/order", title: /Order/i },
       { path: "/contact", title: /Contact/i },
+      { path: "/privacy", title: /Privacy/i },
+      { path: "/terms", title: /Terms/i },
     ];
 
     for (const entry of pages) {
       await page.goto(entry.path);
+      // The entrance only exists on entry to the site; a direct deep link to a
+      // subpage still mounts it, so dismiss it the same way every time.
+      const intro = page.getByRole("dialog", { name: /the morrow coffee ritual/i });
+      if (await intro.isVisible().catch(() => false)) {
+        await page.keyboard.press("Escape");
+      }
       await expect(page).toHaveTitle(entry.title);
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     }
+  });
+
+  test("a proposed concept can never be added to the basket", async ({ page }) => {
+    await page.goto("/menu/daybreak-latte");
+    const intro = page.getByRole("dialog", { name: /the morrow coffee ritual/i });
+    if (await intro.isVisible().catch(() => false)) {
+      await page.keyboard.press("Escape");
+    }
+
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Daybreak Latte");
+    await expect(page.getByText(/Price on approval/i)).toBeVisible();
+    await expect(page.getByRole("button", { name: /Add .* to basket/i })).toHaveCount(0);
+  });
+
+  test("smart search opens with the keyboard and finds a drink", async ({ page }) => {
+    await enterSite(page);
+    await page.keyboard.press("ControlOrMeta+k");
+
+    const dialog = page.getByRole("dialog", { name: /search morrow/i });
+    await expect(dialog).toBeVisible();
+    await page.getByRole("searchbox", { name: /Search the menu, coffee/i }).fill("croissant");
+    await expect(dialog.getByRole("link", { name: /Butter Croissant/i }).first()).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
   });
 
   test("mobile navigation opens, closes with Escape, and is keyboard reachable", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/");
+    await enterSite(page);
 
     const trigger = page.getByRole("button", { name: /Open navigation menu/i });
     await trigger.click();
@@ -108,13 +181,13 @@ test.describe("navigation and content", () => {
       "aria-pressed",
       "true",
     );
-    await expect(page.getByRole("article")).toHaveCount(3);
+    await expect(productArticles(page)).toHaveCount(3);
   });
 
   test("no page overflows horizontally on a small phone", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 });
 
-    for (const path of ["/", "/menu", "/kitchen", "/order", "/contact"]) {
+    for (const path of ["/", "/menu", "/journal", "/shop", "/kitchen", "/order", "/contact"]) {
       await page.goto(path);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -126,19 +199,25 @@ test.describe("navigation and content", () => {
 
 test.describe("forms", () => {
   test("newsletter validates and confirms", async ({ page }) => {
-    await page.goto("/");
+    await enterSite(page);
 
-    await page.getByLabel("Email address").fill("not-an-email");
-    await page.getByRole("button", { name: "Subscribe" }).click();
+    // Scoped to <main> — the footer carries its own newsletter form.
+    const form = page.getByRole("main").getByLabel("Email address");
+    await form.fill("not-an-email");
+    await page.getByRole("main").getByRole("button", { name: "Subscribe" }).click();
     await expect(page.getByText(/Enter a valid email address/i)).toBeVisible();
 
-    await page.getByLabel("Email address").fill("you@email.com");
-    await page.getByRole("button", { name: "Subscribe" }).click();
+    await form.fill("you@email.com");
+    await page.getByRole("main").getByRole("button", { name: "Subscribe" }).click();
     await expect(page.getByText(/You’re on the list/i)).toBeVisible();
   });
 
   test("kitchen enquiry submits", async ({ page }) => {
     await page.goto("/kitchen");
+    const intro = page.getByRole("dialog", { name: /the morrow coffee ritual/i });
+    if (await intro.isVisible().catch(() => false)) {
+      await page.keyboard.press("Escape");
+    }
 
     await page.getByLabel(/Your name/i).fill("Ada");
     await page.getByLabel(/Email or phone/i).fill("ada@example.com");

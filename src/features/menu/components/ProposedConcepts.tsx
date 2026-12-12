@@ -17,9 +17,7 @@ import { PROPOSED_ITEMS } from "@/data/menuProposed";
  * the activation switch lives in `PROPOSED_ITEMS`, not in the markup.
  */
 export function ProposedConcepts({ id = "concepts" }: { id?: string }) {
-  const visible = PROPOSED_ITEMS.filter(
-    (item) => item.family !== "seasonal" || isSeasonalActive(),
-  );
+  const visible = PROPOSED_ITEMS.filter((item) => item.family !== "seasonal" || isSeasonalActive());
 
   const families: ProposedFamily[] = ["signatures", "seasonal", "tea"];
   const groups = families
@@ -44,8 +42,8 @@ export function ProposedConcepts({ id = "concepts" }: { id?: string }) {
         </h2>
         <p className="mt-3 max-w-[62ch] text-[14px] leading-[1.75] text-muted-strong">
           These are original drink concepts proposed for the menu — not products, not prices, not
-          orderable. Nothing here becomes real until Morrow approves the recipe and sets the
-          price. Read them, tell us what you&rsquo;d try first, and watch this space.
+          orderable. Nothing here becomes real until Morrow approves the recipe and sets the price.
+          Read them, tell us what you&rsquo;d try first, and watch this space.
         </p>
         <p className="mt-3 text-[13px] text-muted-strong">
           Want a say?{" "}

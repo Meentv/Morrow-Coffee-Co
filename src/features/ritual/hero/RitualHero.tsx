@@ -5,12 +5,7 @@ import { ProductImage } from "@/features/menu/components/ProductImage";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
 import { RITUAL_STAGES, AUTO_PLAY_END, clamp01 } from "../timeline";
-import {
-  onRitualProgress,
-  ritualProgress,
-  useIntroStatus,
-  useRitualStageIndex,
-} from "../stores";
+import { onRitualProgress, ritualProgress, useIntroStatus, useRitualStageIndex } from "../stores";
 import { qualityProfile, shouldSkipHeavyMedia, supportsWebGL } from "../useWebGL";
 
 /**
@@ -204,10 +199,7 @@ export function RitualHero() {
         <StageAnnouncement />
 
         {/* Progress: the whole ritual, one hairline. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[3px] bg-cream/12"
-        >
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-cream/12">
           <div
             ref={barRef}
             className="h-full w-full origin-left bg-gold"
@@ -233,7 +225,7 @@ function ScrollCue({ visible }: { visible: boolean }) {
         <span className="relative block h-6 w-px overflow-hidden bg-cream/25">
           <span
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 block h-2.5 bg-gold animate-[hero-cue_2s_ease-in-out_infinite]"
+            className="absolute inset-x-0 top-0 block h-2.5 animate-[hero-cue_2s_ease-in-out_infinite] bg-gold"
           />
         </span>
         Scroll to create your moment
@@ -269,7 +261,11 @@ function StageRail() {
             <span
               className={cn(
                 "block h-px transition-all duration-300",
-                index === activeIndex ? "w-8 bg-gold" : index < activeIndex ? "w-5 bg-gold/55" : "w-3.5 bg-cream/25",
+                index === activeIndex
+                  ? "w-8 bg-gold"
+                  : index < activeIndex
+                    ? "w-5 bg-gold/55"
+                    : "w-3.5 bg-cream/25",
               )}
             />
           </li>
@@ -286,7 +282,11 @@ function StageRail() {
             key={stage.id}
             className={cn(
               "h-1.5 rounded-full transition-all duration-300",
-              index === activeIndex ? "w-6 bg-gold" : index < activeIndex ? "w-3 bg-gold/55" : "w-3 bg-cream/25",
+              index === activeIndex
+                ? "w-6 bg-gold"
+                : index < activeIndex
+                  ? "w-3 bg-gold/55"
+                  : "w-3 bg-cream/25",
             )}
           />
         ))}
@@ -310,10 +310,8 @@ function HeroCopy({ visible }: { visible: boolean }) {
   return (
     <div
       className={cn(
-        "absolute inset-x-0 bottom-0 px-[clamp(20px,5vw,64px)] pb-[clamp(72px,10vh,120px)] transition-[opacity,transform,visibility] duration-700 ease-brand min-[900px]:bottom-auto min-[900px]:top-1/2 min-[900px]:-translate-y-1/2",
-        visible
-          ? "visible translate-y-0 opacity-100"
-          : "invisible translate-y-8 opacity-0",
+        "absolute inset-x-0 bottom-0 px-[clamp(20px,5vw,64px)] pb-[clamp(72px,10vh,120px)] transition-[opacity,transform,visibility] duration-700 ease-brand min-[900px]:top-1/2 min-[900px]:bottom-auto min-[900px]:-translate-y-1/2",
+        visible ? "visible translate-y-0 opacity-100" : "invisible translate-y-8 opacity-0",
       )}
       aria-hidden={!visible}
     >

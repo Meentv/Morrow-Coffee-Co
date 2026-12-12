@@ -103,7 +103,7 @@ export default function ShopDetailPage() {
 
             <div>
               <Eyebrow>the coffee</Eyebrow>
-              <h1 className="mt-3 display-tight text-[clamp(2.1rem,5vw,3.4rem)]">{bean.name}</h1>
+              <h1 className="mt-3 text-[clamp(2.1rem,5vw,3.4rem)] display-tight">{bean.name}</h1>
               <p className="mt-2 font-display text-[clamp(1.05rem,2vw,1.3rem)] text-muted-strong italic">
                 {bean.tagline}
               </p>
@@ -113,8 +113,8 @@ export default function ShopDetailPage() {
               <p className="mt-5 text-[15px] leading-[1.8] text-muted-strong">
                 {bean.name} is a {bean.roast.toLowerCase()}-roasted coffee from {bean.origin},
                 processed by {bean.process.toLowerCase()} and roasted in small batches here at
-                Morrow. We sell it exactly as we serve it: whole bean or ground to order, in
-                250g, 500g and 1kg bags.
+                Morrow. We sell it exactly as we serve it: whole bean or ground to order, in 250g,
+                500g and 1kg bags.
               </p>
 
               <div className="mt-7 rounded-card-lg border border-line bg-white p-[clamp(20px,3vw,28px)] shadow-card-soft">
@@ -123,8 +123,8 @@ export default function ShopDetailPage() {
                   <BeanBuyPanel bean={bean} idPrefix={`detail-${bean.slug}`} />
                 </div>
                 <p className="mt-4 text-[12.5px] leading-relaxed text-muted-strong">
-                  Ground to order and bagged the same day it ships. Prices update with the bag
-                  size you pick — no surprises at checkout.
+                  Ground to order and bagged the same day it ships. Prices update with the bag size
+                  you pick — no surprises at checkout.
                 </p>
               </div>
             </div>

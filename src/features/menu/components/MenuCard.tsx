@@ -60,11 +60,7 @@ export function MenuCard({
       <div className="relative">
         {/* The photo and badges live inside the detail link; the heart sits
             outside it — a button inside a link would be nested controls. */}
-        <Link
-          to={`/menu/${item.id}`}
-          className="block"
-          aria-labelledby={`item-${item.id}-name`}
-        >
+        <Link to={`/menu/${item.id}`} className="block" aria-labelledby={`item-${item.id}-name`}>
           <ProductImage
             src={item.image}
             alt={item.alt}

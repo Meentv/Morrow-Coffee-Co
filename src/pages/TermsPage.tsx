@@ -45,10 +45,9 @@ export default function TermsPage() {
                 Using this site
               </h2>
               <p>
-                The site is provided as-is for browsing the menu, reading the journal and
-                preparing an order. Please don&rsquo;t attempt to disrupt the site, scrape it at
-                a disruptive rate, or misrepresent yourself when you contact us. That&rsquo;s the
-                whole rule.
+                The site is provided as-is for browsing the menu, reading the journal and preparing
+                an order. Please don&rsquo;t attempt to disrupt the site, scrape it at a disruptive
+                rate, or misrepresent yourself when you contact us. That&rsquo;s the whole rule.
               </p>
             </section>
 
@@ -58,9 +57,9 @@ export default function TermsPage() {
               </h2>
               <p>
                 Prices are shown in US dollars and are set by Morrow. Menu items can sell out,
-                rotate or change — what&rsquo;s on the site reflects the menu as published, but
-                the counter is the final word on what&rsquo;s available today. Proposed concepts
-                marked as such are not products, not priced, and not for sale.
+                rotate or change — what&rsquo;s on the site reflects the menu as published, but the
+                counter is the final word on what&rsquo;s available today. Proposed concepts marked
+                as such are not products, not priced, and not for sale.
               </p>
             </section>
 
@@ -69,12 +68,11 @@ export default function TermsPage() {
                 Ordering — how it actually works
               </h2>
               <p>
-                Adding items to your basket and submitting an order sends an order{" "}
-                <em>request</em>. No payment is taken on this site — there is no card form and
-                no charge at any point. Morrow confirms your order (and any payment
-                arrangements) directly with you, and an order is only confirmed once the team
-                says so. If we can&rsquo;t fulfil something, we&rsquo;ll tell you rather than
-                substitute it silently.
+                Adding items to your basket and submitting an order sends an order <em>request</em>.
+                No payment is taken on this site — there is no card form and no charge at any point.
+                Morrow confirms your order (and any payment arrangements) directly with you, and an
+                order is only confirmed once the team says so. If we can&rsquo;t fulfil something,
+                we&rsquo;ll tell you rather than substitute it silently.
               </p>
             </section>
 
@@ -88,8 +86,7 @@ export default function TermsPage() {
                   contact page
                 </Link>{" "}
                 as soon as you can. Because everything is made to order, we can&rsquo;t promise
-                changes once preparation has started — but talk to us and we&rsquo;ll do our
-                best.
+                changes once preparation has started — but talk to us and we&rsquo;ll do our best.
               </p>
             </section>
 
@@ -98,9 +95,9 @@ export default function TermsPage() {
                 Allergens and ingredients
               </h2>
               <p>
-                Full allergen and dietary information isn&rsquo;t published on the site yet. If
-                you have an allergy or dietary requirement, ask us before ordering — we&rsquo;d
-                rather answer a question than have you guess.
+                Full allergen and dietary information isn&rsquo;t published on the site yet. If you
+                have an allergy or dietary requirement, ask us before ordering — we&rsquo;d rather
+                answer a question than have you guess.
               </p>
             </section>
 
@@ -109,9 +106,9 @@ export default function TermsPage() {
                 Changes to these terms
               </h2>
               <p>
-                If the way the site works changes, these terms will change with it, with the
-                date above updated. Continued use after a change means you accept the new
-                version — and if something is unclear,{" "}
+                If the way the site works changes, these terms will change with it, with the date
+                above updated. Continued use after a change means you accept the new version — and
+                if something is unclear,{" "}
                 <Link to="/contact" className="border-b border-line font-semibold text-espresso">
                   ask us
                 </Link>

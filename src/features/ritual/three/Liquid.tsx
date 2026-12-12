@@ -182,8 +182,7 @@ export function Liquid({
       if (visible) {
         const surfaceY =
           vessel === "glass" ? glassSurfaceY(state.fill) : liquidSurfaceY(state.fill);
-        const radius =
-          vessel === "glass" ? glassRadius(state.fill) : liquidRadius(state.fill);
+        const radius = vessel === "glass" ? glassRadius(state.fill) : liquidRadius(state.fill);
         const baseRadius = vessel === "glass" ? GLASS_DISC_RADIUS : LIQUID_DISC_RADIUS;
 
         disc.position.y = surfaceY;

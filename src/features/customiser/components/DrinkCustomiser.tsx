@@ -54,7 +54,12 @@ export function DrinkCustomiser({
     drinks.length > 0 ? (drinks.find((drink) => drink.id === selectedId) ?? drinks[0]!) : item;
 
   return (
-    <div className={cn("grid items-start gap-[clamp(26px,4vw,56px)] min-[900px]:grid-cols-2", className)}>
+    <div
+      className={cn(
+        "grid items-start gap-[clamp(26px,4vw,56px)] min-[900px]:grid-cols-2",
+        className,
+      )}
+    >
       <CustomiserCup item={active} eager={eagerPreview} />
 
       <div>
@@ -93,8 +98,7 @@ export function DrinkCustomiser({
 function CustomiserCup({ item, eager }: { item: MenuItem; eager: boolean }) {
   // Narrowed to a real3D build (or null) in one place, so both the preview
   // and the caption below it depend on the same value.
-  const presentation =
-    item.presentation && item.presentation !== "none" ? item.presentation : null;
+  const presentation = item.presentation && item.presentation !== "none" ? item.presentation : null;
   return (
     <div className="relative">
       {presentation ? (
@@ -205,11 +209,11 @@ function CustomiserForm({ item }: { item: MenuItem }) {
       {/* ---------- quantity + price ---------- */}
       <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-5">
         <div>
-          <p className="spec-label mb-2">Quantity</p>
+          <p className="mb-2 spec-label">Quantity</p>
           <QuantityStepper value={quantity} onChange={setQuantity} name={item.name} />
         </div>
         <div className="text-right">
-          <p className="spec-label mb-1">Total</p>
+          <p className="mb-1 spec-label">Total</p>
           <p aria-live="polite" className="text-[26px] font-bold tracking-[-0.04em] tabular-nums">
             {formatCents(total)}
             {quantity > 1 ? (

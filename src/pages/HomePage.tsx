@@ -89,34 +89,38 @@ export default function HomePage() {
       <Marquee />
 
       {/* ---------- Chapter 1 — the philosophy ---------- */}
-      <Section id="philosophy" aria-labelledby="philosophy-heading" className="scroll-mt-[var(--header-h)]">
+      <Section
+        id="philosophy"
+        aria-labelledby="philosophy-heading"
+        className="scroll-mt-[var(--header-h)]"
+      >
         <Container>
           <div className="grid items-start gap-[clamp(34px,5vw,70px)] min-[900px]:grid-cols-[1.15fr_0.85fr]">
             <div>
               <Eyebrow>our philosophy</Eyebrow>
               <h2 id="philosophy-heading" className="mt-4 display-tight text-[var(--text-display)]">
                 Good things take
-                <br />
-                a little more <em className="display-em">care.</em>
+                <br />a little more <em className="display-em">care.</em>
               </h2>
               <p className="mt-6 max-w-[52ch] text-[15.5px] leading-[1.8] text-muted-strong">
-                Coffee is simple until you decide to care about it. We roast in small batches,
-                brew every cup to order, and let the kitchen run at the pace the day deserves.
-                Nothing here is rushed — that is the whole idea, and it is why people stay for a
-                second cup.
+                Coffee is simple until you decide to care about it. We roast in small batches, brew
+                every cup to order, and let the kitchen run at the pace the day deserves. Nothing
+                here is rushed — that is the whole idea, and it is why people stay for a second cup.
               </p>
 
               <ul className="mt-9 grid gap-5 sm:grid-cols-3">
                 {PRINCIPLES.map((principle, index) => (
                   <li key={principle.title}>
                     <Reveal delayMs={index * 70}>
-                      <p className="spec-label border-t border-line pt-3.5">
+                      <p className="border-t border-line pt-3.5 spec-label">
                         {String(index + 1).padStart(2, "0")}
                       </p>
                       <h3 className="mt-2.5 mb-2 text-[17px] leading-tight tracking-[-0.03em]">
                         {principle.title}
                       </h3>
-                      <p className="text-[13.5px] leading-[1.7] text-muted-strong">{principle.body}</p>
+                      <p className="text-[13.5px] leading-[1.7] text-muted-strong">
+                        {principle.body}
+                      </p>
                     </Reveal>
                   </li>
                 ))}
@@ -145,8 +149,8 @@ export default function HomePage() {
                   sizes="(max-width: 900px) 92vw, 40vw"
                 />
                 <figcaption className="absolute inset-x-3 bottom-3 rounded-tile bg-cream/92 px-4 py-3 text-[12.5px] leading-snug text-espresso backdrop-blur-sm">
-                  <b className="font-semibold">First pour, every day.</b> The espresso bar opens
-                  the way it always has — one cup at a time.
+                  <b className="font-semibold">First pour, every day.</b> The espresso bar opens the
+                  way it always has — one cup at a time.
                 </figcaption>
               </figure>
             </Reveal>
@@ -208,8 +212,8 @@ export default function HomePage() {
             }
           >
             <p>
-              Pick the drink, set the quantity, watch the cup change. What you see is what the
-              menu supports today — nothing invented, nothing hidden.
+              Pick the drink, set the quantity, watch the cup change. What you see is what the menu
+              supports today — nothing invented, nothing hidden.
             </p>
           </SectionHead>
 
@@ -235,8 +239,8 @@ export default function HomePage() {
             </div>
             <div className="max-w-[380px] min-[860px]:pb-2">
               <p className="text-[14.5px] leading-[1.75] text-muted-strong">
-                We roast in small batches and sell it by the bag — whole bean or ground to order,
-                in 250g, 500g and 1kg.
+                We roast in small batches and sell it by the bag — whole bean or ground to order, in
+                250g, 500g and 1kg.
               </p>
               <Link
                 to="/shop"
@@ -269,8 +273,7 @@ export default function HomePage() {
             title={
               <>
                 There&rsquo;s more to
-                <br />
-                a good <em className="display-em">cup.</em>
+                <br />a good <em className="display-em">cup.</em>
               </>
             }
           >
@@ -322,8 +325,8 @@ export default function HomePage() {
                     Order a chef for your table.
                   </h3>
                   <p className="flex-1 text-[13.5px] leading-[1.7] text-cream/70">
-                    A private coffee bar, a chef-led breakfast, or a full evening menu — brought
-                    to your office, home or event.
+                    A private coffee bar, a chef-led breakfast, or a full evening menu — brought to
+                    your office, home or event.
                   </p>
                   <Button to="/kitchen" variant="gold" trailing="↗" className="mt-5 self-start">
                     Explore kitchen services
@@ -340,7 +343,7 @@ export default function HomePage() {
               {QUOTES.map((entry, index) => (
                 <li key={entry.author}>
                   <Reveal delayMs={index * 70}>
-                    <figure className="h-full m-0 rounded-card border border-line bg-white px-[26px] py-[27px] transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-card-soft">
+                    <figure className="m-0 h-full rounded-card border border-line bg-white px-[26px] py-[27px] transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-card-soft">
                       <span aria-hidden="true" className="text-[13px] tracking-[3px] text-gold">
                         ★★★★★
                       </span>
@@ -374,8 +377,8 @@ export default function HomePage() {
             }
           >
             <p>
-              Brewing guides, ingredient explainers and the occasional defence of taking your
-              time. Written by us, read at your own pace.
+              Brewing guides, ingredient explainers and the occasional defence of taking your time.
+              Written by us, read at your own pace.
             </p>
           </SectionHead>
 
@@ -383,7 +386,13 @@ export default function HomePage() {
             {journal.map((entry, index) => (
               <li key={entry.slug} className="flex">
                 <Reveal className="flex w-full" delayMs={index * 70}>
-                  <JournalCard slug={entry.slug} section={entry.section} title={entry.title} dek={entry.dek} readMinutes={entry.readMinutes} />
+                  <JournalCard
+                    slug={entry.slug}
+                    section={entry.section}
+                    title={entry.title}
+                    dek={entry.dek}
+                    readMinutes={entry.readMinutes}
+                  />
                 </Reveal>
               </li>
             ))}
@@ -408,14 +417,17 @@ export default function HomePage() {
         <Container className="grid items-center gap-[clamp(36px,6vw,80px)] min-[900px]:grid-cols-[1.05fr_0.95fr]">
           <div>
             <Eyebrow tone="gold">until next time</Eyebrow>
-            <h2 id="final-heading" className="mt-4 display-tight text-[clamp(2.6rem,6vw,5rem)] text-white">
+            <h2
+              id="final-heading"
+              className="mt-4 text-[clamp(2.6rem,6vw,5rem)] display-tight text-white"
+            >
               Until the
               <br />
               next <em className="font-display text-gold italic">cup.</em>
             </h2>
             <p className="mt-5 max-w-[44ch] text-[15.5px] leading-[1.75] text-cream/72">
-              The same cup, every time — the one from the ritual, waiting at the end of the
-              page. Come find it in the room, or take the coffee home in a bag.
+              The same cup, every time — the one from the ritual, waiting at the end of the page.
+              Come find it in the room, or take the coffee home in a bag.
             </p>
 
             <div className="mt-8 grid max-w-[520px] gap-6 rounded-card-lg border border-cream/14 bg-cream/5 p-[clamp(22px,3vw,30px)]">

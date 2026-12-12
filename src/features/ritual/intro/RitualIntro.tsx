@@ -145,7 +145,7 @@ export function RitualIntro() {
 
       {/* --- wordmark + editorial line --- */}
       <div className="absolute inset-0 grid place-items-center px-6 text-center">
-        <div className={`intro-copy${animated ? "" : " intro-static"}`}>
+        <div className={`intro-copy${animated ? "" : "intro-static"}`}>
           <p
             aria-label={WORDMARK}
             className="intro-wordmark font-display text-[clamp(3.4rem,14vw,9rem)] font-medium tracking-[0.08em] text-cream"

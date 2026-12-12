@@ -43,7 +43,10 @@ export function defaultSelections(item: MenuItem): Record<string, string> {
 }
 
 /** Resolve the current selections to choice objects, in group order. */
-export function selectedChoices(item: MenuItem, selections: Record<string, string>): MenuOptionChoice[] {
+export function selectedChoices(
+  item: MenuItem,
+  selections: Record<string, string>,
+): MenuOptionChoice[] {
   const resolved: MenuOptionChoice[] = [];
   for (const group of item.options ?? []) {
     const choiceId = selections[group.id];
@@ -63,7 +66,11 @@ export function unitPriceCents(item: MenuItem, selections: Record<string, string
   return item.priceCents + extra;
 }
 
-export function totalPriceCents(item: MenuItem, selections: Record<string, string>, quantity: number): number {
+export function totalPriceCents(
+  item: MenuItem,
+  selections: Record<string, string>,
+  quantity: number,
+): number {
   return lineTotalCents(unitPriceCents(item, selections), quantity);
 }
 

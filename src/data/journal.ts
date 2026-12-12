@@ -37,8 +37,7 @@ export const JOURNAL_ENTRIES: readonly JournalEntry[] = [
     section: "Brewing",
     readMinutes: 4,
     publishedAt: "2026-12-12",
-    pullQuote:
-      "Weight the beans, time the pour, taste it. Everything else is preference.",
+    pullQuote: "Weight the beans, time the pour, taste it. Everything else is preference.",
     body: [
       "Filter coffee rewards attention more than equipment. If you can boil water, weigh beans and keep a rough eye on the clock, you can make a genuinely good cup — the kind that makes you sit down for a minute.",
       "Start with a ratio: about one gram of coffee to sixteen grams of water. For a single large cup that is roughly twenty grams of beans to three hundred and twenty grams of water. Weigh both if you can; volume measures lie, especially with ground coffee.",

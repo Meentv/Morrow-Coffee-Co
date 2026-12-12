@@ -28,9 +28,7 @@ export function FavouriteButton({
     <button
       type="button"
       aria-pressed={active}
-      aria-label={
-        active ? `Remove ${name} from saved favourites` : `Save ${name} to favourites`
-      }
+      aria-label={active ? `Remove ${name} from saved favourites` : `Save ${name} to favourites`}
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
@@ -43,7 +41,10 @@ export function FavouriteButton({
         className,
       )}
     >
-      <span aria-hidden="true" className={cn("leading-none", size === "sm" ? "text-[14px]" : "text-[15px]")}>
+      <span
+        aria-hidden="true"
+        className={cn("leading-none", size === "sm" ? "text-[14px]" : "text-[15px]")}
+      >
         {active ? "♥" : "♡"}
       </span>
     </button>

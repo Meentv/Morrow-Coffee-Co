@@ -130,7 +130,13 @@ function IntroGlow() {
   return (
     <>
       <pointLight ref={lightRef} position={[0, 0.32, 0]} color="#e8a055" distance={3.5} decay={2} />
-      <mesh ref={discRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.095, 0]} material={discMaterial} visible={false}>
+      <mesh
+        ref={discRef}
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, 0.095, 0]}
+        material={discMaterial}
+        visible={false}
+      >
         <circleGeometry args={[0.3, 48]} />
       </mesh>
     </>

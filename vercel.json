@@ -3,7 +3,9 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/((?!assets/|images/|models/|icons/).*)", "destination": "/index.html" }],
+  "rewrites": [
+    { "source": "/((?!assets/|images/|models/|icons/).*)", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

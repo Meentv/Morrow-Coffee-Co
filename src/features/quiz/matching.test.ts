@@ -11,9 +11,7 @@ import { PROPOSED_ITEMS } from "@/data/menuProposed";
  * not against a parallel fixture that could drift from it.
  */
 
-const drinks = MENU_ITEMS.filter(
-  (item) => item.presentation && item.presentation !== "none",
-);
+const drinks = MENU_ITEMS.filter((item) => item.presentation && item.presentation !== "none");
 
 function best(answers: QuizAnswers): string {
   const ranked = [...drinks]
@@ -36,9 +34,7 @@ describe("quiz matching", () => {
 
   it("rewards milky builds for a milky answer and pushes black coffee down", () => {
     const winner = best({ style: "milky" });
-    const winnerTraits = traitsFor(
-      drinks.find((item) => item.id === winner)!,
-    );
+    const winnerTraits = traitsFor(drinks.find((item) => item.id === winner)!);
     expect(winnerTraits.milky).toBeGreaterThanOrEqual(2.5);
   });
 

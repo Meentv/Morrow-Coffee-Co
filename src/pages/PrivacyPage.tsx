@@ -47,8 +47,8 @@ export default function PrivacyPage() {
               <p>
                 Nothing, in the usual sense. There are no accounts, no tracking cookies and no
                 analytics scripts on this site. We don&rsquo;t build profiles of visitors and we
-                don&rsquo;t sell or share information about you — there is no information about
-                you to sell.
+                don&rsquo;t sell or share information about you — there is no information about you
+                to sell.
               </p>
             </section>
 
@@ -57,12 +57,12 @@ export default function PrivacyPage() {
                 When you contact us
               </h2>
               <p>
-                If you send a message through the contact or kitchen enquiry forms, we receive
-                what you type: your name, your email address and your message (plus your phone
-                number if you give one). Those messages are delivered to Morrow through EmailJS,
-                a form-delivery service, and are used only to answer you. The newsletter form
-                currently runs in demo mode — until a mailing list is connected, subscribing
-                sends nothing anywhere.
+                If you send a message through the contact or kitchen enquiry forms, we receive what
+                you type: your name, your email address and your message (plus your phone number if
+                you give one). Those messages are delivered to Morrow through EmailJS, a
+                form-delivery service, and are used only to answer you. The newsletter form
+                currently runs in demo mode — until a mailing list is connected, subscribing sends
+                nothing anywhere.
               </p>
             </section>
 
@@ -72,9 +72,9 @@ export default function PrivacyPage() {
               </h2>
               <p>
                 Your basket, your saved favourites and your interface preferences (like whether
-                you&rsquo;ve seen the intro) are stored in your browser&rsquo;s local storage.
-                They never leave your device, and clearing your site data removes them. Nothing
-                on this site uses first-party or third-party cookies.
+                you&rsquo;ve seen the intro) are stored in your browser&rsquo;s local storage. They
+                never leave your device, and clearing your site data removes them. Nothing on this
+                site uses first-party or third-party cookies.
               </p>
             </section>
 
@@ -83,9 +83,8 @@ export default function PrivacyPage() {
                 Orders placed on this site
               </h2>
               <p>
-                The site prepares an order request; it does not process payments. When you place
-                an order, the details you provide are used to prepare and confirm that order —
-                see the{" "}
+                The site prepares an order request; it does not process payments. When you place an
+                order, the details you provide are used to prepare and confirm that order — see the{" "}
                 <Link to="/terms" className="border-b border-line font-semibold text-espresso">
                   terms of service
                 </Link>{" "}
@@ -97,8 +96,8 @@ export default function PrivacyPage() {
               <h2 className="mb-2.5 text-[20px] tracking-[-0.03em] text-espresso">Your rights</h2>
               <p>
                 You can ask what we hold about you (almost certainly: nothing), ask us to correct
-                anything wrong, or ask us to delete a message you&rsquo;ve sent. Write to us
-                through the{" "}
+                anything wrong, or ask us to delete a message you&rsquo;ve sent. Write to us through
+                the{" "}
                 <Link to="/contact" className="border-b border-line font-semibold text-espresso">
                   contact page
                 </Link>{" "}

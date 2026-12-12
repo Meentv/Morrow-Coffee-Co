@@ -46,9 +46,7 @@ export default function JournalEntryPage() {
 
           <header>
             <Eyebrow>{entry.section}</Eyebrow>
-            <h1 className="mt-4 display-tight text-[clamp(2.2rem,5.4vw,3.8rem)]">
-              {entry.title}
-            </h1>
+            <h1 className="mt-4 text-[clamp(2.2rem,5.4vw,3.8rem)] display-tight">{entry.title}</h1>
             <p className="mt-4 max-w-[58ch] font-display text-[clamp(1.1rem,2.2vw,1.4rem)] leading-[1.55] text-muted-strong italic">
               {entry.dek}
             </p>
@@ -111,7 +109,10 @@ export default function JournalEntryPage() {
           ) : null}
 
           {moreFromSection.length > 0 ? (
-            <nav aria-label="More journal notes" className="mt-[clamp(48px,7vw,80px)] border-t border-line pt-8">
+            <nav
+              aria-label="More journal notes"
+              className="mt-[clamp(48px,7vw,80px)] border-t border-line pt-8"
+            >
               <p className="spec-label">keep reading</p>
               <ul className="mt-4 grid gap-4 min-[640px]:grid-cols-2">
                 {moreFromSection.map((candidate) => (

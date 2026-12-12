@@ -159,9 +159,7 @@ export function ritualSceneState(progress: number): RitualSceneState {
     smoothstep(0.45, 0.5, p) * (1 - smoothstep(0.56, 0.72, p)) +
     smoothstep(0.56, 0.72, p) * 0.18 * (1 - smoothstep(0.72, 0.86, p));
 
-  const steam =
-    smoothstep(0.16, 0.27, p) * 0.25 +
-    smoothstep(0.7, 0.84, p) * 0.75;
+  const steam = smoothstep(0.16, 0.27, p) * 0.25 + smoothstep(0.7, 0.84, p) * 0.75;
 
   const pour = {
     water: smoothstep(0.14, 0.17, p) * (1 - smoothstep(0.25, 0.28, p)),

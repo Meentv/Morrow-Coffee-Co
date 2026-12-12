@@ -72,8 +72,16 @@ function sampleKeys(keys: readonly Keyframe[], progress: number): CameraPose {
     if (p >= a.at && p <= b.at) {
       const t = smoothstep(a.at, b.at, p);
       return {
-        position: [lerp(a.position[0], b.position[0], t), lerp(a.position[1], b.position[1], t), lerp(a.position[2], b.position[2], t)],
-        target: [lerp(a.target[0], b.target[0], t), lerp(a.target[1], b.target[1], t), lerp(a.target[2], b.target[2], t)],
+        position: [
+          lerp(a.position[0], b.position[0], t),
+          lerp(a.position[1], b.position[1], t),
+          lerp(a.position[2], b.position[2], t),
+        ],
+        target: [
+          lerp(a.target[0], b.target[0], t),
+          lerp(a.target[1], b.target[1], t),
+          lerp(a.target[2], b.target[2], t),
+        ],
         fov: lerp(a.fov, b.fov, t),
       };
     }
@@ -108,11 +116,7 @@ export function sampleIntroCamera(progress: number): CameraPose {
     lerp(lerp(wide[2], medium[2], approach), inside[2], dive),
   ];
 
-  const target: [number, number, number] = [
-    0,
-    lerp(lerp(0.52, 0.3, approach), 0.36, dive),
-    0,
-  ];
+  const target: [number, number, number] = [0, lerp(lerp(0.52, 0.3, approach), 0.36, dive), 0];
 
   return {
     position,

@@ -8,7 +8,10 @@
       content="The Morrow Coffee Co. menu — coffee, cold drinks, kitchen plates, and bakery, made to order."
     />
     <title>Menu — Morrow Coffee Co.</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a1c15'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23c98a45' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a1c15'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23c98a45' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,21 +23,18 @@
   </head>
   <body>
     <header class="site-header">
-      <div class="container nav">
+      <div class="nav container">
         <a class="brand" href="index.html"
           ><span class="brand-mark">M</span><span>Morrow<span>.</span></span></a
         >
         <nav class="nav-links" id="navLinks">
-          <a href="index.html">Home</a
-          ><a class="active" href="menu.html">Menu</a
+          <a href="index.html">Home</a><a class="active" href="menu.html">Menu</a
           ><a href="kitchen.html">Kitchen</a><a href="contact.html">Enquire</a>
         </nav>
         <div class="nav-actions">
-          <a class="button primary" href="order.html"
-            >Order now <span>↗</span></a
+          <a class="button primary" href="order.html">Order now <span>↗</span></a
           ><a class="cart-wrap" href="order.html" aria-label="Open order"
-            ><span class="nav-icon" aria-hidden="true">🛒</span
-            ><span class="cart-count">0</span></a
+            ><span class="nav-icon" aria-hidden="true">🛒</span><span class="cart-count">0</span></a
           ><button
             class="menu-toggle"
             id="menuToggle"
@@ -48,14 +48,14 @@
     </header>
     <main>
       <section class="page-hero">
-        <div class="container page-hero-grid">
+        <div class="page-hero-grid container">
           <div>
             <span class="eyebrow"><i></i> menu / made today</span>
             <h1>Take your<br /><em>pick.</em></h1>
           </div>
           <p>
-            From a quick flat white to a long, slow breakfast — every item is
-            made to order and served with care.
+            From a quick flat white to a long, slow breakfast — every item is made to order and
+            served with care.
           </p>
         </div>
       </section>
@@ -69,7 +69,7 @@
             <span class="muted mono" id="menuResults">12 items</span>
           </div>
           <div class="filter-row">
-            <button class="filter active" data-filter="all">Everything</button
+            <button class="active filter" data-filter="all">Everything</button
             ><button class="filter" data-filter="coffee">Coffee</button
             ><button class="filter" data-filter="cold">Cold drinks</button
             ><button class="filter" data-filter="kitchen">Kitchen</button
@@ -85,10 +85,7 @@
             <div class="product-list">
               <article class="menu-card" data-menu-category="coffee">
                 <div class="menu-media">
-                  <img
-                    src="images/coffee-hero.jpg"
-                    alt="Honey oat latte"
-                  />
+                  <img src="images/coffee-hero.jpg" alt="Honey oat latte" />
                 </div>
                 <div class="menu-body">
                   <span class="menu-type">coffee</span>
@@ -110,10 +107,7 @@
               </article>
               <article class="menu-card" data-menu-category="coffee">
                 <div class="menu-media">
-                  <img
-                    src="images/house-filter.jpg"
-                    alt="House filter coffee beside a pastry"
-                  />
+                  <img src="images/house-filter.jpg" alt="House filter coffee beside a pastry" />
                 </div>
                 <div class="menu-body">
                   <span class="menu-type">coffee</span>
@@ -160,10 +154,7 @@
               </article>
               <article class="menu-card" data-menu-category="cold">
                 <div class="menu-media">
-                  <img
-                    src="images/iced-coffee.jpg"
-                    alt="Iced coffee with caramel foam"
-                  />
+                  <img src="images/iced-coffee.jpg" alt="Iced coffee with caramel foam" />
                 </div>
                 <div class="menu-body">
                   <span class="menu-type">cold drinks</span>
@@ -185,10 +176,7 @@
               </article>
               <article class="menu-card" data-menu-category="cold">
                 <div class="menu-media">
-                  <img
-                    src="images/matcha-cloud.jpg"
-                    alt="Iced matcha latte"
-                  />
+                  <img src="images/matcha-cloud.jpg" alt="Iced matcha latte" />
                 </div>
                 <div class="menu-body">
                   <span class="menu-type">cold drinks</span>
@@ -260,10 +248,7 @@
               </article>
               <article class="menu-card" data-menu-category="bakery">
                 <div class="menu-media">
-                  <img
-                    src="images/pastry-counter.jpg"
-                    alt="Fresh pastries at the bakery counter"
-                  />
+                  <img src="images/pastry-counter.jpg" alt="Fresh pastries at the bakery counter" />
                 </div>
                 <div class="menu-body">
                   <span class="menu-type">bakery</span>
@@ -285,10 +270,7 @@
               </article>
               <article class="menu-card" data-menu-category="bakery">
                 <div class="menu-media">
-                  <img
-                    src="images/cinnamon-roll.jpg"
-                    alt="Fresh cinnamon roll with icing"
-                  />
+                  <img src="images/cinnamon-roll.jpg" alt="Fresh cinnamon roll with icing" />
                 </div>
                 <div class="menu-body">
                   <span class="menu-type">bakery</span>
@@ -335,10 +317,7 @@
               </article>
               <article class="menu-card" data-menu-category="cold">
                 <div class="menu-media">
-                  <img
-                    src="images/cold-brew.jpg"
-                    alt="Salted caramel cold brew"
-                  />
+                  <img src="images/cold-brew.jpg" alt="Salted caramel cold brew" />
                 </div>
                 <div class="menu-body">
                   <span class="menu-type">cold drinks</span>
@@ -388,9 +367,7 @@
               <span class="eyebrow">your order</span>
               <h3>A little table<br />for later.</h3>
               <div class="cart-items" id="cartItems"></div>
-              <div class="cart-total">
-                <span>Total</span><b id="cartTotal">$0.00</b>
-              </div>
+              <div class="cart-total"><span>Total</span><b id="cartTotal">$0.00</b></div>
               <button class="button primary" id="checkoutButton">
                 Continue order <span>→</span>
               </button>
@@ -407,8 +384,7 @@
         <div class="footer-top">
           <div class="footer-brand">
             <a class="brand" href="index.html"
-              ><span class="brand-mark">M</span
-              ><span>Morrow<span>.</span></span></a
+              ><span class="brand-mark">M</span><span>Morrow<span>.</span></span></a
             >
             <p>Good coffee, thoughtful food, and a room worth returning to.</p>
           </div>
@@ -429,8 +405,7 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© 2025 Morrow Coffee Co.</span
-          ><span>Made slowly. Served warmly.</span>
+          <span>© 2025 Morrow Coffee Co.</span><span>Made slowly. Served warmly.</span>
         </div>
       </div>
     </footer>

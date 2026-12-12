@@ -47,10 +47,7 @@ export default function RitualScene({
   }, []);
 
   const getProgress = useMemo(() => () => ritualProgress.get(), []);
-  const getSurfaceY = useMemo(
-    () => () => liquidSurfaceY(getSceneState().fill),
-    [getSceneState],
-  );
+  const getSurfaceY = useMemo(() => () => liquidSurfaceY(getSceneState().fill), [getSceneState]);
 
   return (
     <Canvas
@@ -68,21 +65,13 @@ export default function RitualScene({
       <CameraRig getProgress={getProgress} />
       <Cup />
       <Liquid getState={getSceneState} />
-      <Pour
-        kind="water"
-        getOpacity={() => getSceneState().pour.water}
-        getSurfaceY={getSurfaceY}
-      />
+      <Pour kind="water" getOpacity={() => getSceneState().pour.water} getSurfaceY={getSurfaceY} />
       <Pour
         kind="coffee"
         getOpacity={() => getSceneState().pour.coffee}
         getSurfaceY={getSurfaceY}
       />
-      <Pour
-        kind="milk"
-        getOpacity={() => getSceneState().pour.milk}
-        getSurfaceY={getSurfaceY}
-      />
+      <Pour kind="milk" getOpacity={() => getSceneState().pour.milk} getSurfaceY={getSurfaceY} />
       <Spoon getState={() => getSceneState().spoon} />
       <Steam getIntensity={() => getSceneState().steam} count={quality.steamParticles} />
     </Canvas>

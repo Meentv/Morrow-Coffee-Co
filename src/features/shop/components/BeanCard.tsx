@@ -40,7 +40,11 @@ export function BeanCard({ bean, index = 0 }: { bean: BeanProduct; index?: numbe
       aria-labelledby={`bean-${bean.slug}-name`}
     >
       <div className="relative">
-        <Link to={`/shop/${bean.slug}`} className="block" aria-labelledby={`bean-${bean.slug}-name`}>
+        <Link
+          to={`/shop/${bean.slug}`}
+          className="block"
+          aria-labelledby={`bean-${bean.slug}-name`}
+        >
           <ProductImage
             src={bean.image}
             alt={bean.alt}

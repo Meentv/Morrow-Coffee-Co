@@ -56,9 +56,7 @@ const QUESTIONS: readonly Question[] = [
   },
 ];
 
-const DRINKS = MENU_ITEMS.filter(
-  (item) => item.presentation && item.presentation !== "none",
-);
+const DRINKS = MENU_ITEMS.filter((item) => item.presentation && item.presentation !== "none");
 
 export function NextCupQuiz() {
   const [open, setOpen] = useState(false);
@@ -100,7 +98,10 @@ export function NextCupQuiz() {
       </div>
 
       {open ? (
-        <div id="next-cup-quiz" className="border-t border-line px-[clamp(20px,3vw,32px)] py-[clamp(22px,3vw,32px)]">
+        <div
+          id="next-cup-quiz"
+          className="border-t border-line px-[clamp(20px,3vw,32px)] py-[clamp(22px,3vw,32px)]"
+        >
           {!complete && current ? (
             <fieldset key={current.id} className="border-0 p-0">
               <legend className="mb-4 text-[clamp(1.2rem,2.4vw,1.6rem)] font-bold tracking-[-0.03em]">
@@ -148,8 +149,8 @@ function QuizResult({ answers, onRestart }: { answers: QuizAnswers; onRestart: (
       <div>
         <h3 className="text-[clamp(1.3rem,2.6vw,1.7rem)]">The honest answer first.</h3>
         <p className="mt-3 max-w-[60ch] text-[14.5px] leading-[1.75] text-muted-strong">
-          We don&rsquo;t have a confirmed non-coffee drink on the menu yet — the tea list is still
-          a set of concepts waiting for approval. Have a look at{" "}
+          We don&rsquo;t have a confirmed non-coffee drink on the menu yet — the tea list is still a
+          set of concepts waiting for approval. Have a look at{" "}
           <Link to="/menu#concepts" className="border-b border-line font-semibold text-espresso">
             the concepts
           </Link>
@@ -166,7 +167,9 @@ function QuizResult({ answers, onRestart }: { answers: QuizAnswers; onRestart: (
     .slice(0, 2);
 
   const pairing =
-    answers.food === "withfood" ? MENU_ITEMS.find((item) => item.id === "butter-croissant") : undefined;
+    answers.food === "withfood"
+      ? MENU_ITEMS.find((item) => item.id === "butter-croissant")
+      : undefined;
 
   return (
     <div>
@@ -175,7 +178,9 @@ function QuizResult({ answers, onRestart }: { answers: QuizAnswers; onRestart: (
       </h3>
       <p className="mt-2 max-w-[60ch] text-[14.5px] leading-[1.75] text-muted-strong">
         {reasonFor(answers)}.
-        {pairing ? ` And since you're eating: the ${pairing.name.toLowerCase()} is the usual companion.` : ""}
+        {pairing
+          ? ` And since you're eating: the ${pairing.name.toLowerCase()} is the usual companion.`
+          : ""}
       </p>
 
       <ul className="mt-6 grid gap-4 min-[640px]:grid-cols-2">

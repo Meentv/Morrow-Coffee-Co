@@ -47,7 +47,12 @@ const PRESETS: Record<Exclude<DrinkPresentation, "none">, Preset> = {
     steam: 0.55,
     camera: { position: [0.8, 0.66, 1.8], target: [0, 0.26, 0] },
   },
-  filter: { vessel: "cup", liquid: { ...HOT_BASE, fill: 0.72, swirl: 0.1 }, steam: 0.5, camera: CUP_CAMERA },
+  filter: {
+    vessel: "cup",
+    liquid: { ...HOT_BASE, fill: 0.72, swirl: 0.1 },
+    steam: 0.5,
+    camera: CUP_CAMERA,
+  },
   latte: {
     vessel: "cup",
     liquid: { ...HOT_BASE, fill: 0.78, milkMix: 0.9, art: 1, swirl: 0.04 },

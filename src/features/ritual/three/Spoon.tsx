@@ -13,11 +13,7 @@ import { getSpoonMaterial } from "./geometry";
  * functions of the ritual timeline, so scrubbing backward retraces the exact
  * same path.
  */
-export function Spoon({
-  getState,
-}: {
-  getState: () => { y: number; stir: number };
-}) {
+export function Spoon({ getState }: { getState: () => { y: number; stir: number } }) {
   const groupRef = useRef<THREE.Group>(null);
   const material = getSpoonMaterial();
 

@@ -74,7 +74,7 @@ function VerifiedDetail({ item }: { item: NonNullable<ReturnType<typeof getMenuI
             <div>
               <Eyebrow>{CATEGORY_LABELS[item.category]}</Eyebrow>
               <div className="mt-3 flex items-start justify-between gap-3">
-                <h1 className="display-tight text-[clamp(2.1rem,5vw,3.4rem)]">{item.name}</h1>
+                <h1 className="text-[clamp(2.1rem,5vw,3.4rem)] display-tight">{item.name}</h1>
                 <FavouriteButton id={item.id} name={item.name} />
               </div>
 
@@ -100,8 +100,8 @@ function VerifiedDetail({ item }: { item: NonNullable<ReturnType<typeof getMenuI
 
               {/* Honest about what we do NOT publish: no invented allergens. */}
               <p className="mt-7 rounded-card border border-dashed border-line bg-cream-2/60 px-4 py-3.5 text-[12.5px] leading-relaxed text-muted-strong">
-                Allergen and dietary information isn&rsquo;t published on the site yet — ask at
-                the counter or{" "}
+                Allergen and dietary information isn&rsquo;t published on the site yet — ask at the
+                counter or{" "}
                 <Link to="/contact" className="border-b border-line font-semibold text-espresso">
                   send a note
                 </Link>{" "}
@@ -180,15 +180,15 @@ function ConceptDetail({ item }: { item: NonNullable<ReturnType<typeof getPropos
               <div className="rounded-card border border-dashed border-gold/70 bg-ivory px-5 py-4">
                 <p className="spec-label text-gold-ink">proposed · not on the menu</p>
                 <p className="mt-2 text-[13px] leading-[1.7] text-muted-strong">
-                  This drink doesn&rsquo;t exist yet. It can&rsquo;t be ordered, priced or
-                  promised — it becomes real only if Morrow approves the recipe and the price.
+                  This drink doesn&rsquo;t exist yet. It can&rsquo;t be ordered, priced or promised
+                  — it becomes real only if Morrow approves the recipe and the price.
                 </p>
               </div>
 
               <p className="mt-6 text-[10px] font-bold tracking-[0.16em] text-gold-ink uppercase">
                 {PROPOSED_FAMILY_LABELS[item.family]}
               </p>
-              <h1 className="mt-2 display-tight text-[clamp(2.1rem,5vw,3.4rem)]">{item.name}</h1>
+              <h1 className="mt-2 text-[clamp(2.1rem,5vw,3.4rem)] display-tight">{item.name}</h1>
               <p className="mt-2 font-display text-[clamp(1.05rem,2vw,1.3rem)] text-muted-strong italic">
                 {item.tagline}
               </p>

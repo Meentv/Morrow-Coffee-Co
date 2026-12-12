@@ -45,15 +45,23 @@ describe("every route mounts and renders its content", () => {
     // 12 verified product cards + 8 proposed concept cards, told apart by
     // their labelled-by prefixes (concepts live below the catalogue).
     const articles = screen.getAllByRole("article");
-    expect(articles.filter((el) => (el.getAttribute("aria-labelledby") ?? "").startsWith("item-"))).toHaveLength(12);
-    expect(articles.filter((el) => (el.getAttribute("aria-labelledby") ?? "").startsWith("concept-"))).toHaveLength(8);
+    expect(
+      articles.filter((el) => (el.getAttribute("aria-labelledby") ?? "").startsWith("item-")),
+    ).toHaveLength(12);
+    expect(
+      articles.filter((el) => (el.getAttribute("aria-labelledby") ?? "").startsWith("concept-")),
+    ).toHaveLength(8);
     expect(screen.getByRole("heading", { name: /Ideas we/i })).toBeInTheDocument();
   });
 
   it("/menu/honey-oat-latte — menu detail", async () => {
     renderAt("/menu/honey-oat-latte");
-    expect(await screen.findByRole("heading", { level: 1, name: /Honey Oat Latte/i })).toBeVisible();
-    expect(screen.getByRole("button", { name: /Add Honey Oat Latte to basket/i })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { level: 1, name: /Honey Oat Latte/i }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("button", { name: /Add Honey Oat Latte to basket/i }),
+    ).toBeInTheDocument();
   });
 
   it("/menu/daybreak-latte — proposed concept detail (no price, no cart)", async () => {
@@ -72,7 +80,9 @@ describe("every route mounts and renders its content", () => {
 
   it("/journal/a-simple-way-to-brew-filter-coffee — article", async () => {
     renderAt("/journal/a-simple-way-to-brew-filter-coffee");
-    expect(await screen.findByRole("heading", { level: 1, name: /A simple way to brew/i })).toBeVisible();
+    expect(
+      await screen.findByRole("heading", { level: 1, name: /A simple way to brew/i }),
+    ).toBeVisible();
   });
 
   it("/shop/first-light — coffee detail", async () => {
