@@ -13,6 +13,19 @@ import { createJSONStorage, persist } from "zustand/middleware";
 export const FAVOURITES_STORAGE_KEY = "morrow-favourites";
 const MAX_FAVOURITES = 50;
 
+/**
+ * The one guard every persisted payload passes through: a list of short
+ * strings, capped at MAX_FAVOURITES. Anything else — a string, an object, a
+ * million overlong entries — becomes an empty or truncated list rather than a
+ * crash on load.
+ */
+export function sanitiseFavouritesIds(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((id): id is string => typeof id === "string" && id.length > 0 && id.length < 80)
+    .slice(0, MAX_FAVOURITES);
+}
+
 type FavouritesState = {
   ids: string[];
   toggle: (id: string) => void;
@@ -41,23 +54,13 @@ export const useFavouritesStore = create<FavouritesState>()(
       version: 1,
       partialize: (state) => ({ ids: state.ids }),
       // Whatever came back must be a list of short strings, or it is dropped.
-      migrate: (persisted) => {
-        const ids = (persisted as { ids?: unknown } | undefined)?.ids;
-        return {
-          ids: Array.isArray(ids)
-            ? ids.filter((id): id is string => typeof id === "string" && id.length < 80).slice(0, MAX_FAVOURITES)
-            : [],
-        };
-      },
-      merge: (persisted, current) => {
-        const ids = (persisted as { ids?: unknown } | undefined)?.ids;
-        return {
-          ...current,
-          ids: Array.isArray(ids)
-            ? ids.filter((id): id is string => typeof id === "string" && id.length < 80).slice(0, MAX_FAVOURITES)
-            : [],
-        };
-      },
+      migrate: (persisted) => ({
+        ids: sanitiseFavouritesIds((persisted as { ids?: unknown } | undefined)?.ids),
+      }),
+      merge: (persisted, current) => ({
+        ...current,
+        ids: sanitiseFavouritesIds((persisted as { ids?: unknown } | undefined)?.ids),
+      }),
     },
   ),
 );

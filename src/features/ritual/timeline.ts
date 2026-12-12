@@ -43,7 +43,9 @@ export type RitualStageId = (typeof RITUAL_STAGES)[number]["id"];
 export const AUTO_PLAY_END = 0.22;
 
 export function clamp01(value: number): number {
-  if (value <= 0) return 0;
+  // `!(value >= 0)` also catches NaN: a non-finite progress value must not
+  // leak NaN into the scene graph, so it clamps to 0 like a negative would.
+  if (!(value >= 0)) return 0;
   if (value >= 1) return 1;
   return value;
 }
@@ -135,11 +137,17 @@ const FILL_MILK_END = 0.78;
 export function ritualSceneState(progress: number): RitualSceneState {
   const p = clamp01(progress);
 
-  const fill = Math.max(
-    mapRange(p, 0.14, 0.27, 0, FILL_WATER_END),
-    mapRange(p, 0.28, 0.42, FILL_WATER_END, FILL_COFFEE_END),
-    mapRange(p, 0.57, 0.72, FILL_COFFEE_END, FILL_MILK_END),
-  );
+  // Piecewise, not max-of-ramps: mapRange clamps its *output* to out0 before
+  // the input window, so a max() over three ramps would hold the last ramp's
+  // start value (0.7) from progress 0 — the cup would begin three-quarters
+  // full before any water arrives. Each branch also carries the hold between
+  // windows (0.27–0.28, 0.42–0.57) at the previous end level.
+  const fill =
+    p < 0.28
+      ? mapRange(p, 0.14, 0.27, 0, FILL_WATER_END)
+      : p < 0.57
+        ? mapRange(p, 0.28, 0.42, FILL_WATER_END, FILL_COFFEE_END)
+        : mapRange(p, 0.57, 0.72, FILL_COFFEE_END, FILL_MILK_END);
 
   const coffeeMix = smoothstep(0.28, 0.42, p);
   const milkMix = smoothstep(0.57, 0.71, p);
