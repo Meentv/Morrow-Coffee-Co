@@ -17,6 +17,23 @@ export const CATEGORY_LABELS: Record<MenuCategory, string> = {
   bakery: "Bakery",
 };
 
+/**
+ * How a drink is built in3D. Menu items that aren't drinks (food, bakery)
+ * use `none` and are presented with photography instead.
+ */
+export const DRINK_PRESENTATIONS = [
+  "espresso",
+  "filter",
+  "latte",
+  "cappuccino",
+  "mocha",
+  "tea",
+  "iced",
+  "none",
+] as const;
+
+export type DrinkPresentation = (typeof DRINK_PRESENTATIONS)[number];
+
 export type MenuItem = {
   id: string;
   name: string;

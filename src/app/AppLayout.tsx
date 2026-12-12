@@ -6,13 +6,21 @@ import { Footer } from "@/components/layout/Footer";
 import { ToastViewport } from "@/components/feedback/Toast";
 import { PageLoading } from "@/components/feedback/PageLoading";
 import { useCartSync } from "@/features/cart/hooks/useCartSync";
+import { RitualIntro } from "@/features/ritual/intro/RitualIntro";
+import { useIntroStatus } from "@/features/ritual/stores";
 
 /**
- * The one shared layout: skip link, header, routed content, footer, toasts.
- * Pages are rendered through <Outlet> so no page re-declares chrome.
+ * The one shared layout: skip link, entrance, header, routed content, footer,
+ * toasts. Pages are rendered through <Outlet> so no page re-declares chrome.
+ *
+ * While the Act I entrance is playing, the page behind it is `inert`: focus
+ * cannot wander into content the visitor cannot see, and the entrance behaves
+ * like the modal dialog it is. Both release the moment it exits.
  */
 export function AppLayout() {
   const location = useLocation();
+  const introStatus = useIntroStatus();
+  const introPlaying = introStatus === "playing";
 
   // Cross-tab basket synchronisation lives at the app root, once.
   useCartSync();
@@ -36,15 +44,17 @@ export function AppLayout() {
         Skip to main content
       </a>
 
-      <Header />
+      <RitualIntro />
 
-      <main id="main-content" tabIndex={-1} className="flex-1">
+      <Header inert={introPlaying} />
+
+      <main id="main-content" tabIndex={-1} className="flex-1" inert={introPlaying}>
         <Suspense fallback={<PageLoading />}>
           <Outlet />
         </Suspense>
       </main>
 
-      <Footer />
+      <Footer inert={introPlaying} />
       <ToastViewport />
     </div>
   );

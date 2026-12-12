@@ -425,3 +425,83 @@
     animation-play-state: paused !important;
   }
 }
+
+/* =========================================================
+   Ritual entrance + hero choreography
+   ---------------------------------------------------------
+   Act I (the entrance) is time-based CSS animation layered
+   over its own canvas; Act II (the hero) is scroll-driven
+   from React and only needs the canvas fade-in here.
+   ========================================================= */
+@layer components {
+  /* Letters rise from behind a mask, staggered by index. */
+  .intro-wordmark {
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+
+  .intro-wordmark span {
+    display: inline-block;
+    transform: translateY(118%);
+    opacity: 0;
+    animation: intro-letter 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(0.3s + var(--i) * 0.075s);
+  }
+
+  .intro-editorial {
+    opacity: 0;
+    animation: intro-editorial 1s ease 1.6s forwards;
+  }
+
+  /* The copy leaves before the camera dives — the network is the story now. */
+  .intro-copy {
+    animation: intro-copy-out 0.9s ease 3.6s forwards;
+  }
+
+  /* Still card (reduced motion / no WebGL): everything present, nothing moving. */
+  .intro-copy.intro-static,
+  .intro-copy.intro-static * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* The3D canvas fades in over its photographic base layer. */
+  .ritual-canvas-in {
+    animation: ritual-canvas-in 0.7s ease 0.05s both;
+  }
+}
+
+@keyframes intro-letter {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes intro-editorial {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-copy-out {
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes ritual-canvas-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -17,7 +17,7 @@ const MOBILE_NAV_ID = "mobile-navigation";
  * Desktop shows inline links; below 900px the disclosure panel takes over,
  * matching the original breakpoint.
  */
-export function Header() {
+export function Header({ inert = false }: { inert?: boolean } = {}) {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const location = useLocation();
   const reduceMotion = useReducedMotion();
@@ -49,7 +49,7 @@ export function Header() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-60 border-b border-line-soft glass-light">
+    <header inert={inert} className="sticky top-0 z-60 border-b border-line-soft glass-light">
       <div className="relative">
         <Container className="flex h-[var(--header-h)] items-center justify-between gap-6">
           <Brand />

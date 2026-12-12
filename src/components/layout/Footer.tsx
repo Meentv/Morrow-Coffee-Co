@@ -63,7 +63,7 @@ const DIRECTORY: readonly FooterColumn[] = [
   },
 ];
 
-export function Footer() {
+export function Footer({ inert = false }: { inert?: boolean } = {}) {
   /**
    * Motion starts from the visitor's OS preference — if they've asked for
    * reduced motion, the bubbles are already still and the control already reads
@@ -73,6 +73,7 @@ export function Footer() {
 
   return (
     <footer
+      inert={inert}
       className="relative isolate mt-[var(--space-section)] overflow-x-clip bg-espresso-deep text-cream"
       style={{ "--goo-color": "var(--color-espresso-deep)" } as React.CSSProperties}
       data-motion={paused ? "paused" : "playing"}
