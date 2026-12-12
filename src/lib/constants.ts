@@ -37,6 +37,7 @@ export const NAV_LINKS = [
   { label: "Menu", to: "/menu" },
   { label: "Shop", to: "/shop" },
   { label: "Kitchen", to: "/kitchen" },
+  { label: "Journal", to: "/journal" },
   { label: "Enquire", to: "/contact" },
 ] as const;
 

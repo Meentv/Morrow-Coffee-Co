@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { NavLink } from "react-router-dom";
 
 import { NAV_LINKS } from "@/lib/constants";
+import { useSearchStore } from "@/features/search/search.store";
 import { cn } from "@/lib/utils";
 
 /**
@@ -28,6 +29,7 @@ export function MobileNav({
   triggerRef: React.RefObject<HTMLButtonElement | null>;
 }) {
   const panelRef = useRef<HTMLElement>(null);
+  const openSearch = useSearchStore((state) => state.openSearch);
 
   /* Escape closes and returns focus to the toggle. */
   useEffect(() => {
@@ -110,6 +112,24 @@ export function MobileNav({
           </li>
         ))}
         <li className="mt-1 border-t border-line-soft pt-2">
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              openSearch();
+            }}
+            onKeyDown={(event) => {
+              if (event.key !== "Tab" || event.shiftKey) return;
+              const focusables = panelRef.current?.querySelectorAll<HTMLElement>("a[href], button");
+              const last = focusables?.[focusables.length - 1];
+              if (last && event.currentTarget === last) onClose();
+            }}
+            className="flex w-full items-center justify-between rounded-[10px] px-[15px] py-[13px] text-left text-[15px] font-medium text-muted-strong transition-colors hover:bg-espresso/6 hover:text-espresso"
+          >
+            Search <span aria-hidden="true">⌕</span>
+          </button>
+        </li>
+        <li className="mt-1">
           <NavLink
             to="/order"
             onClick={onClose}

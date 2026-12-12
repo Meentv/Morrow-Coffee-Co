@@ -16,6 +16,9 @@ import type { MenuItem } from "@/features/menu/types";
 export const MENU_ITEMS: readonly MenuItem[] = [
   {
     id: "honey-oat-latte",
+    status: "verified",
+    presentation: "latte",
+    tagline: "The one everybody comes back for.",
     name: "Honey Oat Latte",
     category: "coffee",
     priceCents: 550,
@@ -29,6 +32,9 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   },
   {
     id: "house-filter",
+    status: "verified",
+    presentation: "filter",
+    tagline: "Brewed for the long conversation.",
     name: "House Filter",
     category: "coffee",
     priceCents: 325,
@@ -41,6 +47,9 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   },
   {
     id: "cardamom-cortado",
+    status: "verified",
+    presentation: "cappuccino",
+    tagline: "Short, silky, warm spice.",
     name: "Cardamom Cortado",
     category: "coffee",
     priceCents: 475,
@@ -52,6 +61,9 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   },
   {
     id: "maple-cappuccino",
+    status: "verified",
+    presentation: "cappuccino",
+    tagline: "A soft maple finish.",
     name: "Maple Cappuccino",
     category: "coffee",
     priceCents: 500,
@@ -63,6 +75,9 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   },
   {
     id: "orange-cold-brew",
+    status: "verified",
+    presentation: "iced",
+    tagline: "Slow coffee, bright peel.",
     name: "Orange Cold Brew",
     category: "cold",
     priceCents: 525,
@@ -74,6 +89,9 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   },
   {
     id: "vanilla-cloud",
+    status: "verified",
+    presentation: "iced",
+    tagline: "Cold, light, a little floaty.",
     name: "Vanilla Cloud",
     category: "cold",
     priceCents: 500,
@@ -90,6 +108,9 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   },
   {
     id: "salted-caramel-cold-brew",
+    status: "verified",
+    presentation: "iced",
+    tagline: "Soft cream, a little salt.",
     name: "Salted Caramel Cold Brew",
     category: "cold",
     priceCents: 575,
@@ -101,6 +122,9 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   },
   {
     id: "morning-toast",
+    status: "verified",
+    presentation: "none",
+    tagline: "Sourdough, ricotta, jam.",
     name: "Morning Toast",
     category: "kitchen",
     priceCents: 850,
@@ -114,6 +138,8 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   },
   {
     id: "kitchen-breakfast",
+    status: "verified",
+    presentation: "none",
     name: "Kitchen Breakfast",
     category: "kitchen",
     priceCents: 1200,
@@ -125,6 +151,9 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   },
   {
     id: "butter-croissant",
+    status: "verified",
+    presentation: "none",
+    tagline: "Baked before the first pour.",
     name: "Butter Croissant",
     category: "bakery",
     priceCents: 380,
@@ -138,6 +167,8 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   },
   {
     id: "burnt-honey-cake",
+    status: "verified",
+    presentation: "none",
     name: "Burnt Honey Cake",
     category: "bakery",
     priceCents: 625,
@@ -153,6 +184,9 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   },
   {
     id: "seasonal-danish",
+    status: "verified",
+    presentation: "none",
+    seasonal: true,
     name: "Seasonal Danish",
     category: "bakery",
     priceCents: 425,

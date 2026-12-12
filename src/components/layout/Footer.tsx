@@ -74,7 +74,10 @@ export function Footer({ inert = false }: { inert?: boolean } = {}) {
   return (
     <footer
       inert={inert}
-      className="relative isolate mt-[var(--space-section)] overflow-x-clip bg-espresso-deep text-cream"
+      /* No top margin: every page ends inside a section that carries its own
+         bottom padding, and the homepage now ends on a dark chapter that is
+         meant to flow straight into this dark footer. */
+      className="relative isolate overflow-x-clip bg-espresso-deep text-cream"
       style={{ "--goo-color": "var(--color-espresso-deep)" } as React.CSSProperties}
       data-motion={paused ? "paused" : "playing"}
     >

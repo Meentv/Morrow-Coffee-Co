@@ -505,3 +505,38 @@
     opacity: 1;
   }
 }
+
+/* ---------- Journal article typography ---------- */
+
+.article-p {
+  margin-top: 1.15em;
+  font-size: clamp(16px, 1.1vw, 17.5px);
+  line-height: 1.85;
+  color: var(--text-muted-strong);
+}
+
+.article-first {
+  font-size: clamp(17px, 1.2vw, 18.5px);
+  line-height: 1.8;
+  color: var(--text-muted-strong);
+}
+
+/* Drop cap — editorial signal that this is a long read, not a product page. */
+.article-first::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 3.3em;
+  font-weight: 600;
+  line-height: 0.84;
+  padding-right: 0.08em;
+  color: var(--text-espresso);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-first::first-letter {
+    float: none;
+    font-size: inherit;
+    font-weight: inherit;
+    padding-right: 0;
+  }
+}

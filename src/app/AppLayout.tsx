@@ -7,6 +7,7 @@ import { ToastViewport } from "@/components/feedback/Toast";
 import { PageLoading } from "@/components/feedback/PageLoading";
 import { useCartSync } from "@/features/cart/hooks/useCartSync";
 import { RitualIntro } from "@/features/ritual/intro/RitualIntro";
+import { SearchDialog } from "@/features/search/SearchDialog";
 import { useIntroStatus } from "@/features/ritual/stores";
 
 /**
@@ -56,6 +57,11 @@ export function AppLayout() {
 
       <Footer inert={introPlaying} />
       <ToastViewport />
+
+      {/* Smart Search sits outside the inert chrome so it can be opened from
+          anywhere — except during the entrance, where its own hotkey guard
+          keeps quiet until the intro is dismissed. */}
+      <SearchDialog />
     </div>
   );
 }

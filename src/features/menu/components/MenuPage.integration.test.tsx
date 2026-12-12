@@ -13,7 +13,15 @@ beforeEach(() => {
   useToastStore.getState().clear();
 });
 
-const productCards = () => screen.queryAllByRole("article");
+/**
+ * The catalogue's product cards only. The page also renders proposed-concept
+ * articles (`aria-labelledby^="concept-"`) below the catalogue — those are a
+ * different species on purpose and are asserted separately.
+ */
+const productCards = () =>
+  screen
+    .queryAllByRole("article")
+    .filter((el) => (el.getAttribute("aria-labelledby") ?? "").startsWith("item-"));
 
 describe("menu page: rendering", () => {
   it("renders every menu item from typed data", () => {

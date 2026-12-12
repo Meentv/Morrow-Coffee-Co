@@ -8,6 +8,7 @@ import { MobileNav } from "@/components/navigation/MobileNav";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { NAV_LINKS } from "@/lib/constants";
+import { useSearchStore } from "@/features/search/search.store";
 import { cn } from "@/lib/utils";
 
 const MOBILE_NAV_ID = "mobile-navigation";
@@ -19,6 +20,7 @@ const MOBILE_NAV_ID = "mobile-navigation";
  */
 export function Header({ inert = false }: { inert?: boolean } = {}) {
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const openSearch = useSearchStore((state) => state.openSearch);
   const location = useLocation();
   const reduceMotion = useReducedMotion();
 
@@ -87,6 +89,14 @@ export function Header({ inert = false }: { inert?: boolean } = {}) {
             >
               Order now
             </Button>
+            <button
+              type="button"
+              onClick={openSearch}
+              aria-label="Open smart search (Control or Command K)"
+              className="grid size-10 place-items-center rounded-full border border-line bg-white text-[16px] text-espresso transition-colors hover:border-gold"
+            >
+              <span aria-hidden="true">⌕</span>
+            </button>
             <CartButton onNavigate={closeMobile} />
             <button
               ref={toggleRef}
