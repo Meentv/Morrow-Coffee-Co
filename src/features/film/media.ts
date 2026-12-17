@@ -8,8 +8,8 @@
  * site loads a video.
  *
  * `poster` is the film's final held frame, so the homepage hero is literally
- * the image the opening stops on — the finished latte — and a visitor who
- * prefers reduced motion sees that still without any video at all.
+ * the image the film stops on — the finished latte — and a visitor who prefers
+ * reduced motion sees that still without any video at all.
  */
 export const FILM = {
   webm: "/media/film.webm",
@@ -18,7 +18,6 @@ export const FILM = {
   posterJpg: "/media/film-poster.jpg",
   width: 854,
   height: 480,
+  /** Where the hero starts: past the 0–3 s MORROW title card, at the pour. */
+  heroStartAt: 3.2,
 } as const;
-
-/** The opening's fade-out; also how long it stays mounted afterwards. */
-export const OPENING_FADE_MS = 700;

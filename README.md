@@ -184,10 +184,11 @@ Set the environment variables in the host's dashboard, not in a committed file.
 
 ## Performance notes
 
-- No 3D and no entrance gate. The site opens with the supplied film — one 25 s
-  muted encode (~0.8 MB), played once per full page load, skippable and skipped
-  entirely under reduced motion — and the hero is the frame it stops on. There is
-  no second video and no playback controls.
+- No 3D and no entrance gate. The supplied film is the homepage hero: one 25 s
+  muted encode (~0.8 MB) filling the first screen behind the headline, played
+  once from the pour (past its own title card) and left resting on its final
+  frame. It is skipped entirely under reduced motion, where that final frame is
+  served as a still. There is no second video and no playback controls.
 - Photography ships as WebP with a JPEG fallback (`ProductImage`), every image has
   intrinsic `width`/`height` (CLS 0), offscreen photos are `loading="lazy"`, and only
   the hero and first row are eager with `fetchpriority="high"`.

@@ -6,7 +6,6 @@ import { Footer } from "@/components/layout/Footer";
 import { ToastViewport } from "@/components/feedback/Toast";
 import { PageLoading } from "@/components/feedback/PageLoading";
 import { useCartSync } from "@/features/cart/hooks/useCartSync";
-import { OpeningFilm } from "@/features/film/OpeningFilm";
 import { SearchDialog } from "@/features/search/SearchDialog";
 
 /**
@@ -31,8 +30,6 @@ export function AppLayout() {
 
   return (
     <>
-      <OpeningFilm />
-
       <div className="relative z-10 flex min-h-dvh flex-col">
         <a
           href="#main-content"

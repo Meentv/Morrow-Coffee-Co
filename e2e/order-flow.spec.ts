@@ -10,10 +10,9 @@ import { expect, test, type Page } from "@playwright/test";
  * built in has no browser binary, so this file was NOT executed — see the
  * verification report). Three deliberate choices:
  *
- *  1. `reducedMotion: "reduce"` — the entrance shows its still brand card
- *     instead of the film and the hero renders the finished-cup poster, so CI
- *     stays deterministic and never downloads video. The entrance still plays
- *     (with its skip control) and is dismissed below.
+ *  1. `reducedMotion: "reduce"` — the hero renders the film's finished-cup
+ *     poster instead of playing it, so CI stays deterministic and never
+ *     downloads video.
  *  2. Product articles are selected by their `aria-labelledby^="item-"`
  *     prefix, because the menu page also renders proposed-concept articles on
  *     purpose.
@@ -23,14 +22,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 test.use({ reducedMotion: "reduce" });
 
-/** Dismiss the entrance (Escape is its documented skip) and wait for the page. */
+/** Open a page and wait for it to render (there is no entrance gate to dismiss). */
 async function enterSite(page: Page, path = "/") {
   await page.goto(path);
-  const intro = page.getByRole("dialog", { name: /the morrow coffee ritual/i });
-  if (await intro.isVisible().catch(() => false)) {
-    await page.keyboard.press("Escape");
-    await expect(intro).toBeHidden();
-  }
 }
 
 /** Only the catalogue's verified product cards — never the concept cards. */
