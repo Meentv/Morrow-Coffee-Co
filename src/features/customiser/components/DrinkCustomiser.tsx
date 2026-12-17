@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 
 import { ProductImage } from "@/features/menu/components/ProductImage";
-import { DrinkPreview } from "@/features/ritual/preview/DrinkPreview";
 import { useCartStore } from "@/features/cart/store/cart.store";
 import { toast } from "@/components/feedback/toast.store";
 import { formatCents } from "@/lib/currency";
@@ -25,8 +24,7 @@ import {
  * with prices, they appear here as real radio groups with real deltas and
  * nothing else changes.
  *
- * The cup beside it is the live3D build of the selected drink; the product
- * photograph sits underneath as the permanent base layer.
+ * The photograph beside it follows the selected drink.
  */
 export function DrinkCustomiser({
   item,
@@ -96,31 +94,20 @@ export function DrinkCustomiser({
 }
 
 function CustomiserCup({ item, eager }: { item: MenuItem; eager: boolean }) {
-  // Narrowed to a real3D build (or null) in one place, so both the preview
-  // and the caption below it depend on the same value.
-  const presentation = item.presentation && item.presentation !== "none" ? item.presentation : null;
   return (
     <div className="relative">
-      {presentation ? (
-        <DrinkPreview
-          presentation={presentation}
-          fallback={{ src: item.image, alt: item.alt, width: item.width, height: item.height }}
-          className="aspect-square w-full rounded-card min-[900px]:aspect-[4/3.4]"
-          eager={eager}
-        />
-      ) : (
-        <ProductImage
-          src={item.image}
-          alt={item.alt}
-          width={item.width}
-          height={item.height}
-          className="aspect-[4/3] w-full rounded-card"
-          priority={eager}
-        />
-      )}
+      <ProductImage
+        src={item.image}
+        alt={item.alt}
+        width={item.width}
+        height={item.height}
+        className="aspect-[4/3] w-full rounded-card"
+        sizes="(max-width: 900px) 92vw, 46vw"
+        priority={eager}
+      />
       <p className="mt-3 flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-muted-strong uppercase">
         <span aria-hidden="true" className="block size-1.5 rounded-full bg-gold" />
-        {presentation ? "Live cup · updates with your choice" : "Made to order"}
+        Made to order
       </p>
     </div>
   );

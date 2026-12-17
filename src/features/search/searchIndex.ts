@@ -29,10 +29,10 @@ const PAGE_ENTRIES: SearchEntry[] = [
   {
     id: "page-home",
     title: "Home",
-    subtitle: "The ritual",
+    subtitle: "Page",
     to: "/",
     kind: "page",
-    keywords: "intro entrance coffee ritual hero",
+    keywords: "homepage coffee kitchen hero",
   },
   {
     id: "page-menu",

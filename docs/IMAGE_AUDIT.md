@@ -19,7 +19,7 @@ smaller** than the JPEG (1.7 MB → 0.9 MB across the set).
 
 | File                           | dims     | JPEG  | WebP  | Used for                                                       |
 | ------------------------------ | -------- | ----- | ----- | -------------------------------------------------------------- |
-| `coffee-hero.jpg`              | 768×883  | 85 K  | 46 K  | Homepage hero (portrait, `fetchpriority="high"`)               |
+| `coffee-hero.jpg`              | 768×883  | 85 K  | 46 K  | Cart thumbnail (the homepage hero is the film now)             |
 | `honey-oat-latte.jpg`          | 768×576  | 59 K  | 33 K  | Menu card — Honey Oat Latte                                    |
 | `house-filter.jpg`             | 560×420  | 41 K  | 26 K  | Menu card — House Filter                                       |
 | `cardamom-cortado.jpg`         | 800×600  | 56 K  | 38 K  | Menu card — Cardamom Cortado                                   |
@@ -190,9 +190,11 @@ rather than letting `object-cover` slice a 4:3 photo.
 - A warm branded **“photo coming soon”** placeholder if a file 404s, instead of a
   broken-image icon.
 
-The hero deliberately keeps the real photograph as the hero — the 3D cup layers
-_around_ it (upper-right, breaking the frame over the blurred background) instead
-of covering the photographed latte. See `docs/MIGRATION.md`.
+The begin screen and the homepage hero are both the supplied film
+(`public/media/film.*`): its title card opens the site, then the same file fills
+the first screen behind the headline. `public/media/film-poster.*` is its final
+frame — the still served to visitors who prefer reduced motion. See
+`docs/MIGRATION.md`.
 
 ---
 

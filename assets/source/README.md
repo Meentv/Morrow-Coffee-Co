@@ -6,14 +6,17 @@ kept there would be deployed and downloadable even though nothing references it.
 That is not hypothetical — it happened, and `scripts/check-public-size.mjs` now
 fails the build if it happens again.
 
-- `morrow-ritual-master.mp4` — **the current film** (854 × 480, 24 fps,
-  25.04 s, H.264 + AAC, 7.9 MB). It is the source for the web encodes in
-  `public/media/`: the MORROW wordmark, the pour, the stir and the finished cup
-  in one continuous take. Its audio is stripped for delivery. See
-  [`docs/CINEMATIC_RITUAL.md`](../docs/CINEMATIC_RITUAL.md) for the encode
-  commands and the asset inventory.
-- `873909502718799330.mov` — the previous hero footage master (736 × 414,
-  30 fps, 25.65 s, 2.55 MB). It is the same ritual at a lower resolution and is
-  kept as the original supplied asset. It is not referenced by the build.
+**Only the first file is used by the current site, and only through its encodes.**
+`public/media/film.*` is the whole film, audio stripped: its MORROW title card is
+the begin screen, and the rest is the homepage hero — full-bleed behind the
+headline, played once from the pour. `film-poster.*` is its final frame, served
+as the hero still under reduced motion. The master itself is never published.
 
-If the film is ever replaced, drop the new master here — never in `public/`.
+- `morrow-ritual-master.mp4` — the film (854 × 480, 24 fps, 25.04 s, H.264 + AAC,
+  7.9 MB): the MORROW wordmark, the pour, the stir and the finished cup in one
+  continuous take.
+- `873909502718799330.mov` — the previous hero footage master (736 × 414,
+  30 fps, 25.65 s, 2.55 MB), the same ritual at a lower resolution.
+
+If the film is ever used again, encode it and put the web files in `public/media/`
+— never the master.

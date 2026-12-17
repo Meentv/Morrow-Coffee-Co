@@ -22,8 +22,8 @@ const LIMIT_BYTES = 1.5 * 1024 * 1024;
 /**
  * Deliberately large, and reviewed — currently empty.
  *
- * (The hero video encodes used to live here. The hero is a real-time3D
- * scene now, so there is nothing over the limit left to allow.)
+ * (The hero video encodes used to live here; the hero is a photograph now, so
+ * there is nothing over the limit left to allow.)
  */
 const ALLOWED = new Set([]);
 

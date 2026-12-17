@@ -3,7 +3,6 @@ import { screen, waitFor } from "@testing-library/react";
 
 import { renderAt } from "@/test/renderWithRouter";
 import { resetCartStore } from "@/features/cart/store/cart.store";
-import { resetIntroStatus } from "@/features/cinematic/intro.store";
 import { useToastStore } from "@/components/feedback/toast.store";
 
 /**
@@ -17,21 +16,19 @@ import { useToastStore } from "@/components/feedback/toast.store";
  */
 beforeEach(() => {
   resetCartStore();
-  resetIntroStatus();
   useToastStore.getState().clear();
 });
 
 describe("every route mounts and renders its content", () => {
   it("/ — home", async () => {
     renderAt("/");
-    // Act II hero headline (the still hero in jsdom — no WebGL).
+    // Hero headline.
     expect(
       await screen.findByRole("heading", { level: 1, name: /Some moments are made to be/i }),
     ).toBeVisible();
-    // Every chapter heading from the brief's homepage structure.
+    // Every chapter heading that remains on the homepage.
     expect(screen.getByRole("heading", { name: /Good things take/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Find your/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /Make it/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /From bean/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /more to a good/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Until the/i })).toBeInTheDocument();
