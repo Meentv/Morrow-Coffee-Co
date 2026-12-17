@@ -10,10 +10,10 @@ import { expect, test, type Page } from "@playwright/test";
  * built in has no browser binary, so this file was NOT executed — see the
  * verification report). Three deliberate choices:
  *
- *  1. `reducedMotion: "reduce"` — the entrance shows its static card instead
- *     of the WebGL scene and the hero renders its photo fallback, so CI stays
- *     deterministic and never needs a GPU. The entrance still plays (with its
- *     skip control) and is dismissed below.
+ *  1. `reducedMotion: "reduce"` — the entrance shows its still brand card
+ *     instead of the film and the hero renders the finished-cup poster, so CI
+ *     stays deterministic and never downloads video. The entrance still plays
+ *     (with its skip control) and is dismissed below.
  *  2. Product articles are selected by their `aria-labelledby^="item-"`
  *     prefix, because the menu page also renders proposed-concept articles on
  *     purpose.
@@ -43,7 +43,7 @@ test.describe("order flow", () => {
     // 1. Open the website (through the entrance).
     await enterSite(page);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "Some moments are made to be savored",
+      "Some moments are made to be savoured",
     );
 
     // 2. Navigate to the menu.
@@ -68,8 +68,14 @@ test.describe("order flow", () => {
     await basket.getByRole("button", { name: /Increase quantity of Honey Oat Latte/i }).click();
     await expect(basket.getByText("$11.00")).toBeVisible();
 
-    // Cart survives a navigation (persisted, not just in memory).
+    // Cart survives a navigation (persisted, not just in memory). The
+    // cinematic entrance opens on every full load, so dismiss it again.
     await page.reload();
+    const introAfterReload = page.getByRole("dialog", { name: /the morrow coffee ritual/i });
+    if (await introAfterReload.isVisible().catch(() => false)) {
+      await page.keyboard.press("Escape");
+      await expect(introAfterReload).toBeHidden();
+    }
     await expect(page.getByRole("link", { name: /basket, 2 items/i })).toBeVisible();
 
     // 6. Navigate to checkout.

@@ -21,10 +21,13 @@ byte-for-byte in [`legacy/vanilla/`](./legacy/vanilla) for reference.
 
 ### What it does
 
-- **Act I entrance** — every entry plays the wordmark/bean/cup entrance with a
-  visible skip; reduced-motion gets a static card (see `docs/RITUAL_3D.md`)
-- **Act II hero** — a real-time 3D coffee built in eight stages: auto-play,
-  then scroll-scrubbed, no scroll hijack, honest photo fallback
+- **Act I entrance** — every entry plays the supplied MORROW film: brand card,
+  honest loading beat, the coffee ritual, then the homepage. Visible Skip and
+  pause controls; reduced-motion gets a still card (see
+  `docs/CINEMATIC_RITUAL.md`)
+- **Act II hero** — the film's final held frame becomes a full-bleed cinematic
+  hero with editable HTML copy, a directional scrim and a phone-specific
+  cinema-block composition
 - **Shop** — retail coffee. 6 coffees, 3 bag sizes, 5 grind options, live per-100g pricing
 - **Menu** — 12 verified products in 4 categories, live search, `?cat=` deep links,
   detail pages, plus a clearly-labelled **concept menu** (8 proposals, no prices,
@@ -146,7 +149,7 @@ legacy/vanilla/           the untouched original site
 | Shop       | 6 coffees × 3 bag sizes × 5 grinds; variant price + price-per-100g computed from integer cents; roast filter with `aria-pressed`; variant identity in the basket id so the same bean at two grinds is two lines                                    |
 | Email      | EmailJS transport, one template for all five forms, `reply_to` wired from each form, rate-limit and misconfiguration surfaced distinctly, never a fake success                                                                                     |
 | Menu       | Typed data with a **verified/proposed truth split** (proposals carry `priceCents: null` and cannot reach the cart), category filter (`aria-pressed`), search over name/description/category, `?cat=`/`?q=` URL state, detail pages, concept sheets |
-| Ritual     | Act I entrance (plays every entry, visible skip, persisted preference) + Act II eight-stage 3D hero (auto-play → scroll scrub, stage rail skip, still-photo fallback) — `docs/RITUAL_3D.md`                                                        |
+| Ritual     | Cinematic entrance (plays every entry, visible Skip + pause, Escape, autoplay fallback, reduced-motion still card) + film-frame hero (single video element, WebM/MP4, finished-cup poster) — `docs/CINEMATIC_RITUAL.md`                            |
 | Concepts   | 8 proposed drinks grouped by family behind an explicit notice; PROPOSED stamp on every photo; "Price on approval"; seasonal family gated by one data switch                                                                                        |
 | Search     | Smart Search dialog (⌘K / Ctrl+K), indexes the same data files the pages render, concepts labelled as proposals, hotkey silent while the entrance owns the page                                                                                    |
 | Favourites | Local-only hearts on menu cards, "Saved" filter pill, sanitised localStorage persistence (no accounts, nothing leaves the device)                                                                                                                  |
@@ -249,7 +252,7 @@ netlify deploy --build --prod     # production
 `/index.html`, otherwise deep links (`/menu?cat=coffee`) 404 on refresh.
 Set the env vars in the platform's dashboard, not in a committed file.
 
-## 12. Photography & the ritual 3D layer
+## 12. Photography & the cinematic ritual
 
 **Photography** is documented file-by-file in
 [`docs/IMAGE_AUDIT.md`](./docs/IMAGE_AUDIT.md): 20 supplied photographs cropped
@@ -257,13 +260,21 @@ into 23 delivered files, plus 9 **AI-generated** images (8 concept photos and
 First Light's iced coffee) that are disclosed there and flagged for replacement
 with real photography if the owner prefers.
 
-**The 3D layer is back — as the ritual.** An earlier iteration removed a
-decorative Three.js cup; the redesign reintroduces three.js for a purpose the
-photograph cannot serve: the entrance and the eight-stage coffee build
-(`src/features/ritual/`). It is strictly lazy — three.js lives in its own
-chunk (≈937 kB / 252 kB gzip) that is only fetched when a canvas actually
-mounts, jsdom never evaluates it, and reduced-motion/no-WebGL visitors get the
-photo hero instead. Details and tuning knobs: [`docs/RITUAL_3D.md`](./docs/RITUAL_3D.md).
+**The signature opening is a film.** The supplied HappyWān clip contains the
+MORROW wordmark, the pour, the stir and the finished cup in one 25-second take,
+so the entrance and the hero share a **single** `<video>` element — no second
+download, no competing players. Delivery is VP9/WebM first (≈0.74 MB) and
+H.264 second (≈1.3 MB), audio stripped, with a 9 kB finished-cup poster and a
+reduced-motion/data-saver still path that never downloads the film. The phone
+layout uses a full-width cinema block because no portrait master was supplied;
+the 16:9 frame keeps the baked-in wordmark intact. Details, asset inventory and
+tuning knobs: [`docs/CINEMATIC_RITUAL.md`](./docs/CINEMATIC_RITUAL.md).
+
+**Three.js remains only where it earns its place** — the live drink preview in
+the customiser and the closing chapter (`src/features/ritual/preview/`). It is
+still strictly lazy (its own ≈944 kB / 254 kB gzip chunk) and jsdom never
+evaluates it. The old entrance canvas, scroll-scrubbed hero and their timeline
+were removed with the migration.
 
 ## 13. Licensing
 
@@ -279,6 +290,9 @@ photo hero instead. Details and tuning knobs: [`docs/RITUAL_3D.md`](./docs/RITUA
   original photography before launch.
 - **3D**: three.js (MIT) and @react-three/fiber (MIT); all geometry/textures
   are hand-built in code — no third-party models or assets.
+- **Film**: the MORROW ritual film supplied by the site owner (HappyWān AI).
+  The source master lives in `assets/source/`; only the web encodes and poster
+  in `public/media/` are published.
 
 ## 14. Important architectural decisions
 
@@ -347,8 +361,9 @@ See the delivery report for the full list. In short:
 - [`docs/REDESIGN_REPORT.md`](./docs/REDESIGN_REPORT.md) — the full redesign
   delivery: creative/product/engineering/verification reports and the approval
   gates.
-- [`docs/RITUAL_3D.md`](./docs/RITUAL_3D.md) — the entrance + scroll-built hero:
-  contracts, file map, tuning knobs, verification.
+- [`docs/CINEMATIC_RITUAL.md`](./docs/CINEMATIC_RITUAL.md) — the cinematic
+  entrance + film hero: asset inventory, sequence, playback rules, encode
+  commands, accessibility and tuning knobs.
 - [`docs/MENU_PROPOSALS.md`](./docs/MENU_PROPOSALS.md) — the 8 concepts and the
   exact checklist for activating (or rejecting) them.
 - [`docs/OWNER_APPROVALS.md`](./docs/OWNER_APPROVALS.md) — everything that needs

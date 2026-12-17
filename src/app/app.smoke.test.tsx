@@ -3,6 +3,7 @@ import { screen, waitFor } from "@testing-library/react";
 
 import { renderAt } from "@/test/renderWithRouter";
 import { resetCartStore } from "@/features/cart/store/cart.store";
+import { resetIntroStatus } from "@/features/cinematic/intro.store";
 import { useToastStore } from "@/components/feedback/toast.store";
 
 /**
@@ -16,6 +17,7 @@ import { useToastStore } from "@/components/feedback/toast.store";
  */
 beforeEach(() => {
   resetCartStore();
+  resetIntroStatus();
   useToastStore.getState().clear();
 });
 

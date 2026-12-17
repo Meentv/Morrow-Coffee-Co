@@ -128,7 +128,9 @@ published yet_ with a path to ask.
   (`Studio-*.js` = 937 kB separate chunk; jsdom never evaluates it).
 - **Ritual layer** (`src/features/ritual/`): one timeline module is the single
   source of truth for stages, camera and scene state; scenes are pure readers
-  of `ritualSceneState(progress)`. Documented in `docs/RITUAL_3D.md`.
+  of `ritualSceneState(progress)`. The entrance and scroll-built hero have since
+  been replaced by the supplied cinematic film; see
+  `docs/CINEMATIC_RITUAL.md`.
 - **Truth-split data layer** with type-level guarantees (section 2).
 - Cart unchanged in contract (v2 `morrow-cart` storage, integer cents,
   cross-tab sync); customiser produces `Purchasable` only when valid.
@@ -204,7 +206,8 @@ concept no-cart, document structure).
   Git identity (`Meentv <256508723+Meentv@users.noreply.github.com>`), no
   history rewrite, no force-push.
 - One reviewable PR with this report, `MENU_PROPOSALS.md`,
-  `OWNER_APPROVALS.md`, `RITUAL_3D.md` and the updated README/IMAGE_AUDIT.
+  `OWNER_APPROVALS.md`, the ritual documentation and the updated
+  README/IMAGE_AUDIT.
 - **Not merged.** Merge, deployment, and any publication of unverified content
   are owner-approval gates.
 

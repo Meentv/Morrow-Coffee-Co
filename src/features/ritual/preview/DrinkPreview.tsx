@@ -3,7 +3,8 @@ import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { ProductImage } from "@/features/menu/components/ProductImage";
 import type { DrinkPresentation } from "@/features/menu/types";
 import { cn } from "@/lib/utils";
-import { shouldSkipHeavyMedia, supportsWebGL } from "../useWebGL";
+import { shouldSkipHeavyMedia } from "@/lib/media";
+import { supportsWebGL } from "../useWebGL";
 
 /**
  * The3D drink preview used by the customiser, product pages and the closing

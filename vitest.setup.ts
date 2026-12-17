@@ -60,9 +60,8 @@ Object.defineProperty(globalThis, "IntersectionObserver", {
 });
 
 /* ---------- Misc ---------- */
-if (!window.scrollTo) {
-  window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
-}
+/* jsdom defines scrollTo but throws "Not implemented"; replace it outright. */
+window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
 
 if (!window.requestIdleCallback) {
   window.requestIdleCallback = ((callback: IdleRequestCallback) =>

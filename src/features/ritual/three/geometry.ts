@@ -1,13 +1,13 @@
 /**
- * Procedural geometry for the ritual scene.
+ * Procedural geometry for the 3D drink preview.
  *
  * Everything is generated in code — there are no model files to download, no
- * texture requests, and nothing that can404 at runtime. That is a deliberate
- * performance choice: the entire visual identity of the hero costs one lazy
- * JS chunk and zero asset fetches.
+ * texture requests, and nothing that can 404 at runtime. That is a deliberate
+ * performance choice: the preview costs one lazy JS chunk and zero asset
+ * fetches.
  *
  * Dimensions (world units): the cup is ~1.0 wide including the handle and
- * 0.43 tall. Camera distances in camera.ts are tuned against these numbers.
+ * 0.43 tall. The preview camera presets in DrinkScene are tuned to these.
  */
 
 import * as THREE from "three";
