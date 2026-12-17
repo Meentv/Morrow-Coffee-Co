@@ -83,6 +83,10 @@
   --header-h: 76px;
   /* Widened from 1180 so editorial two-column spreads have room to breathe. */
   --container-max: 1280px;
+  /* Phone height of the cinematic film block. `vh` first for browsers without
+     small-viewport units; `svh` keeps the copy above mobile browser chrome. */
+  --cinematic-video-h: 52vh;
+  --cinematic-video-h: clamp(300px, 52svh, 480px);
   color-scheme: light;
 }
 
@@ -427,46 +431,46 @@
 }
 
 /* =========================================================
-   Ritual entrance + hero choreography
+   Cinematic entrance choreography
    ---------------------------------------------------------
-   Act I (the entrance) is time-based CSS animation layered
-   over its own canvas; Act II (the hero) is scroll-driven
-   from React and only needs the canvas fade-in here.
+   The film is a video layer; this block only choreographs
+   the DOM brand card and the honest loading line above it.
+   The global reduced-motion opt-out stops all of it.
    ========================================================= */
 @layer components {
   /* Letters rise from behind a mask, staggered by index. */
-  .intro-wordmark {
+  .cinematic-wordmark {
     overflow: hidden;
     padding-bottom: 0.08em;
   }
 
-  .intro-wordmark span {
+  .cinematic-wordmark span {
     display: inline-block;
     transform: translateY(118%);
     opacity: 0;
     animation: intro-letter 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    animation-delay: calc(0.3s + var(--i) * 0.075s);
+    animation-delay: calc(0.1s + var(--i) * 0.07s);
   }
 
-  .intro-editorial {
+  .cinematic-editorial {
     opacity: 0;
-    animation: intro-editorial 1s ease 1.6s forwards;
+    animation: intro-editorial 0.9s ease 0.75s forwards;
   }
 
-  /* The copy leaves before the camera dives — the network is the story now. */
-  .intro-copy {
-    animation: intro-copy-out 0.9s ease 3.6s forwards;
-  }
-
-  /* Still card (reduced motion / no WebGL): everything present, nothing moving. */
-  .intro-copy.intro-static,
-  .intro-copy.intro-static * {
+  /* Still card (reduced motion): everything present, nothing moving. */
+  .cinematic-static .cinematic-wordmark span,
+  .cinematic-static .cinematic-editorial {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
 
-  /* The3D canvas fades in over its photographic base layer. */
+  /* Honest loading: an indeterminate line, never a fake percentage. */
+  .cinematic-loading {
+    animation: cinematic-loading 1.4s ease-in-out infinite;
+  }
+
+  /* The 3D drink canvas fades in over its photographic base layer. */
   .ritual-canvas-in {
     animation: ritual-canvas-in 0.7s ease 0.05s both;
   }
@@ -490,10 +494,12 @@
   }
 }
 
-@keyframes intro-copy-out {
-  to {
-    opacity: 0;
-    transform: translateY(-14px);
+@keyframes cinematic-loading {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(420%);
   }
 }
 
