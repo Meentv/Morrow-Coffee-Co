@@ -1,12 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
 
-/**
- * Playwright configuration.
- *
- * The E2E spec targets the real app against the mock service layer - no payment
- * provider, no external API. `npm run test:e2e:install` downloads Chromium the
- * first time.
- */
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
@@ -29,8 +22,6 @@ export default defineConfig({
     { name: "mobile-chromium", use: { ...devices["Pixel 7"] } },
   ],
 
-  // Builds and serves the production bundle, so the smoke test exercises what
-  // actually ships (including the SPA fallback in the preview server).
   webServer: {
     command: "npm run build && npm run preview -- --port 4173",
     url: "http://localhost:4173",

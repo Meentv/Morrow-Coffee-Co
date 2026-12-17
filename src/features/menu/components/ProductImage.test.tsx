@@ -55,8 +55,6 @@ describe("ProductImage", () => {
   });
 
   it("transitions transform as well as opacity, so hover zooms ease instead of snapping", () => {
-    // Regression: the img used to carry only `transition-opacity`, which silently
-    // killed every `group-hover:scale-*` zoom on the menu cards and kitchen gallery.
     render(<ProductImage src="/images/latte.jpg" alt="Latte" width={768} height={576} />);
     const cls = screen.getByRole("img", { name: "Latte" }).className;
     expect(cls).toContain("transition-[opacity,transform]");

@@ -4,14 +4,6 @@ import { Seo } from "@/components/seo/Seo";
 import { Container, Section } from "@/components/ui/Container";
 import { PageHero } from "@/components/layout/PageHero";
 
-/**
- * `/terms` - the honest version of an ordering agreement.
- *
- * Key truth: this site does not take payment. Orders are requests that the
- * team confirms, and payment happens however the business confirms it. Nothing
- * here invents a refund policy, a delivery SLA or a jurisdiction the business
- * hasn't decided.
- */
 export default function TermsPage() {
   return (
     <>

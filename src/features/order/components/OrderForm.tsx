@@ -19,19 +19,6 @@ import type { SubmissionReceipt } from "@/types/api";
 
 type OrderReceipt = SubmissionReceipt & { totalCents: number; itemCount: number };
 
-/**
- * Checkout form.
- *
- * Business rules enforced here (none of which the original enforced):
- *  1. Checkout is blocked when the basket is empty - the parent page renders the
- *     empty state, and this form re-checks before submitting.
- *  2. A delivery address is required iff "Local delivery" is selected.
- *  3. The submitted payload carries every line: product id, name, quantity,
- *     unit price in cents, line total in cents, plus the basket total.
- *  4. Double submission is prevented by `isSubmitting`.
- *  5. Failure is surfaced inline and via toast; the basket is only cleared
- *     after a *successful* submission.
- */
 export function OrderForm({ onSuccess }: { onSuccess?: (receipt: OrderReceipt) => void }) {
   const { lines, totals, clear } = useCart();
   const [receipt, setReceipt] = useState<OrderReceipt | null>(null);
@@ -113,7 +100,6 @@ export function OrderForm({ onSuccess }: { onSuccess?: (receipt: OrderReceipt) =
     };
 
     setReceipt(full);
-    // Only clear the basket after the service confirms.
     clear();
     toast.success("Order request received");
     onSuccess?.(full);

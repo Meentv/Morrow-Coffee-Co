@@ -4,15 +4,6 @@ import { createBrowserRouter } from "react-router-dom";
 import { AppLayout } from "./AppLayout";
 import { RouteError } from "@/components/feedback/RouteError";
 
-/**
- * Route table.
- *
- * Every page is a separate chunk (React.lazy + Suspense in AppLayout), so the
- * first visit downloads only the shell; a visitor who never opens /menu never
- * downloads the menu page. Detail routes (`/menu/:itemId`, `/shop/:slug`,
- * `/journal/:slug`) are lazy for the same reason - they are almost never the
- * landing page.
- */
 const HomePage = lazy(() => import("@/pages/HomePage"));
 const MenuPage = lazy(() => import("@/pages/MenuPage"));
 const MenuItemDetailPage = lazy(() => import("@/pages/MenuItemDetailPage"));

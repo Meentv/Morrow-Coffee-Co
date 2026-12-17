@@ -5,18 +5,6 @@ import { NAV_LINKS } from "@/lib/constants";
 import { useSearchStore } from "@/features/search/search.store";
 import { cn } from "@/lib/utils";
 
-/**
- * Mobile navigation panel.
- *
- * The original implementation had four real defects, all fixed here:
- *  1. No Escape key handling.
- *  2. No click-outside dismissal.
- *  3. Focus was never moved into the panel, and never returned to the toggle.
- *  4. `aria-controls` was missing (only `aria-expanded` was present).
- *
- * It is now a disclosure (not a modal dialog): the trigger keeps focus, the
- * panel is a <nav>, and tabbing out of the last link closes it.
- */
 export function MobileNav({
   id,
   open,
@@ -31,7 +19,6 @@ export function MobileNav({
   const panelRef = useRef<HTMLElement>(null);
   const openSearch = useSearchStore((state) => state.openSearch);
 
-  /* Escape closes and returns focus to the toggle. */
   useEffect(() => {
     if (!open) return;
 
@@ -46,7 +33,6 @@ export function MobileNav({
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open, onClose, triggerRef]);
 
-  /* Pointer outside the panel (and outside the toggle) closes. */
   useEffect(() => {
     if (!open) return;
 
@@ -62,12 +48,6 @@ export function MobileNav({
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [open, onClose, triggerRef]);
 
-  /**
-   * Tabbing forward off the last link closes the panel, so focus never moves to
-   * an element hidden behind it. The handler lives on the interactive elements
-   * (links), not on the <nav>, so we don't attach key handlers to a
-   * non-interactive landmark.
-   */
   const closeIfLast = (event: React.KeyboardEvent<HTMLAnchorElement>) => {
     if (event.key !== "Tab" || event.shiftKey) return;
     const focusables = panelRef.current?.querySelectorAll<HTMLAnchorElement>("a[href]");
@@ -83,9 +63,6 @@ export function MobileNav({
       aria-label="Mobile"
       hidden={!open}
       className={cn(
-        // Glass: the panel floats over live page content, so translucency reads
-        // as depth. glass-light carries its own solid fallback for browsers
-        // without backdrop-filter, so contrast never depends on the blur.
         "absolute inset-x-0 top-[calc(var(--header-h)-6px)] rounded-2xl p-2 shadow-card glass-light",
         open ? "block" : "hidden",
       )}

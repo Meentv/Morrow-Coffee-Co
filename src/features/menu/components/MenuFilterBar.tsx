@@ -4,17 +4,6 @@ import { CATEGORY_LABELS, MENU_CATEGORIES } from "../types";
 import { ALL_CATEGORIES, type CategoryFilter } from "../hooks/useMenuFilters";
 import { cn } from "@/lib/utils";
 
-/**
- * Category pills + search field.
- *
- * Accessibility notes:
- *  - Pills use `aria-pressed` (per the brief) inside a labelled group, so the
- *    active filter is announced as "pressed" rather than relying on colour.
- *  - The search input has a real <label> (visually hidden) - the original only
- *    had an aria-label and no associated label element.
- *  - A visually hidden live region announces the result count, so filtering is
- *    perceivable without sight, matching the visible "N items" counter.
- */
 export function MenuFilterBar({
   activeCategory,
   query,
@@ -30,7 +19,6 @@ export function MenuFilterBar({
 }) {
   const searchRef = useRef<HTMLInputElement>(null);
 
-  /* "/" focuses search - a small power-user affordance, skipped while typing. */
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;

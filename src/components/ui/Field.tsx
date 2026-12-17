@@ -8,34 +8,6 @@ import type {
 
 import { cn } from "@/lib/utils";
 
-/**
- * Form field primitives.
- *
- * ── WHY LABELS SIT ABOVE THE FIELD ──────────────────────────────────────────
- * An earlier revision used floating labels: the label started inside the
- * control and animated up over the border. It looked current, but it had two
- * real problems, and the second one was reported from the live site:
- *
- * 1. The floating-label pattern is the one the accessibility research is
- *    against (Penzo, Wroblewski, NN/g, Baymard): tiny 11px text over a border is
- *    harder to read, and it fails at 200% zoom.
- * 2. It collided. The control kept `pt-[22px]` to leave room for the label while
- *    lifted, so in the resting state the label sat *on top of* the placeholder -
- *    "FIRST NAME *" over "Your name" in the same 22px band. That is unreadable,
- *    and it happened on every empty required field.
- *
- * So the label now sits above the control, always visible, never animated, never
- * overlapping. That is: the strongest-label pattern, zero layout maths, and one
- * predictable 48px control everywhere.
- *
- * Two details kept from the research:
- * - **Optional fields are marked "(optional)"**, not required ones with an
- *   asterisk. Asterisks force people to work out what the star means; naming the
- *   minority case doesn't. `required` still sets the real `required` attribute.
- * - **Errors are assertive, hints are quiet**, and both share one slot so the
- *   form never jumps as you tab through it.
- */
-
 type FieldShellProps = {
   id: string;
   label: string;
@@ -44,7 +16,6 @@ type FieldShellProps = {
   required?: boolean;
   className?: string;
   fullWidth?: boolean;
-  /** Renders the control; receives the ids it must wire up. */
   children: (ids: { inputId: string; describedBy: string | undefined }) => ReactNode;
 };
 
@@ -74,10 +45,6 @@ function FieldShell({
 
       {children({ inputId: id, describedBy })}
 
-      {/*
-        Hint and error occupy the same slot, so tabbing through a form with
-        several errors never reflows the fields below.
-      */}
       {error ? (
         <p
           id={errorId}
@@ -103,14 +70,6 @@ function FieldShell({
   );
 }
 
-/**
- * The shared control surface.
- *
- * `h-12` (48px) clears the touch-target minimum on every control, including the
- * textarea's first line, and 16px text on mobile stops iOS zooming the page on
- * focus. No top padding is reserved for a label any more, so the placeholder
- * gets the full height of the control.
- */
 const CONTROL_CLASSES = cn(
   "w-full rounded-xl border border-line bg-paper px-3.5 text-[16px] text-espresso",
   "h-12 sm:text-[15px]",
@@ -236,13 +195,7 @@ export const SelectField = forwardRef<HTMLSelectElement, SelectFieldProps>(funct
             required={required}
             aria-invalid={error ? true : undefined}
             aria-describedby={describedBy}
-            className={cn(
-              CONTROL_CLASSES,
-              "cursor-pointer appearance-none pr-11",
-              // A native select shows its chosen option, so vertical centring
-              // (from h-12) is exactly what's wanted - no label to dodge.
-              className,
-            )}
+            className={cn(CONTROL_CLASSES, "cursor-pointer appearance-none pr-11", className)}
             {...rest}
           >
             {placeholder ? (
@@ -273,11 +226,6 @@ export const SelectField = forwardRef<HTMLSelectElement, SelectFieldProps>(funct
   );
 });
 
-/**
- * A segmented control for short, mutually exclusive choices (pickup vs delivery,
- * how you take your beans). It is a real radio group, so arrow keys work and
- * screen readers announce the options the way they expect.
- */
 export function SegmentedField({
   label,
   error,

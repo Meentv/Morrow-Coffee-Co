@@ -4,19 +4,6 @@ import { AnimatePresence, motion } from "motion/react";
 import type { FaqEntry } from "@/data/faq";
 import { cn } from "@/lib/utils";
 
-/**
- * Accessible FAQ accordion.
- *
- * Original behaviour: any number of items could be open; the panel was a <div>
- * with `max-height: 240px` (so a long answer was clipped) and the trigger was a
- * <button> with no `aria-expanded`/`aria-controls`, no `id` on the panel, and no
- * relationship between the two. The "+" glyph carried the entire open state.
- *
- * Now: one item open at a time (matching the original's visual model of a tidy
- * list), each trigger exposes `aria-expanded` + `aria-controls`, panels are
- * labelled by their trigger, height animates from measured content rather than
- * a magic max-height, and the +/- glyph is decorative.
- */
 export function FaqAccordion({ entries }: { entries: readonly FaqEntry[] }) {
   const [openId, setOpenId] = useState<string | null>(entries[0]?.id ?? null);
   const baseId = useId();

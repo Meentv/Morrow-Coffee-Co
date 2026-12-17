@@ -1,14 +1,6 @@
 @import "tailwindcss";
 
-/* =========================================================
-   Morrow Coffee Co. - design tokens
-   Ported 1:1 from the original assets/css/styles.css `:root`
-   block, then exposed to Tailwind v4 via @theme so utilities
-   such as bg-cream / text-espresso / rounded-card exist.
-   ========================================================= */
-
 @theme {
-  /* --- Core palette (original, unchanged) --- */
   --color-espresso: #2a1c15;
   --color-espresso-2: #3c2a1f;
   --color-cream: #faf6f0;
@@ -16,77 +8,47 @@
   --color-paper: #fffdf9;
   --color-gold: #c98a45;
   --color-gold-2: #e3aa63;
-  /**
-   * Text-safe gold. The brand gold (#c98a45) is only 2.87:1 on paper - fine for
-   * a 14px+ decorative dot or a background, but it fails WCAG AA as small
-   * uppercase label text. #94601f is the same hue, darkened to 5.23:1 on paper
-   * and 4.49:1 on cream-2. Used for eyebrow labels and the menu "category" text.
-   */
   --color-gold-ink: #94601f;
-  /* Focus ring. `gold` is only 2.87:1 on paper and 2.71:1 on cream, which fails
-     the 3:1 non-text contrast requirement for a focus indicator (WCAG 1.4.11).
-     This darker gold clears 3:1 on every surface in the palette, including
-     espresso and espresso-2 where the decorative gold lives. */
   --color-focus: #b0722a;
 
-  /* --- Derived, contrast-checked --- */
   --color-muted: rgba(42, 28, 21, 0.62);
-  --color-muted-strong: #6b5647; /* 4.6:1 on paper - replaces low-contrast muted for small text */
+  --color-muted-strong: #6b5647;
   --color-line: rgba(42, 28, 21, 0.12);
   --color-line-soft: rgba(42, 28, 21, 0.07);
   --color-success: #2f7a4e;
   --color-danger: #a2352b;
   --color-cream-70: rgba(255, 250, 243, 0.7);
-  /**
-   * Danger on a DARK ground. --color-danger (#a2352b) is tuned for cream paper
-   * and is only ~2.1:1 on espresso-deep, so error text in the footer would fail
-   * AA. This is the same hue lifted until it clears 4.5:1 on espresso-deep.
-   */
   --color-danger-soft: #f0a99c;
   --color-cream-60: rgba(255, 250, 243, 0.6);
 
-  /* --- Radii --- */
   --radius-card: 20px;
   --radius-card-lg: 28px;
   --radius-tile: 14px;
 
-  /* --- Shadows --- */
   --shadow-card: 0 18px 50px -22px rgba(42, 28, 21, 0.35);
   --shadow-card-soft: 0 10px 30px -18px rgba(42, 28, 21, 0.28);
 
-  /* --- Typography --- */
   --font-body: "Inter Variable", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
 
-  /* --- Motion --- */
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme {
-  /* --- Fluid type scale ---
-     Enlarged for the editorial rebuild: the display sizes now run bigger and
-     tighter, which is what separates a premium coffee site from a template.
-     The body stays where it was; only the hierarchy changed. */
-  --text-hero: clamp(2.9rem, 9vw, 7rem); /* h1 */
-  --text-display: clamp(2.4rem, 5.8vw, 4.5rem); /* h2 */
-  --text-title: clamp(1.375rem, 2.4vw, 1.875rem); /* h3 */
+  --text-hero: clamp(2.9rem, 9vw, 7rem);
+  --text-display: clamp(2.4rem, 5.8vw, 4.5rem);
+  --text-title: clamp(1.375rem, 2.4vw, 1.875rem);
 
-  /* --- Editorial rhythm --- */
-  /* Section padding: more air than the original. Premium reads as unhurried. */
   --space-section: clamp(80px, 10vw, 148px);
-  /* Micro-type for spec rows (Origin / Process / Roast). */
   --text-micro: 10.5px;
 }
 
-/* ---------- Layout constants (not Tailwind utilities) ---------- */
 :root {
   --header-h: 76px;
-  /* Widened from 1180 so editorial two-column spreads have room to breathe. */
   --container-max: 1280px;
   color-scheme: light;
 }
 
-/* ---------- Base ---------- */
 @layer base {
   *,
   *::before,
@@ -96,7 +58,6 @@
 
   html {
     scroll-behavior: smooth;
-    /* Offset anchor targets so the sticky header never covers headings. */
     scroll-padding-top: calc(var(--header-h) + 12px);
     -webkit-text-size-adjust: 100%;
   }
@@ -110,7 +71,6 @@
     background: var(--color-paper);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    /* Never allow a stray wide child to create a horizontal scrollbar. */
     overflow-x: hidden;
   }
 
@@ -159,7 +119,6 @@
     text-wrap: pretty;
   }
 
-  /* Single, consistent, high-contrast focus ring for every interactive element. */
   :focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 3px;
@@ -171,9 +130,7 @@
   }
 }
 
-/* ---------- Shared editorial primitives ---------- */
 @layer components {
-  /* h1 <em> - the Fraunces italic accent used on every page title */
   .display-em {
     font-family: var(--font-display);
     font-style: italic;
@@ -186,7 +143,6 @@
   }
 }
 
-/* ---------- Reduced motion: global opt-out ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -202,7 +158,6 @@
   }
 }
 
-/* ---------- Screen-reader only utility ---------- */
 @utility sr-only {
   position: absolute;
   width: 1px;
@@ -215,7 +170,6 @@
   border-width: 0;
 }
 
-/* ---------- Reusable layout helpers ---------- */
 @utility container-page {
   width: min(1180px, calc(100% - 2rem));
   margin-inline: auto;
@@ -229,17 +183,12 @@
   padding-block: var(--space-section);
 }
 
-/* Tight, optical display setting for the oversized serif headings. Large type
-   set at body tracking looks amateur; premium editorial pulls it in and drops
-   the line-height. */
 @utility display-tight {
   letter-spacing: -0.03em;
   line-height: 0.92;
   text-wrap: balance;
 }
 
-/* The micro spec row used on bean cards and product panels. Uppercase, wide
-   tracking, quiet colour - the opposite of the big display type beside it. */
 @utility spec-label {
   font-size: var(--text-micro);
   font-weight: 600;
@@ -248,27 +197,10 @@
   color: var(--color-muted-strong);
 }
 
-/* Hairline rule that reads as printed, not as a UI border. */
 @utility rule-hair {
   border-top: 1px solid var(--color-line);
 }
 
-/* =========================================================
-   Liquid glass layer - 2026 redesign
-   ---------------------------------------------------------
-   Glass is ADDITIVE, not a repaint. The paper/cream editorial
-   system stays the foundation; glass is for floating UI only
-   (nav, cart drawer, modals, toasts) and for panels that sit
-   ON photography. Never for body copy on a light ground -
-   coffee is tactile, and a transparent reading surface is a
-   legibility tax with no visual payoff.
-
-   Espresso/roasted-brown below are the brief's palette,
-   reconciled with the existing tokens: --color-espresso stays
-   the warm #2a1c15 used everywhere, and --color-espresso-deep
-   is the brief's #17110E for full-bleed cinematic stages where
-   maximum depth is wanted.
-   ========================================================= */
 @theme {
   --color-espresso-deep: #17110e;
   --color-roasted: #34221b;
@@ -276,8 +208,6 @@
   --color-caramel: #b88a55;
   --color-ivory: #f6f0e7;
 
-  /* Glass surfaces. Two variants because glass over a photo needs
-     more opacity than glass over cream to keep text readable. */
   --glass-blur: 22px;
   --glass-saturate: 140%;
 }
@@ -292,8 +222,6 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Glass that sits on light grounds - cream-tinted instead of white,
-   with a darker hairline so the edge is visible on paper. */
 @utility glass-light {
   background: rgba(255, 253, 249, 0.72);
   backdrop-filter: blur(18px) saturate(160%);
@@ -304,8 +232,6 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
-/* Browsers without backdrop-filter (or with it disabled) get a solid
-   surface instead of unreadable text over a photo. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass {
     background: rgba(23, 17, 14, 0.88);
@@ -315,12 +241,6 @@
   }
 }
 
-/* ---------- Gooey footer bubbles ----------
-   Adapted from Zed Dash's "CSS Gooey footer" (MIT, 2019) as supplied in the
-   Sodaworks reference. The goo is an SVG filter: blur the circles, then push
-   alpha through a steep colour matrix so the blurred edges snap into a single
-   merged silhouette. The matrix values come from that reference and are tuned
-   here for a warm footer rather than electric blue. */
 @utility goo-bubbles {
   position: absolute;
   top: 0;
@@ -329,8 +249,6 @@
   height: 1rem;
   background: var(--goo-color, var(--color-espresso-deep));
   filter: url("#morrow-blob");
-  /* Clip AFTER the filter so bubbles only show above the edge - otherwise the
-     blurred ring leaks a faint halo inside the footer. */
   clip-path: inset(-16rem 0 0 0);
   pointer-events: none;
 }
@@ -376,8 +294,6 @@
   }
 }
 
-/* ---------- Journal article typography ---------- */
-
 .article-p {
   margin-top: 1.15em;
   font-size: clamp(16px, 1.1vw, 17.5px);
@@ -391,7 +307,6 @@
   color: var(--text-muted-strong);
 }
 
-/* Drop cap - editorial signal that this is a long read, not a product page. */
 .article-first::first-letter {
   float: left;
   font-family: var(--font-display);

@@ -14,15 +14,6 @@ function isCategory(value: string | null): value is MenuCategory {
   return value !== null && (MENU_CATEGORIES as readonly string[]).includes(value);
 }
 
-/**
- * Category filtering + text search in one hook, backed by the URL.
- *
- * - `?cat=coffee` deep-links straight to a filtered menu (required by the
- *   brief) and survives a refresh, a share, and the back button.
- * - `?q=latte` does the same for search, so a shared link reproduces results.
- * - Both are driven off `useSearchParams`, so the browser's back button
- *   naturally undoes a filter change instead of desynchronising state.
- */
 export function useMenuFilters(items: readonly MenuItem[] = MENU_ITEMS) {
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -54,8 +45,6 @@ export function useMenuFilters(items: readonly MenuItem[] = MENU_ITEMS) {
           else next.delete(QUERY_PARAM);
           return next;
         },
-        // Search keystrokes replace rather than push, so typing doesn't flood
-        // the history stack with one entry per character.
         { replace: true, preventScrollReset: true },
       );
     },
@@ -82,8 +71,6 @@ export function useMenuFilters(items: readonly MenuItem[] = MENU_ITEMS) {
       if (!matchesCategory) return false;
       if (!needle) return true;
 
-      // Search name + description + category label, matching the original
-      // behaviour of matching against the card's full text content.
       const haystack = `${item.name} ${item.description} ${item.category}`.toLowerCase();
       return haystack.includes(needle);
     });

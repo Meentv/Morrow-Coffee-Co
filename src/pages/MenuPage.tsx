@@ -25,20 +25,12 @@ export default function MenuPage() {
   const { items, resultCount, activeCategory, query, setCategory, setQuery, reset, isFiltered } =
     useMenuFilters(MENU_ITEMS);
 
-  // Favourites are a second, optional lens on the same catalogue - a local
-  // list, never a server one (see the favourites store).
   const favouriteIds = useFavouritesStore((state) => state.ids);
   const [favouritesOnly, setFavouritesOnly] = useState(false);
   const visibleItems = favouritesOnly
     ? items.filter((item) => favouriteIds.includes(item.id))
     : items;
 
-  /**
-   * Preserved behaviour: the original `initCheckout` refused to leave the page
-   * with an empty basket and toasted "Your basket is empty". Same rule, but the
-   * button is now a real link-styled button with an explicit disabled state so
-   * the outcome is predictable before the click.
-   */
   const handleContinue = () => {
     if (lines.length === 0) {
       toast.info("Your basket is empty. Add something first.");
@@ -177,14 +169,12 @@ export default function MenuPage() {
             </Reveal>
           </div>
 
-          {/* Seasonal collection - only rendered while the drop is active. */}
           <div className="mt-[clamp(40px,6vw,64px)]">
             <SeasonalBand />
           </div>
         </Container>
       </Section>
 
-      {/* Concept menu - proposals, clearly labelled, never orderable. */}
       <Section tone="cream">
         <Container>
           <ProposedConcepts />

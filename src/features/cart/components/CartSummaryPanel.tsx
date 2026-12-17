@@ -6,10 +6,6 @@ import { formatCents } from "@/lib/currency";
 import type { CartLine, CartTotals } from "@/features/menu/types";
 import { cn } from "@/lib/utils";
 
-/**
- * The "your order" side panel used on the menu page (original `.order-side`).
- * On the order page a variant of this content sits above the form.
- */
 export function CartSummaryPanel({
   lines,
   totals,
@@ -20,9 +16,7 @@ export function CartSummaryPanel({
   lines: CartLine[];
   totals: CartTotals;
   className?: string;
-  /** Compact rows (no images/steppers) - used where space is tight. */
   compact?: boolean;
-  /** Slot for the primary action, so the panel owns layout not behaviour. */
   children?: React.ReactNode;
 }) {
   return (

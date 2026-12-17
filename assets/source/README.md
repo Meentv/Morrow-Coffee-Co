@@ -15,8 +15,6 @@ as the hero still under reduced motion. The master itself is never published.
 - `morrow-ritual-master.mp4` — the film (854 × 480, 24 fps, 25.04 s, H.264 + AAC,
   7.9 MB): the MORROW wordmark, the pour, the stir and the finished cup in one
   continuous take.
-- `873909502718799330.mov` — the previous hero footage master (736 × 414,
-  30 fps, 25.65 s, 2.55 MB), the same ritual at a lower resolution.
 
 If the film is ever used again, encode it and put the web files in `public/media/`
 — never the master.

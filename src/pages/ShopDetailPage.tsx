@@ -10,15 +10,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { BEANS, getBeanBySlug } from "@/data/beans";
 import { formatCents } from "@/lib/currency";
 
-/**
- * `/shop/:slug` - one coffee, whole story.
- *
- * The grid card already carries the full spec, so this page earns its length
- * with the parts a bag page actually needs: the story behind the roast, the
- * tasting notes at size, the brew guidance we can honestly give (only what the
- * data supports), and the same buy panel the card uses - one implementation,
- * two placements.
- */
 export default function ShopDetailPage() {
   const { slug } = useParams();
   const bean = slug ? getBeanBySlug(slug) : undefined;
@@ -108,8 +99,6 @@ export default function ShopDetailPage() {
                 {bean.tagline}
               </p>
 
-              {/* The story is the honest version: what this coffee is, never a
-                  fictional farm biography. */}
               <p className="mt-5 text-[15px] leading-[1.8] text-muted-strong">
                 {bean.name} is a {bean.roast.toLowerCase()}-roasted coffee from {bean.origin},
                 processed by {bean.process.toLowerCase()} and roasted in small batches here at

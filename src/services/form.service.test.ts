@@ -1,24 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-/**
- * The transport is the one place that can lie to a customer ("we sent it"),
- * so it is tested for both branches: unconfigured (demo) and configured (real
- * EmailJS send). The EmailJS SDK is mocked so no network is touched.
- */
 const sendMock = vi.fn();
 
 vi.mock("@emailjs/browser", () => ({
   default: { send: (...args: unknown[]) => sendMock(...args) },
 }));
 
-/**
- * Load a fresh copy of the service with the given env in place.
- *
- * `vi.stubEnv` is used rather than assigning `import.meta.env` directly: a
- * manual save/restore leaks values between tests (a partially-configured test
- * inherited the previous test's keys and reported live mode). Empty string
- * stands in for "not set", because the service trims and treats it as absent.
- */
 async function loadService(env: Record<string, string>) {
   vi.resetModules();
   for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value);
@@ -101,7 +88,6 @@ describe("form.service - live mode (EmailJS configured)", () => {
     expect(templateId).toBe(KEYS.VITE_EMAILJS_TEMPLATE_ID);
     expect(options).toEqual({ publicKey: KEYS.VITE_EMAILJS_PUBLIC_KEY });
 
-    // The reply address must reach the template, or replies go nowhere.
     expect(params.reply_to).toBe("ada@example.com");
     expect(params.reply_name).toBe("Ada");
     expect(params.form_type).toBe("order");
@@ -172,8 +158,6 @@ describe("notification recipient", () => {
     expect(result.ok).toBe(true);
 
     const params = sendMock.mock.calls[0]?.[2] as Record<string, string>;
-    // Passed as a template variable so the address is reviewable in the repo
-    // rather than living only inside the EmailJS dashboard.
     expect(params.to_email).toBe("alameenahmed588@gmail.com");
   });
 

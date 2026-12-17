@@ -2,11 +2,6 @@ import type { ElementType, ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-/**
- * The original `.container`: width min(1180px, 100% - 40px), 32px gutters on
- * small screens. `width` + `margin-inline` rather than max-width so the side
- * gutter is exact at every viewport.
- */
 type ContainerProps = {
   children: ReactNode;
   className?: string;
@@ -28,7 +23,6 @@ export function Container({ children, className, as: Tag = "div", ...rest }: Con
   );
 }
 
-/** A page section with the original vertical rhythm. */
 export function Section({
   children,
   className,

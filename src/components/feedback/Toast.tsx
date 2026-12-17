@@ -61,12 +61,6 @@ function ToastItem({ toast }: { toast: Toast }) {
   );
 }
 
-/**
- * Single, polite live region for the whole app. `aria-live="polite"` means a
- * screen reader announces new toasts without interrupting what the user is
- * typing. Errors still land here rather than in a second assertive region,
- * matching the original site's single-toast behaviour without the noise.
- */
 export function ToastViewport() {
   const toasts = useToastStore((state) => state.toasts);
 

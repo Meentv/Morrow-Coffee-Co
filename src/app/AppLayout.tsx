@@ -9,21 +9,11 @@ import { useCartSync } from "@/features/cart/hooks/useCartSync";
 import { OpeningFilm } from "@/features/film/OpeningFilm";
 import { SearchDialog } from "@/features/search/SearchDialog";
 
-/**
- * The one shared layout: skip link, header, routed content, footer, toasts.
- * Pages are rendered through <Outlet> so no page re-declares chrome.
- */
 export function AppLayout() {
   const location = useLocation();
 
-  // Cross-tab basket synchronisation lives at the app root, once.
   useCartSync();
 
-  /**
-   * Client-side navigation does not reset scroll the way a page load does.
-   * The original site was multi-page, so every link jumped to the top - this
-   * preserves that expectation, except when the URL carries a hash target.
-   */
   useEffect(() => {
     if (location.hash) return;
     window.scrollTo({ top: 0, behavior: "auto" });

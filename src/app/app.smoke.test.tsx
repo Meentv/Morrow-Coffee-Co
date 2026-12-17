@@ -5,15 +5,6 @@ import { renderAt } from "@/test/renderWithRouter";
 import { resetCartStore } from "@/features/cart/store/cart.store";
 import { useToastStore } from "@/components/feedback/toast.store";
 
-/**
- * Whole-app smoke test.
- *
- * Mounts the *real* route table (`routes` from app/router.tsx) at each path, so
- * this exercises the actual shell, page, store and Suspense wiring, including
- * every lazily-loaded page.
- *
- * This is the "does the built app render" proof that does not need a browser.
- */
 beforeEach(() => {
   resetCartStore();
   useToastStore.getState().clear();
@@ -22,18 +13,14 @@ beforeEach(() => {
 describe("every route mounts and renders its content", () => {
   it("/ - home", async () => {
     renderAt("/");
-    // Hero headline.
     expect(
       await screen.findByRole("heading", { level: 1, name: /Some moments are made to be/i }),
     ).toBeVisible();
-    // Every chapter heading that remains on the homepage.
     expect(screen.getByRole("heading", { name: /Good things take/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Find your/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /From bean/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /more to a good/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Until the/i })).toBeInTheDocument();
-    // The homepage has two newsletter placements - the closing chapter and the
-    // gooey footer - so assert both exist rather than assuming a single field.
     expect(screen.getAllByLabelText("Email address").length).toBeGreaterThanOrEqual(2);
   });
 
@@ -41,8 +28,6 @@ describe("every route mounts and renders its content", () => {
     renderAt("/menu");
     expect(await screen.findByRole("heading", { level: 1, name: /Take your/i })).toBeVisible();
     expect(screen.getByRole("searchbox", { name: "Search the menu" })).toBeInTheDocument();
-    // 12 verified product cards + 8 proposed concept cards, told apart by
-    // their labelled-by prefixes (concepts live below the catalogue).
     const articles = screen.getAllByRole("article");
     expect(
       articles.filter((el) => (el.getAttribute("aria-labelledby") ?? "").startsWith("item-")),
@@ -100,7 +85,6 @@ describe("every route mounts and renders its content", () => {
   it("/shop - bean shop", async () => {
     renderAt("/shop");
     expect(await screen.findByRole("heading", { level: 1, name: /Beans worth/i })).toBeVisible();
-    // Six coffees, each rendered as an article with its own add button.
     expect(screen.getAllByRole("article").length).toBe(6);
     expect(screen.getAllByRole("button", { name: /Add .* to basket/i }).length).toBe(6);
   });
@@ -170,7 +154,6 @@ describe("metadata", () => {
   it("omits a canonical URL while VITE_SITE_URL is unset", async () => {
     renderAt("/menu");
     await waitFor(() => expect(document.title).toMatch(/Menu/));
-    // The brief forbids inventing a domain; no canonical should be emitted.
     expect(document.querySelector('link[rel="canonical"]')).toBeNull();
   });
 });

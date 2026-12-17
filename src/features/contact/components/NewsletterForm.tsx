@@ -9,26 +9,6 @@ import type { SubmissionReceipt } from "@/types/api";
 import { IconCheck } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
-/**
- * Newsletter subscription.
- *
- * Original behaviour: a bare email input inside a <form> that, on submit,
- * immediately fired a success toast and reset - with no validation beyond the
- * browser's, no loading state, and no error path.
- *
- * Now: validated, with a real pending state, a success state that survives the
- * reset, and an inline error that is announced. The success copy is honest
- * about demo mode.
- */
-/**
- * Two placements, one implementation.
- *
- * `panel` is the existing homepage card (dark card on cream). `footer` is the
- * variant the gooey footer needs: a pill-shaped glass field that reads as one
- * control, sitting on the espresso ground next to oversized display type.
- * Both share the same schema, service call and demo-mode honesty - only the
- * chrome differs, so a fix to validation fixes both.
- */
 export function NewsletterForm({ variant = "panel" }: { variant?: "panel" | "footer" }) {
   const [receipt, setReceipt] = useState<SubmissionReceipt | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
@@ -131,8 +111,6 @@ export function NewsletterForm({ variant = "panel" }: { variant?: "panel" | "foo
           </button>
         </div>
 
-        {/* One live region for all three states, so a screen reader hears the
-            outcome once rather than three separate announcements. */}
         <p
           id="footer-newsletter-note"
           aria-live="polite"
@@ -198,13 +176,6 @@ export function NewsletterForm({ variant = "panel" }: { variant?: "panel" | "foo
           {failure}
         </p>
       ) : null}
-
-      {/*
-        No permanent "demo mode" caption. The honesty rule is that we never
-        *claim* a send that didn't happen - which the success state still
-        handles: in demo mode the receipt says plainly that nothing was sent.
-        A working form shouldn't carry an apology underneath it at all times.
-      */}
     </form>
   );
 }

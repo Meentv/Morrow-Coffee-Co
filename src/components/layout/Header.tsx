@@ -14,33 +14,18 @@ import { cn } from "@/lib/utils";
 
 const MOBILE_NAV_ID = "mobile-navigation";
 
-/**
- * Sticky, translucent header - same visual behaviour as the original.
- * Desktop shows inline links; below 900px the disclosure panel takes over,
- * matching the original breakpoint.
- */
 export function Header({ inert = false }: { inert?: boolean } = {}) {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const openSearch = useSearchStore((state) => state.openSearch);
   const location = useLocation();
   const reduceMotion = useReducedMotion();
 
-  /**
-   * Any navigation closes the mobile panel - and this happens *without* an
-   * effect and without setting state during render.
-   *
-   * We store the URL the panel was opened on rather than a boolean, then derive
-   * "is it open" by comparison. When the route changes the comparison simply
-   * stops matching, so the panel closes on the same render as the new page -
-   * no extra paint with the overlay still showing, no cascading re-render.
-   */
   const currentLocation = `${location.pathname}${location.search}`;
   const [openedOn, setOpenedOn] = useState<string | null>(null);
   const mobileOpen = openedOn !== null && openedOn === currentLocation;
 
   const closeMobile = () => setOpenedOn(null);
 
-  /* Close if the viewport grows past the breakpoint while the panel is open. */
   useEffect(() => {
     if (!mobileOpen) return;
     const mq = window.matchMedia("(min-width: 900px)");
@@ -57,7 +42,6 @@ export function Header({ inert = false }: { inert?: boolean } = {}) {
         <Container className="flex h-[var(--header-h)] items-center justify-between gap-6">
           <Brand />
 
-          {/* Desktop navigation */}
           <nav aria-label="Main" className="hidden min-[900px]:block">
             <ul className="flex items-center gap-[clamp(18px,3vw,34px)]">
               {NAV_LINKS.map((link) => (

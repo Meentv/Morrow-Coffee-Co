@@ -9,7 +9,6 @@ export type Toast = {
   id: string;
   message: string;
   variant: ToastVariant;
-  /** ms; 0 = sticky until dismissed. */
   duration: number;
 };
 
@@ -20,18 +19,12 @@ type ToastState = {
   clear: () => void;
 };
 
-/**
- * Toast store. Kept outside React so services and stores can raise a toast
- * without a hook. The viewport (ToastViewport) is the single aria-live region,
- * so there is no risk of duplicate announcements.
- */
 export const useToastStore = create<ToastState>()((set) => ({
   toasts: [],
 
   push: (message, variant = "info", duration = TOAST_DURATION_MS) => {
     const id = createReference("toast");
     set((state) => {
-      // Avoid stacked duplicates of the exact same message (e.g. double-click add).
       const duplicate = state.toasts.find(
         (toast) => toast.message === message && toast.variant === variant,
       );
@@ -39,7 +32,6 @@ export const useToastStore = create<ToastState>()((set) => ({
         ? state.toasts.filter((toast) => toast.id !== duplicate.id)
         : state.toasts;
 
-      // Cap the stack so a burst of errors can't cover the page.
       const trimmed = withoutDuplicate.slice(-2);
       return { toasts: [...trimmed, { id, message, variant, duration }] };
     });
@@ -51,7 +43,6 @@ export const useToastStore = create<ToastState>()((set) => ({
   clear: () => set({ toasts: [] }),
 }));
 
-/** Imperative helpers for use in stores/services/callbacks. */
 export const toast = {
   success: (message: string, duration?: number) =>
     useToastStore.getState().push(message, "success", duration),

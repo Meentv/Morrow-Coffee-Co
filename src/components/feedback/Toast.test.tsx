@@ -45,7 +45,6 @@ describe("toast notifications", () => {
 
     await user.click(screen.getByRole("button", { name: /Dismiss notification/i }));
 
-    // AnimatePresence keeps the node mounted until its exit animation ends.
     await waitFor(() => expect(screen.queryByText("Dismiss me")).not.toBeInTheDocument());
   });
 

@@ -3,18 +3,6 @@ import type { CartLine } from "@/features/menu/types";
 import { formatCents, lineTotalCents } from "@/lib/currency";
 import { CART_LIMITS } from "@/lib/constants";
 
-/**
- * One basket line with quantity controls.
- *
- * The original had only a remove (×) button - you could not change quantity
- * without re-adding from the menu, and there was no way to add a second of the
- * same item from the basket itself. Quantity steppers are additive to the
- * preserved behaviour, not a replacement for it: the × still removes the line.
- *
- * Stepper buttons carry explicit accessible names that include the product, so
- * a screen-reader user tabbing through a long basket never has to guess which
- * "minus" they are on.
- */
 export function CartLineItem({ line, compact = false }: { line: CartLine; compact?: boolean }) {
   const increment = useCartStore((state) => state.increment);
   const decrement = useCartStore((state) => state.decrement);
@@ -57,8 +45,6 @@ export function CartLineItem({ line, compact = false }: { line: CartLine; compac
           loading="lazy"
           decoding="async"
           className="size-12 shrink-0 rounded-lg bg-cream-2 object-cover"
-          // Decorative: the adjacent text already names the product, so an alt
-          // here would make a screen reader announce the product twice.
           onError={(event) => {
             event.currentTarget.style.visibility = "hidden";
           }}

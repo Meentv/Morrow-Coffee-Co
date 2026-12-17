@@ -106,8 +106,8 @@ describe("cart: removing and quantity changes", () => {
   });
 
   it("decrement lowers quantity by one", () => {
-    actions().increment(latte.id); // 2
-    actions().decrement(latte.id); // 1
+    actions().increment(latte.id);
+    actions().decrement(latte.id);
     expect(actions().lines.find((l) => l.id === latte.id)?.quantity).toBe(1);
   });
 
@@ -139,8 +139,8 @@ describe("cart: removing and quantity changes", () => {
 
 describe("cart: totals", () => {
   it("sums line totals in integer cents", () => {
-    actions().addItem(latte, 2); // 1100
-    actions().addItem(croissant, 3); // 1140
+    actions().addItem(latte, 2);
+    actions().addItem(croissant, 3);
     const totals = computeTotals(actions().lines);
     expect(totals.subtotalCents).toBe(2240);
     expect(totals.totalCents).toBe(2240);
@@ -209,7 +209,6 @@ describe("cart: defensive parsing of persisted payloads", () => {
 describe("cart: persistence", () => {
   it("writes the basket to localStorage under the legacy key", async () => {
     actions().addItem(latte, 2);
-    // persist middleware writes synchronously on set
     const raw = localStorage.getItem("morrow-cart");
     expect(raw).toBeTruthy();
     const parsed = JSON.parse(raw as string) as {

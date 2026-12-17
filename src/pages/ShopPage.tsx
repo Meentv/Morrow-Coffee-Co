@@ -12,17 +12,6 @@ import { useCart } from "@/features/cart/hooks/useCart";
 import { BEANS, ROAST_LEVELS, type RoastLevel } from "@/data/beans";
 import { cn } from "@/lib/utils";
 
-/**
- * The retail coffee shop.
- *
- * Kept as its own route rather than folding beans into /menu, because a bag of
- * beans and a flat white are different purchases: one is posted, one is handed
- * over the counter. Both still land in the same persisted basket.
- *
- * The roast filter is local state only - there are six coffees, so a deep-link
- * URL would be ceremony for nothing. Search still lives on /menu.
- */
-
 const FILTERS = ["All roasts", ...ROAST_LEVELS] as const;
 type Filter = (typeof FILTERS)[number];
 
@@ -55,7 +44,6 @@ export default function ShopPage() {
 
       <Section>
         <Container>
-          {/* Editorial intro + filter, on one baseline */}
           <div className="mb-9 flex flex-col justify-between gap-6 border-b border-line-soft pb-6 min-[860px]:flex-row min-[860px]:items-end">
             <div>
               <p className="spec-label">Roasted to order</p>
@@ -117,10 +105,6 @@ export default function ShopPage() {
               ) : null}
             </div>
 
-            {/* Side rail: basket + the practical facts people ask about.
-                A plain div, not an <aside> - CartSummaryPanel already renders
-                the complementary landmark, and nesting landmarks makes the
-                screen-reader outline confusing. */}
             <div className="flex flex-col gap-5 min-[1060px]:sticky min-[1060px]:top-[calc(var(--header-h)+24px)]">
               <CartSummaryPanel lines={lines} totals={totals} />
               <div className="rounded-card border border-line bg-cream p-5">

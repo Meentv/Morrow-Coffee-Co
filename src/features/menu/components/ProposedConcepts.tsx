@@ -6,16 +6,6 @@ import { isSeasonalActive } from "@/data/seasonal";
 import { PROPOSED_FAMILY_LABELS, type ProposedFamily } from "../types";
 import { PROPOSED_ITEMS } from "@/data/menuProposed";
 
-/**
- * The concept menu - every proposed product, grouped by family, behind one
- * unmistakable notice.
- *
- * This section is the difference between "an idea on a page" and "a product
- * for sale": the notice says it in plain language, the cards repeat it on
- * every photo, and nothing here can reach the cart because no entry carries a
- * price. Remove this section and the proposals simply stop being visible -
- * the activation switch lives in `PROPOSED_ITEMS`, not in the markup.
- */
 export function ProposedConcepts({ id = "concepts" }: { id?: string }) {
   const visible = PROPOSED_ITEMS.filter((item) => item.family !== "seasonal" || isSeasonalActive());
 

@@ -18,8 +18,8 @@ beforeEach(() => {
 });
 
 function seedCart() {
-  useCartStore.getState().addItem(latte, 2); // 1100
-  useCartStore.getState().addItem(croissant, 1); // 380
+  useCartStore.getState().addItem(latte, 2);
+  useCartStore.getState().addItem(croissant, 1);
 }
 
 describe("order page: empty basket", () => {
@@ -86,7 +86,6 @@ describe("order page: validation", () => {
       await screen.findByText("We need a delivery address for local delivery"),
     ).toBeInTheDocument();
 
-    // Nothing was submitted.
     expect(useCartStore.getState().lines).toHaveLength(2);
   });
 
@@ -239,7 +238,6 @@ describe("order page: service failure", () => {
     expect(await screen.findByText("We couldn’t reach the kitchen.")).toBeInTheDocument();
     expect(screen.getByText(/That didn’t go through/i)).toBeInTheDocument();
 
-    // The basket must survive a failed submission.
     expect(useCartStore.getState().lines).toHaveLength(2);
     expect(useToastStore.getState().toasts[0]?.variant).toBe("error");
   }, 15000);

@@ -1,20 +1,3 @@
-/**
- * Retail coffee - the beans we sell by the bag.
- *
- * Every product is a single coffee with one or more purchasable variants. A
- * variant is a weight option; a grind choice is applied to it without changing
- * the price. That keeps the data flat and makes the price of anything the
- * customer can actually buy explicit and unambiguous.
- *
- * Money is integer cents, exactly like the rest of the app. `1900` is $19.00.
- *
- * Honesty notes:
- *  - Roast dates and tasting notes describe the shop's own offering; they are
- *    not invented certifications. `origin` states what the label states.
- *  - There is no stock count here because there is no inventory system. The
- *    shop says "roasted to order" rather than pretending to track units.
- */
-
 export const WEIGHT_OPTIONS = ["250g", "500g", "1kg"] as const;
 export type WeightOption = (typeof WEIGHT_OPTIONS)[number];
 
@@ -31,39 +14,28 @@ export const ROAST_LEVELS = ["Light", "Medium", "Medium-dark", "Dark"] as const;
 export type RoastLevel = (typeof ROAST_LEVELS)[number];
 
 export type BeanVariant = {
-  /** Stable id used in the basket: `${beanId}__${weight}__${grindSlug}`. */
   id: string;
   weight: WeightOption;
-  /** Integer cents for one bag of this weight. */
   priceCents: number;
-  /** Grams, for the "price per 100g" comparison the shop shows. */
   grams: number;
 };
 
 export type BeanProduct = {
   slug: string;
   name: string;
-  /** Short editorial line, shown on the card. */
   tagline: string;
   origin: string;
   region: string;
   process: string;
   roast: RoastLevel;
-  /** Tasting notes - three words, the way a bag would list them. */
   notes: readonly [string, string, string];
   description: string;
   image: string;
   width: number;
   height: number;
   alt: string;
-  /**
-   * Base price for 250g in cents. Variant prices are derived from this so the
-   * bigger bags can offer a genuine saving without hand-maintaining 3 numbers.
-   */
   basePriceCents: number;
-  /** Shown as a badge on the card, e.g. "Best seller". */
   badge?: string;
-  /** Featured on the homepage shop strip. */
   featured?: boolean;
 };
 
@@ -73,10 +45,6 @@ export const WEIGHT_GRAMS: Record<WeightOption, number> = {
   "1kg": 1000,
 };
 
-/**
- * Bigger bags are cheaper per gram - 500g is 1.85× the 250g price rather than
- * 2×, and 1kg is 3.4×. Rounded to whole cents so the arithmetic stays exact.
- */
 export function variantPriceCents(basePriceCents: number, weight: WeightOption): number {
   switch (weight) {
     case "250g":
@@ -95,7 +63,6 @@ export function grindSlug(grind: GrindOption): string {
     .replace(/^-|-$/g, "");
 }
 
-/** Every weight a bean can be bought in. */
 export function variantsFor(bean: BeanProduct): BeanVariant[] {
   return WEIGHT_OPTIONS.map((weight) => ({
     id: `${bean.slug}__${weight}`,
@@ -105,11 +72,6 @@ export function variantsFor(bean: BeanProduct): BeanVariant[] {
   }));
 }
 
-/**
- * The basket id for one exact purchase. The grind is part of the id because a
- * bag ground for espresso is not interchangeable with a bag left whole - they
- * must be separate lines, not the same line twice.
- */
 export function basketIdFor(bean: BeanProduct, weight: WeightOption, grind: GrindOption): string {
   return `${bean.slug}__${weight}__${grindSlug(grind)}`;
 }
@@ -230,7 +192,6 @@ export function getBeanBySlug(slug: string): BeanProduct | undefined {
 
 export const FEATURED_BEANS: readonly BeanProduct[] = BEANS.filter((bean) => bean.featured);
 
-/** Price per 100g, in cents - used for the honest "value per gram" line. */
 export function pricePer100g(priceCents: number, grams: number): number {
   return Math.round((priceCents / grams) * 100);
 }

@@ -1,14 +1,5 @@
 import { z } from "zod";
 
-/**
- * Kitchen / private-chef enquiry.
- *
- * Field set and option lists are migrated verbatim from the original
- * `#chefForm`. The original form had **no name attributes and no ids**, so its
- * labels were not associated with their inputs and the data could not be
- * submitted anywhere. All four fields are now named, typed and validated.
- */
-
 export const EVENT_TYPES = [
   "Office gathering",
   "Private breakfast",
@@ -22,13 +13,6 @@ export const GUEST_COUNTS = ["Under 20", "20–50", "50–100", "100+"] as const
 export type EventType = (typeof EVENT_TYPES)[number];
 export type GuestCount = (typeof GUEST_COUNTS)[number];
 
-/**
- * The original had one "Email or phone" field. It is now split deliberately:
- * `email` is required and is used as the Reply-To so a chef can answer the
- * enquiry directly, and `contact` is an optional phone number. A field that
- * accepts either cannot be used for replies without guessing, and guessing
- * produces undeliverable mail.
- */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE = /^\+?[\d\s().-]{7,20}$/;
 

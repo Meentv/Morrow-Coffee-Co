@@ -4,15 +4,6 @@ import { BEANS } from "@/data/beans";
 import { journalLatest } from "@/data/journal";
 import { CATEGORY_LABELS } from "@/features/menu/types";
 
-/**
- * The Smart Search index - one flat list over everything a visitor can reach.
- *
- * Verified menu items, proposed concepts (searchable but clearly labelled and
- * linking to the concept sheet, never to a purchase), retail coffees, journal
- * notes and the site's own pages. Built once at module load from the same data
- * files the pages render from, so search can never disagree with the menu.
- */
-
 export type SearchKind = "menu" | "concept" | "coffee" | "journal" | "page";
 
 export type SearchEntry = {
@@ -24,7 +15,6 @@ export type SearchEntry = {
   keywords: string;
 };
 
-/** Static pages worth jumping to. */
 const PAGE_ENTRIES: SearchEntry[] = [
   {
     id: "page-home",
@@ -102,7 +92,6 @@ const PAGE_ENTRIES: SearchEntry[] = [
 
 let cachedIndex: SearchEntry[] | null = null;
 
-/** The full index, built once and reused across keystrokes. */
 export function getSearchIndex(): SearchEntry[] {
   if (cachedIndex) return cachedIndex;
 
@@ -145,12 +134,6 @@ export function getSearchIndex(): SearchEntry[] {
   return cachedIndex;
 }
 
-/**
- * Rank the index for a query. Title hits beat subtitle hits beat keyword
- * hits; ties keep the index order (menu first). Case-insensitive substring
- * matching - no fuzzy engine, because "cappucino" should not silently return
- * cappuccino when a typo'd search that finds nothing is the honest outcome.
- */
 export function searchIndex(query: string, limit = 8): SearchEntry[] {
   const needle = query.trim().toLowerCase();
   if (!needle) return [];
@@ -179,7 +162,6 @@ export function searchIndex(query: string, limit = 8): SearchEntry[] {
     .map((hit) => hit.entry);
 }
 
-/** Suggestions for the empty state - the four places most people want. */
 export function defaultSuggestions(): SearchEntry[] {
   const index = getSearchIndex();
   const wanted = ["page-menu", "menu-honey-oat-latte", "page-shop", "page-journal"];

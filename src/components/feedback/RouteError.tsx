@@ -3,11 +3,6 @@ import { isRouteErrorResponse, useRouteError, Link } from "react-router-dom";
 import { Container } from "@/components/ui/Container";
 import { IconSpark } from "@/components/ui/icons";
 
-/**
- * Route-level error boundary. A failed lazy chunk (common on flaky mobile
- * networks after a redeploy) shows a recoverable message with a retry, rather
- * than a blank page - which is what the original did on any JS error.
- */
 export function RouteError() {
   const error = useRouteError();
 

@@ -52,7 +52,6 @@ describe("lineTotalCents", () => {
   });
 
   it("never produces floating point drift", () => {
-    // 0.1 + 0.2 !== 0.3 in floats; 10 + 20 === 30 in cents.
     const sum = lineTotalCents(10, 1) + lineTotalCents(20, 1);
     expect(sum).toBe(30);
     expect(Number.isInteger(sum)).toBe(true);

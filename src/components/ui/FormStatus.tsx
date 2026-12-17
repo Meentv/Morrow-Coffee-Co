@@ -1,15 +1,6 @@
 import type { SubmissionReceipt } from "@/types/api";
 import { IconCheck } from "@/components/ui/icons";
 
-/**
- * Inline success panel for a submitted form.
- *
- * The success copy is deliberately split into two clauses:
- *   1. what the app actually did (accepted the details locally / sent them), and
- *   2. the business promise it cannot keep yet (a human will reply).
- * In demo mode clause 1 is explicit that nothing left the browser, so no one is
- * misled into thinking their order reached a kitchen.
- */
 export function FormSuccess({
   title,
   receipt,
@@ -19,7 +10,6 @@ export function FormSuccess({
   title: string;
   receipt: SubmissionReceipt;
   children?: React.ReactNode;
-  /** e.g. "our kitchen team will reply within one business day". */
   businessPromise?: string;
 }) {
   const isDemo = receipt.mode === "demo";
@@ -62,7 +52,6 @@ export function FormSuccess({
   );
 }
 
-/** Error banner used when the service layer fails. */
 export function FormError({ message }: { message: string }) {
   return (
     <div role="alert" className="mt-5 rounded-xl border border-danger/30 bg-danger/6 px-4 py-3.5">

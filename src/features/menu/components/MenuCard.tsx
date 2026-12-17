@@ -12,25 +12,8 @@ import { formatCents } from "@/lib/currency";
 import { CATEGORY_LABELS, type MenuItem } from "../types";
 import { cn } from "@/lib/utils";
 
-/**
- * A single menu product.
- *
- * ── BUG FIXED: hover lift on revealed cards ─────────────────────────────────
- * Originally the same element carried both the `.reveal` transition
- * (`transform: translateY(26px)` → `none`) and the `:hover` lift
- * (`transform: translateY(-5px)`). Equal specificity + cascade order meant the
- * draw-in rule won and the hover lift was dead on every card.
- *
- * Here the reveal transform is owned by the ancestor <Reveal> wrapper and the
- * hover lift is owned by this element, via Motion's `whileHover`. CSS and
- * Motion never write `transform` to the same node, so there is no competing
- * rule to lose to. Behaviour is now identical for cards present on first paint
- * and cards revealed by filtering/search.
- * ────────────────────────────────────────────────────────────────────────────
- */
 export function MenuCard({
   item,
-  /** `list` = menu page (compact, no description clamp); `grid` = homepage. */
   layout = "grid",
   index = 0,
 }: {
@@ -59,8 +42,6 @@ export function MenuCard({
       aria-labelledby={`item-${item.id}-name`}
     >
       <div className="relative">
-        {/* The photo and badges live inside the detail link; the heart sits
-            outside it - a button inside a link would be nested controls. */}
         <Link to={`/menu/${item.id}`} className="block" aria-labelledby={`item-${item.id}-name`}>
           <ProductImage
             src={item.image}
@@ -69,7 +50,6 @@ export function MenuCard({
             height={item.height}
             className="aspect-[4/3] w-full"
             imgClassName="group-hover:scale-[1.06] duration-[600ms] ease-brand motion-reduce:transform-none"
-            // First four cards are above the fold on the menu page.
             priority={index < 2 && layout === "list"}
             sizes={
               layout === "list"
@@ -84,8 +64,6 @@ export function MenuCard({
             </span>
           ) : null}
 
-          {/* Honest flag for the two cards whose only available photo is the wrong
-              product. Visible in the UI rather than hidden - see docs/IMAGE_AUDIT.md. */}
           {item.imageMismatch ? (
             <span
               className="absolute right-[11px] bottom-[11px] rounded-full border border-dashed border-cream/60 bg-white/92 px-2.5 py-1 text-[9.5px] font-bold tracking-[0.08em] text-espresso uppercase backdrop-blur-sm"
