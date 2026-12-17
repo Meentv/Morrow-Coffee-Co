@@ -1,14 +1,14 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { ProductImage } from "@/features/menu/components/ProductImage";
+import { HeroFilm } from "@/features/film/HeroFilm";
 
 /**
  * The homepage hero.
  *
- * One photograph and the words — no video, no entrance gate, nothing between a
- * visitor and the page. The image is a 46 KB WebP (with a JPEG fallback) that is
- * eager and high-priority, so it is the first thing painted on both desktop and
- * phone.
+ * The words, and the film of the cup being made. The clip is a 0.5 MB muted
+ * encode that plays once and rests on the finished latte; its poster is that
+ * same frame, so the hero is painted immediately and stays a photograph for
+ * anyone who prefers reduced motion.
  */
 export function HomeHero() {
   return (
@@ -46,15 +46,7 @@ export function HomeHero() {
           </p>
         </div>
 
-        <ProductImage
-          src="/images/coffee-hero.jpg"
-          alt="A latte in a cream ceramic cup on a travertine counter"
-          width={768}
-          height={883}
-          priority
-          className="aspect-[4/5] w-full rounded-card-lg shadow-card-soft"
-          sizes="(max-width: 900px) 92vw, 46vw"
-        />
+        <HeroFilm className="aspect-[16/10] w-full" />
       </Container>
     </section>
   );
