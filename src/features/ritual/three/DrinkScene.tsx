@@ -1,6 +1,5 @@
-import { Canvas } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { useMemo, useRef, type ReactNode } from "react";
 import * as THREE from "three";
 
 import { Cup } from "./Cup";
@@ -95,15 +94,8 @@ export default function DrinkScene({
   // PRESETS is total over DrinkPresentation; the fallback only exists to
   // satisfy noUncheckedIndexedAccess and is unreachable at runtime.
   const preset = PRESETS[presentation] ?? PRESETS.latte;
-  const groupRef = useRef<THREE.Group>(null);
 
   const getState = useMemo(() => () => preset.liquid, [preset]);
-
-  useFrame((frame, delta) => {
-    if (reducedMotion || !groupRef.current) return;
-    groupRef.current.rotation.y += delta * 0.28;
-    groupRef.current.position.y = Math.sin(frame.clock.elapsedTime * 0.8) * 0.008;
-  });
 
   return (
     <Canvas
@@ -119,13 +111,30 @@ export default function DrinkScene({
     >
       <Studio shadowMapSize={512} />
       <DrinkCameraRig pose={preset.camera} />
-      <group ref={groupRef}>
+      <Turntable reducedMotion={reducedMotion}>
         {preset.vessel === "cup" ? <Cup /> : <Glass />}
         <Liquid getState={getState} vessel={preset.vessel} />
-      </group>
+      </Turntable>
       <Steam getIntensity={() => preset.steam} count={preset.steam > 0 ? 34 : 0} />
     </Canvas>
   );
+}
+
+/**
+ * The slow product turntable. It lives inside the Canvas because R3F hooks
+ * (`useFrame`) only work in the renderer's tree — calling one in `DrinkScene`
+ * itself throws and takes the whole page down.
+ */
+function Turntable({ reducedMotion, children }: { reducedMotion: boolean; children: ReactNode }) {
+  const groupRef = useRef<THREE.Group>(null);
+
+  useFrame((frame, delta) => {
+    if (reducedMotion || !groupRef.current) return;
+    groupRef.current.rotation.y += delta * 0.28;
+    groupRef.current.position.y = Math.sin(frame.clock.elapsedTime * 0.8) * 0.008;
+  });
+
+  return <group ref={groupRef}>{children}</group>;
 }
 
 /**

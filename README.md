@@ -8,7 +8,7 @@
 ![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white)
 ![Vite 7](https://img.shields.io/badge/Vite-7-646cff?logo=vite&logoColor=white)
 ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?logo=tailwindcss&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-266_passing-2f7d4f)
+![Tests](https://img.shields.io/badge/tests-267_passing-2f7d4f)
 
 </div>
 
@@ -297,7 +297,7 @@ Results from this checkout (2026-12-17):
 
 | Check               | Result                                                                                                                           |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `npm test`          | **30 files · 266 tests · all passing**                                                                                           |
+| `npm test`          | **31 files · 267 tests · all passing**                                                                                           |
 | `npm run typecheck` | passes, no type errors                                                                                                           |
 | `npm run lint`      | 0 errors, 0 warnings                                                                                                             |
 | `npm run build`     | succeeds; largest chunk 943 kB (lazy 3D)                                                                                         |
