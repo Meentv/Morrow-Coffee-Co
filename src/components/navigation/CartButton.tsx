@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * Cart entry point in the header.
  *
  * Accessibility notes vs the original:
- *  - Was `aria-label="Open order"` with a 🛒 emoji and a bare number; a screen
+ *  - Was `aria-label="Open order"` with a cart emoji and a bare number; a screen
  *    reader heard "Open order 2" with no context. Now the count is spelled out.
  *  - The emoji is decorative (aria-hidden) and paired with a drawn icon.
  */

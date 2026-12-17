@@ -5,23 +5,21 @@ import { PageHero } from "@/components/layout/PageHero";
 import { SectionHead } from "@/components/layout/SectionHead";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProductImage } from "@/features/menu/components/ProductImage";
+import { IconSpark } from "@/components/ui/icons";
 import { KitchenEnquiryForm } from "@/features/kitchen/components/KitchenEnquiryForm";
 
 const SERVICES = [
   {
-    icon: "☕",
     title: "The Coffee Bar",
     body: "One or two baristas, a full espresso setup, and a menu of drinks for your guests.",
     cta: "Request the bar",
   },
   {
-    icon: "🍽",
     title: "Breakfast Table",
     body: "A chef-led spread of pastries, toast, seasonal plates, and coffee served to the table.",
     cta: "Request breakfast",
   },
   {
-    icon: "✦",
     title: "Full Evening",
     body: "A complete hosted experience with small plates, cocktails, coffee, and a team to make it flow.",
     cta: "Plan the evening",
@@ -68,7 +66,7 @@ export default function KitchenPage() {
     <>
       <Seo
         title="Kitchen & Chefs"
-        description="Order a chef from the Morrow kitchen — private coffee bars, breakfast tables, and full evening service."
+        description="Order a chef from the Morrow kitchen - private coffee bars, breakfast tables, and full evening service."
         path="/kitchen"
       />
 
@@ -170,7 +168,7 @@ export default function KitchenPage() {
                       aria-hidden="true"
                       className="mb-5 grid size-[54px] place-items-center rounded-2xl bg-cream-2 text-[22px]"
                     >
-                      {service.icon}
+                      <IconSpark className="size-[22px] text-gold-ink" />
                     </div>
                     <h3 className="mb-2.5 text-[22px]">{service.title}</h3>
                     <p className="text-[13.5px] leading-[1.7] text-muted-strong">{service.body}</p>
@@ -202,7 +200,7 @@ export default function KitchenPage() {
             }
           >
             <p>
-              Baristas, chefs, and bakers — the team that turns a request into a morning worth
+              Baristas, chefs, and bakers: the team that turns a request into a morning worth
               remembering.
             </p>
           </SectionHead>

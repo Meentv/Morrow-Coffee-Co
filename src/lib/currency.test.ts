@@ -19,8 +19,8 @@ describe("formatCents", () => {
   });
 
   it("returns a dash for non-finite input instead of NaN", () => {
-    expect(formatCents(Number.NaN)).toBe("—");
-    expect(formatCents(Number.POSITIVE_INFINITY)).toBe("—");
+    expect(formatCents(Number.NaN)).toBe("-");
+    expect(formatCents(Number.POSITIVE_INFINITY)).toBe("-");
   });
 });
 

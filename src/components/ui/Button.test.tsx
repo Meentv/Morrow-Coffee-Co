@@ -8,7 +8,7 @@ import { Button } from "./Button";
  * Pins the failure the hero shipped with: a `primary` button given
  * `className="bg-cream text-espresso"` emitted BOTH colour sets, and because
  * `cn` concatenates rather than resolving Tailwind conflicts, stylesheet order
- * decided the winner. The result was espresso text on an espresso fill — a
+ * decided the winner. The result was espresso text on an espresso fill - a
  * button with an unreadable, effectively invisible label.
  *
  * The fix is the `onDark` variant, so the assertion below is that variant

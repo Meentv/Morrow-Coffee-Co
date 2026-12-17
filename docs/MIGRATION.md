@@ -1,4 +1,4 @@
-# Migration checklist — vanilla HTML/CSS/JS → React 19
+# Migration checklist - vanilla HTML/CSS/JS → React 19
 
 The original site is preserved **untouched** in `legacy/vanilla/` for reference:
 
@@ -22,7 +22,7 @@ and interaction to its React equivalent, and records what changed and why.
 | `kitchen.html` | `/kitchen` | `src/pages/KitchenPage.tsx`  | Hero, intro + stats, wide banner, 3 services, 5-image gallery, booking form              |
 | `order.html`   | `/order`   | `src/pages/OrderPage.tsx`    | Hero, order form, basket panel, "need a chef" promo strip                                |
 | `contact.html` | `/contact` | `src/pages/ContactPage.tsx`  | Hero, visit details, enquiry form, 4-item FAQ                                            |
-| _(none)_       | `*`        | `src/pages/NotFoundPage.tsx` | **Added** — the original had no 404; a bad URL showed the host's error page              |
+| _(none)_       | `*`        | `src/pages/NotFoundPage.tsx` | **Added** - the original had no 404; a bad URL showed the host's error page              |
 
 Navigation, brand mark, `Order now` CTA, cart button, and the footer were
 duplicated verbatim in all five HTML files. They are now a single
@@ -73,7 +73,7 @@ duplicated verbatim in all five HTML files. They are now a single
 | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
 | `loadCart` / `saveCart` (localStorage `morrow-cart`)                     | Zustand + `persist`, **same storage key**, with a `migrate` that upgrades the old `{name, price, qty}` shape | Preserved + upgraded                               |
 | `addToCart` (increment if exists)                                        | `cart.store.addItem`                                                                                         | Preserved                                          |
-| `removeFromCart` (by index)                                              | `cart.store.removeItem` (by product id — index-based removal broke when the list re-ordered)                 | Fixed                                              |
+| `removeFromCart` (by index)                                              | `cart.store.removeItem` (by product id - index-based removal broke when the list re-ordered)                 | Fixed                                              |
 | `cartCount` / `cartTotal` (floats, `toFixed`)                            | `computeTotals` in integer cents                                                                             | Fixed                                              |
 | _nothing_                                                                | quantity increment/decrement in the basket                                                                   | **Added** (original had no way to change quantity) |
 | `renderCart` (DOM innerHTML)                                             | React state → derived render                                                                                 | Preserved                                          |
@@ -117,7 +117,7 @@ duplicated verbatim in all five HTML files. They are now a single
 6. **FAQ answers were clipped at `max-height: 240px`** and the trigger exposed no
    expanded state to assistive tech.
 
-7. **Reveal animation could strand content invisible** — if the observer never
+7. **Reveal animation could strand content invisible** - if the observer never
    fired (no `IntersectionObserver`, or the element was already in view on load),
    cards stayed at `opacity: 0`.
    → Fixed: initial state resolves to visible when the API is missing or the
@@ -138,7 +138,7 @@ duplicated verbatim in all five HTML files. They are now a single
     accessible name** (the cart was announced as "Open order 0").
 
 12. **Kitchen page reused a `.footer-bottom`-only footer**, so it had no site
-    links at all — inconsistent with the other four pages. → Single shared footer.
+    links at all - inconsistent with the other four pages. → Single shared footer.
 
 ### Polish pass (after the photos were supplied)
 
@@ -158,7 +158,7 @@ guessed at.
 
 15. **`<picture>` would have collapsed the photo.** Adding a WebP `<source>`
     wraps the `<img>` in a `<picture>`, which is an inline, shrink-to-fit box by
-    default — the img's `h-full`/`w-full` would resolve against zero height. →
+    default - the img's `h-full`/`w-full` would resolve against zero height. →
     the `<picture>` is explicitly `block h-full w-full`. Caught before it
     shipped; the WebP path is what introduced the risk.
 
@@ -169,7 +169,7 @@ guessed at.
     crowd the photo. The photograph now carries the hero.
 
 17. **The focus ring failed WCAG 1.4.11.** `--color-gold` (#c98a45) is only
-    2.87:1 on paper and 2.71:1 on cream — a 2px focus indicator needs 3:1. →
+    2.87:1 on paper and 2.71:1 on cream - a 2px focus indicator needs 3:1. →
     new `--color-focus` (#b0722a) token, ≥3.11:1 on every surface in the palette
     including `espresso` and `espresso-2`.
 
@@ -179,7 +179,7 @@ guessed at.
     `espresso/65` (5.04:1), hint to full `muted-strong` (6.78:1), and the
     newsletter demo note from `cream/45` (4.16:1) to `cream/60` (6.32:1).
 
-### Rebuild pass (2026-11-18) — editorial redesign, retail shop, real email
+### Rebuild pass (2026-11-18) - editorial redesign, retail shop, real email
 
 Requested as: remove the 3D layer, redesign the site, sell coffee, connect the
 mail, and modernise the forms.
@@ -213,13 +213,13 @@ mail, and modernise the forms.
 24. **Forms rebuilt.** New field primitives: floating labels over a persistent
     real `<label>`, 48px control height, 16px text on mobile (prevents iOS zoom),
     inline errors with an icon and `role="alert"`, and a `SegmentedField` radio
-    group for short exclusive choices. Labels animate as a visual echo only —
+    group for short exclusive choices. Labels animate as a visual echo only -
     the research (Penzo, Wroblewski, NN/g, Baymard) is consistent that
     placeholder-only and tiny floating labels hurt completion and accessibility.
 
 25. **Real email.** `form.service.ts` now transports through EmailJS instead of
     only simulating. Order and kitchen forms gained a required `email` field,
-    because that is what becomes the Reply-To — a field accepting "email or
+    because that is what becomes the Reply-To - a field accepting "email or
     phone" cannot be replied to without guessing. Still never fakes a send: no
     keys ⇒ `mode: "demo"` and the UI says so.
 
@@ -254,7 +254,7 @@ Every original `:root` variable is preserved with the same value:
 Typography clamps for `h1`/`h2`/`h3` are preserved verbatim in `globals.css`.
 
 **One deliberate contrast change:** `--muted` at `rgba(42,28,21,.62)` is only
-~3.4:1 on cream — below WCAG AA for body text. Small text now uses
+~3.4:1 on cream - below WCAG AA for body text. Small text now uses
 `--color-muted-strong` (`#6b5647`, ~4.6:1). The original `--muted` value is
 still used for decorative/secondary accents where it passes.
 

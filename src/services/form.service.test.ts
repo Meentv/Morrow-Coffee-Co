@@ -37,7 +37,7 @@ const KEYS = {
   VITE_EMAILJS_PUBLIC_KEY: "public_test",
 };
 
-describe("form.service — demo mode (no EmailJS keys)", () => {
+describe("form.service - demo mode (no EmailJS keys)", () => {
   afterEach(() => vi.unstubAllEnvs());
 
   it("reports demo mode and never calls the SDK", async () => {
@@ -68,7 +68,7 @@ describe("form.service — demo mode (no EmailJS keys)", () => {
   });
 });
 
-describe("form.service — live mode (EmailJS configured)", () => {
+describe("form.service - live mode (EmailJS configured)", () => {
   beforeEach(() => {
     sendMock.mockReset();
   });
@@ -124,7 +124,7 @@ describe("form.service — live mode (EmailJS configured)", () => {
     expect(params.message).toContain("firstName: Ada");
   });
 
-  it("returns a failure — never a fake success — when EmailJS rejects", async () => {
+  it("returns a failure - never a fake success - when EmailJS rejects", async () => {
     const loaded = await loadService(KEYS);
     sendMock.mockRejectedValue({ status: 500, text: "boom" });
 

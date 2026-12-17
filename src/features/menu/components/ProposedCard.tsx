@@ -7,7 +7,7 @@ import { PROPOSED_FAMILY_LABELS, type ProposedItem } from "../types";
  * A proposed menu concept.
  *
  * Visibly a different species from a MenuCard: dashed edge, a PROPOSED stamp
- * on the photo, no price (there is none), and no add button — because none of
+ * on the photo, no price (there is none), and no add button - because none of
  * these products exists yet. The card exists to let the owner (and the
  * visitor) fall in love with an idea, not to sell it.
  */

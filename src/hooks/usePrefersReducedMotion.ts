@@ -6,7 +6,7 @@ const MOTION_QUERY = "(prefers-reduced-motion: reduce)";
  * Reads `prefers-reduced-motion` as an external store.
  *
  * The obvious implementation is `useState(false)` + a `useEffect` that calls
- * `setState(mq.matches)` on mount — but that schedules an extra render after
+ * `setState(mq.matches)` on mount - but that schedules an extra render after
  * paint, which is exactly the cascading-render pattern React 19's compiler
  * rules reject, and it means the first frame can briefly show motion to someone
  * who asked for none. `useSyncExternalStore` reads the value during render, so
@@ -36,7 +36,7 @@ export function usePrefersReducedMotion(): boolean {
 /**
  * A visitor-controlled motion switch that *defaults to their OS preference*.
  *
- * `override` is `null` until the visitor presses the button — that's the whole
+ * `override` is `null` until the visitor presses the button - that's the whole
  * trick. While it's null we derive the value from the OS preference, so a change
  * in that preference is picked up with no state to keep in sync. Once they've
  * made an explicit choice, we keep it instead of yanking the control out from

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
+import { IconStar } from "@/components/ui/icons";
 import { SectionHead } from "@/components/layout/SectionHead";
 import { MenuGrid } from "@/features/menu/components/MenuGrid";
 import { NewsletterForm } from "@/features/contact/components/NewsletterForm";
@@ -16,7 +17,7 @@ import { BeanCard } from "@/features/shop/components/BeanCard";
 import { ProductImage } from "@/features/menu/components/ProductImage";
 
 /**
- * The MORROW homepage — hero, then six short chapters.
+ * The MORROW homepage - hero, then six short chapters.
  *
  * Order: philosophy → menu → shop → atmosphere → journal → the closing note.
  * Each chapter is ordinary page content: no video, no entrance gate, no 3D.
@@ -49,7 +50,7 @@ const STORY_STATS = [
 const PRINCIPLES = [
   {
     title: "Roasted in small batches",
-    body: "Weekly, in-house, in quantities we can stand behind — coffee with a date on it, not a shelf life.",
+    body: "Weekly, in-house, in quantities we can stand behind. Coffee with a date on it, not a shelf life.",
   },
   {
     title: "Made to order",
@@ -68,14 +69,14 @@ export default function HomePage() {
     <>
       <Seo
         title="Good coffee, made human"
-        description="Morrow Coffee Co. — warm coffee, thoughtful food, and a kitchen worth gathering around. Small-batch coffee, fresh kitchen plates, and private chef bookings."
+        description="Morrow Coffee Co. Warm coffee, thoughtful food, and a kitchen worth gathering around. Small-batch coffee, fresh kitchen plates, and private chef bookings."
         path="/"
       />
 
       <HomeHero />
 
       <div className="relative z-10 bg-paper">
-        {/* ---------- Chapter 1 — the philosophy ---------- */}
+        {/* ---------- Chapter 1 - the philosophy ---------- */}
         <Section
           id="philosophy"
           aria-labelledby="philosophy-heading"
@@ -95,7 +96,7 @@ export default function HomePage() {
                 <p className="mt-6 max-w-[52ch] text-[15.5px] leading-[1.8] text-muted-strong">
                   Coffee is simple until you decide to care about it. We roast in small batches,
                   brew every cup to order, and let the kitchen run at the pace the day deserves.
-                  Nothing here is rushed — that is the whole idea, and it is why people stay for a
+                  Nothing here is rushed. That is the whole idea, and it is why people stay for a
                   second cup.
                 </p>
 
@@ -141,7 +142,7 @@ export default function HomePage() {
                   />
                   <figcaption className="absolute inset-x-3 bottom-3 rounded-tile bg-cream/92 px-4 py-3 text-[12.5px] leading-snug text-espresso backdrop-blur-sm">
                     <b className="font-semibold">First pour, every day.</b> The espresso bar opens
-                    the way it always has — one cup at a time.
+                    the way it always has. One cup at a time.
                   </figcaption>
                 </figure>
               </Reveal>
@@ -149,7 +150,7 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* ---------- Chapter 2 — the menu ---------- */}
+        {/* ---------- Chapter 2 - the menu ---------- */}
         <Section tone="cream" aria-labelledby="menu-heading">
           <Container>
             <SectionHead
@@ -164,7 +165,7 @@ export default function HomePage() {
               }
             >
               <p>
-                Coffee, cold drinks, kitchen plates and the bakery case — the everyday favourites,
+                Coffee, cold drinks, kitchen plates and the bakery case: the everyday favourites,
                 made to order and easy to find your way through.
               </p>
             </SectionHead>
@@ -188,7 +189,7 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* ---------- Chapter 3 — from bean to bag ---------- */}
+        {/* ---------- Chapter 3 - from bean to bag ---------- */}
         <Section tone="cream" aria-labelledby="beans-heading">
           <Container>
             <div className="flex flex-col justify-between gap-6 min-[860px]:flex-row min-[860px]:items-end">
@@ -202,7 +203,7 @@ export default function HomePage() {
               </div>
               <div className="max-w-[380px] min-[860px]:pb-2">
                 <p className="text-[14.5px] leading-[1.75] text-muted-strong">
-                  We roast in small batches and sell it by the bag — whole bean or ground to order,
+                  We roast in small batches and sell it by the bag, whole bean or ground to order,
                   in 250g, 500g and 1kg.
                 </p>
                 <Link
@@ -227,7 +228,7 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* ---------- Chapter 4 — the atmosphere ---------- */}
+        {/* ---------- Chapter 4 - the atmosphere ---------- */}
         <Section aria-labelledby="atmosphere-heading">
           <Container>
             <SectionHead
@@ -241,7 +242,7 @@ export default function HomePage() {
               }
             >
               <p>
-                A sunlit room, a pastry counter, and a kitchen that runs all day — come for the
+                A sunlit room, a pastry counter, and a kitchen that runs all day. Come for the
                 coffee, stay because the chair is comfortable.
               </p>
             </SectionHead>
@@ -258,7 +259,7 @@ export default function HomePage() {
                     sizes="(max-width: 760px) 92vw, 55vw"
                   />
                   <figcaption className="absolute inset-x-3 bottom-3 rounded-tile bg-cream/92 px-4 py-3 text-[12.5px] text-espresso backdrop-blur-sm">
-                    <b className="font-semibold">The room.</b> Open daily, 7am — 8pm.
+                    <b className="font-semibold">The room.</b> Open daily, 7am to 8pm.
                   </figcaption>
                 </figure>
               </Reveal>
@@ -288,8 +289,8 @@ export default function HomePage() {
                       Order a chef for your table.
                     </h3>
                     <p className="flex-1 text-[13.5px] leading-[1.7] text-cream/70">
-                      A private coffee bar, a chef-led breakfast, or a full evening menu — brought
-                      to your office, home or event.
+                      A private coffee bar, a chef-led breakfast, or a full evening menu, brought to
+                      your office, home or event.
                     </p>
                     <Button to="/kitchen" variant="gold" trailing="↗" className="mt-5 self-start">
                       Explore kitchen services
@@ -307,14 +308,16 @@ export default function HomePage() {
                   <li key={entry.author}>
                     <Reveal delayMs={index * 70}>
                       <figure className="m-0 h-full rounded-card border border-line bg-white px-[26px] py-[27px] transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-card-soft">
-                        <span aria-hidden="true" className="text-[13px] tracking-[3px] text-gold">
-                          ★★★★★
+                        <span aria-hidden="true" className="flex gap-[3px] text-gold">
+                          {Array.from({ length: 5 }, (_, index) => (
+                            <IconStar key={index} className="size-[13px]" />
+                          ))}
                         </span>
                         <blockquote className="mt-3.5 mb-[18px] text-[17px] leading-[1.5] font-semibold tracking-[-0.03em]">
                           &ldquo;{entry.quote}&rdquo;
                         </blockquote>
                         <figcaption className="text-[12.5px] text-muted-strong">
-                          — {entry.author}
+                          By {entry.author}
                         </figcaption>
                       </figure>
                     </Reveal>
@@ -325,7 +328,7 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* ---------- Chapter 5 — the journal ---------- */}
+        {/* ---------- Chapter 5 - the journal ---------- */}
         <Section tone="cream" aria-labelledby="journal-heading">
           <Container>
             <SectionHead
@@ -372,7 +375,7 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* ---------- Chapter 6 — the closing note ---------- */}
+        {/* ---------- Chapter 6 - the closing note ---------- */}
         <section
           aria-labelledby="final-heading"
           className="relative isolate overflow-hidden bg-espresso-deep py-[clamp(72px,10vw,132px)] text-cream"
@@ -397,7 +400,7 @@ export default function HomePage() {
                 <div>
                   <p className="text-[15px] font-semibold text-cream">The Morrow letter.</p>
                   <p className="mt-1 text-[13px] text-cream/65">
-                    New lots, tasting notes and kitchen dates — roughly once a month, never more.
+                    New lots, tasting notes and kitchen dates, roughly once a month, never more.
                   </p>
                 </div>
                 <NewsletterForm />
@@ -413,7 +416,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* The cup, brought back — same asset as the menu. */}
+            {/* The cup, brought back - same asset as the menu. */}
             <Reveal>
               <ProductImage
                 src="/images/honey-oat-latte.jpg"

@@ -7,6 +7,7 @@ import { CartButton } from "@/components/navigation/CartButton";
 import { MobileNav } from "@/components/navigation/MobileNav";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { IconClose, IconMenuLines } from "@/components/ui/icons";
 import { NAV_LINKS } from "@/lib/constants";
 import { useSearchStore } from "@/features/search/search.store";
 import { cn } from "@/lib/utils";
@@ -14,7 +15,7 @@ import { cn } from "@/lib/utils";
 const MOBILE_NAV_ID = "mobile-navigation";
 
 /**
- * Sticky, translucent header — same visual behaviour as the original.
+ * Sticky, translucent header - same visual behaviour as the original.
  * Desktop shows inline links; below 900px the disclosure panel takes over,
  * matching the original breakpoint.
  */
@@ -25,12 +26,12 @@ export function Header({ inert = false }: { inert?: boolean } = {}) {
   const reduceMotion = useReducedMotion();
 
   /**
-   * Any navigation closes the mobile panel — and this happens *without* an
+   * Any navigation closes the mobile panel - and this happens *without* an
    * effect and without setting state during render.
    *
    * We store the URL the panel was opened on rather than a boolean, then derive
    * "is it open" by comparison. When the route changes the comparison simply
-   * stops matching, so the panel closes on the same render as the new page —
+   * stops matching, so the panel closes on the same render as the new page -
    * no extra paint with the overlay still showing, no cascading re-render.
    */
   const currentLocation = `${location.pathname}${location.search}`;
@@ -117,7 +118,11 @@ export function Header({ inert = false }: { inert?: boolean } = {}) {
                   aria-hidden="true"
                   className="block text-[16px] leading-none"
                 >
-                  {mobileOpen ? "✕" : "☰"}
+                  {mobileOpen ? (
+                    <IconClose className="size-[18px]" />
+                  ) : (
+                    <IconMenuLines className="size-[18px]" />
+                  )}
                 </motion.span>
               </AnimatePresence>
             </button>

@@ -6,7 +6,7 @@ import { FILM } from "@/features/film/media";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 /**
- * The homepage hero — the whole first screen.
+ * The homepage hero - the whole first screen.
  *
  * The supplied film fills the screen behind the words. It opens on the MORROW
  * title card, so playback starts where the ritual does: the headline is the
@@ -94,7 +94,7 @@ export function HomeHero() {
 
           <p className="mt-5 max-w-[44ch] text-[clamp(14.5px,1.5vw,17px)] leading-[1.7] text-espresso/75">
             Small-batch coffee, a kitchen that runs all day, and a room worth staying in. Everything
-            is made to order — nothing sits under a lamp.
+            is made to order. Nothing sits under a lamp.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -110,7 +110,7 @@ export function HomeHero() {
           </div>
 
           <p className="mt-8 text-[12.5px] text-espresso/65">
-            Open daily, 7am — 8pm · 12 seats outside · coffee roasted here
+            Open daily, 7am to 8pm · 12 seats outside · coffee roasted here
           </p>
         </div>
       </Container>

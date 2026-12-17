@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  *  - it searches the real index built from the same data files the pages use,
  *    so a result can never point at something the site doesn't have;
  *  - proposed concepts are searchable but labelled and routed to their concept
- *    sheet — search is not a checkout bypass;
+ *    sheet - search is not a checkout bypass;
  *  - Escape, the close button and clicking the backdrop all dismiss it, focus
  *    lands in the field on open and returns to the trigger on close, and the
  *    dialog is inert to screen readers behind `aria-modal`;
@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
  *    quiet: the entrance owns the page until it's dismissed.
  *
  * Known limit, stated honestly: results are announced as a count, but each
- * keystroke re-renders the list rather than debouncing — the index is small
+ * keystroke re-renders the list rather than debouncing - the index is small
  * (tens of entries) and local, so there is nothing to wait for.
  */
 
@@ -36,7 +36,7 @@ export function SearchDialog() {
   const panelRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
 
-  /* ⌘K / Ctrl+K — global, but never while the entrance holds the page. */
+  /* ⌘K / Ctrl+K - global, but never while the entrance holds the page. */
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -51,13 +51,13 @@ export function SearchDialog() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [toggle]);
 
-  /* Close on navigation — a stale search panel over a new page is a bug. */
+  /* Close on navigation - a stale search panel over a new page is a bug. */
   useEffect(() => {
     close();
   }, [location.pathname, close]);
 
   /* Focus handling: into the field on open, back to the opener on close.
-     The query itself lives in SearchPanel, which remounts on every open — so
+     The query itself lives in SearchPanel, which remounts on every open - so
      a fresh search starts empty without resetting state inside an effect. */
   useEffect(() => {
     if (!open) return;
@@ -152,7 +152,7 @@ function SearchResult({
       data-search-result
       onClick={onNavigate}
       onKeyDown={(event) => {
-        // Roving focus over the DOM as rendered — no ref reads, no state: the
+        // Roving focus over the DOM as rendered - no ref reads, no state: the
         // list order in the DOM is the list order the arrows should walk.
         if (event.key === "ArrowDown" || event.key === "ArrowUp") {
           event.preventDefault();
@@ -219,7 +219,7 @@ function SearchResult({
 }
 
 /**
- * The panel body — input, results, hints.
+ * The panel body - input, results, hints.
  *
  * Mounted only while the dialog is open, which is what makes "each search
  * starts empty" true by construction rather than by a setState-in-effect

@@ -42,7 +42,7 @@ export default tseslint.config(
      * three.js is imperative by design: `useFrame` IS a render loop, and the
      * objects it drives (geometry buffers, material uniforms, camera state)
      * are mutated every frame by definition. The React Compiler's purity and
-     * immutability rules assume render-phase code should be pure — correct
+     * immutability rules assume render-phase code should be pure - correct
      * for React state, wrong for a WebGL scene graph, and disabling them here
      * does not weaken any rule outside the scene files.
      */
@@ -60,7 +60,7 @@ export default tseslint.config(
      * closes over the form's ref map. The React Compiler lint rules
      * (`react-hooks/refs`, `react-hooks/incompatible-library`) cannot see
      * through RHF's internals and report a false positive on this documented
-     * RHF API. Scoped to the four files that use it — every other file keeps
+     * RHF API. Scoped to the four files that use it - every other file keeps
      * the rules fully enabled.
      */
     files: [

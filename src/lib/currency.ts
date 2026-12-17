@@ -7,7 +7,7 @@
 
 /** Format integer cents as a display string: 550 → "$5.50". */
 export function formatCents(cents: number): string {
-  if (!Number.isFinite(cents)) return "—";
+  if (!Number.isFinite(cents)) return "-";
 
   const rounded = Math.round(cents);
   const negative = rounded < 0;
@@ -22,7 +22,7 @@ export function formatCents(cents: number): string {
 /**
  * Parse a human-entered amount ("5.50", "5", "5.5") into integer cents.
  * Returns null for anything that is not a valid non-negative amount with at
- * most two decimal places — no silent truncation of a third decimal.
+ * most two decimal places - no silent truncation of a third decimal.
  */
 export function parseAmountToCents(input: string): number | null {
   const trimmed = input.trim().replace(/^\$/, "");

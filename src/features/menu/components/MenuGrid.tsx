@@ -1,6 +1,7 @@
 import { MenuCard } from "./MenuCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
+import { IconSpark } from "@/components/ui/icons";
 import type { MenuItem } from "../types";
 
 /**
@@ -40,12 +41,12 @@ export function MenuGrid({
   );
 }
 
-/** Empty state for filtered/searched results — the original had none. */
+/** Empty state for filtered/searched results - the original had none. */
 export function MenuEmptyState({ onReset, query }: { onReset: () => void; query: string }) {
   return (
     <div className="rounded-card border border-dashed border-line bg-cream-2/60 px-6 py-14 text-center">
-      <p aria-hidden="true" className="text-2xl text-gold">
-        ✦
+      <p aria-hidden="true" className="text-gold">
+        <IconSpark className="mx-auto size-6" />
       </p>
       <h3 className="mt-3 text-[22px]">Nothing on the menu matches that.</h3>
       <p className="mx-auto mt-2 max-w-sm text-[13.5px] leading-relaxed text-muted-strong">

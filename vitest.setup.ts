@@ -77,7 +77,7 @@ HTMLCanvasElement.prototype.getContext = (() => null) as never;
  *
  * jsdom throws "Not implemented" for play/pause. Returning a resolved promise is
  * the honest stand-in: it models the *successful* autoplay path, which is what
- * a real muted video does in a real browser. That keeps the test meaningful —
+ * a real muted video does in a real browser. That keeps the test meaningful -
  * if the hero ever stops calling play(), or starts throwing on a rejected
  * promise, the failure surfaces instead of being swallowed by a noop mock.
  */

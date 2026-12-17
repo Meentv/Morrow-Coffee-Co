@@ -18,7 +18,7 @@ export default function OrderPage() {
     <>
       <Seo
         title="Order"
-        description="Order from Morrow Coffee Co. — pickup or local delivery, made fresh to request."
+        description="Order from Morrow Coffee Co. Pickup or local delivery, made fresh to request."
         path="/order"
       />
 
@@ -53,7 +53,7 @@ export default function OrderPage() {
               {lines.length === 0 ? (
                 <div className="py-5">
                   <p className="text-[12.5px] leading-relaxed text-muted-strong italic">
-                    Your basket is empty — add something good from the menu.
+                    Your basket is empty. Add something good from the menu.
                   </p>
                   <Link
                     to="/menu"

@@ -21,7 +21,7 @@ export function AppLayout() {
 
   /**
    * Client-side navigation does not reset scroll the way a page load does.
-   * The original site was multi-page, so every link jumped to the top — this
+   * The original site was multi-page, so every link jumped to the top - this
    * preserves that expectation, except when the URL carries a hash target.
    */
   useEffect(() => {

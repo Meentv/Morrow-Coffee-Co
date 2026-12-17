@@ -1,4 +1,4 @@
-# Menu Proposals — the concept menu
+# Menu Proposals - the concept menu
 
 **Nothing on this page is a product.** These are original drink concepts
 proposed by the redesign. They appear on the site inside a clearly labelled
@@ -36,20 +36,20 @@ Source of truth: `src/data/menuProposed.ts`. Activation steps at the bottom.
 - Concept card (`ProposedCard`): photo + PROPOSED stamp + tagline + "Price on approval".
 - Concept sheet (`/menu/:id`): flavour, build, preparation, visual direction,
   "if it were approved" customisation list, contact link. No price, no cart.
-- Search: findable, labelled "Proposed concept — not on the menu".
+- Search: findable, labelled "Proposed concept".
 - Seasonal family: hidden entirely when the seasonal switch is off.
 
 ## Activation checklist (owner + engineer, together)
 
 1. Decide recipe and price (integer cents) for each approved concept.
 2. Move the entry from `menuProposed.ts` to `menu.ts` with
-   `status: "verified"` and a real `priceCents` — the type system forces the
+   `status: "verified"` and a real `priceCents` - the type system forces the
    rest (image dims, alt, description are already written).
-3. Add the product photo (or keep the concept image — owner's call; AI-
+3. Add the product photo (or keep the concept image - owner's call; AI-
    generated concept images are disclosed in `docs/IMAGE_AUDIT.md`).
-4. Run `npm run typecheck && npm run lint && npm run test` — the truth-split
+4. Run `npm run typecheck && npm run lint && npm run test` - the truth-split
    suite must stay green.
 5. Rejected concepts: delete the entry; nothing else references it.
 
-**Never** activate a concept by editing only the price field — the tripwire
+**Never** activate a concept by editing only the price field - the tripwire
 tests exist precisely to force the deliberate move.

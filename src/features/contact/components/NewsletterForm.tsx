@@ -6,13 +6,14 @@ import { newsletterSchema, type NewsletterValues } from "../schemas/newsletter.s
 import { submitForm } from "@/services/form.service";
 import { toast } from "@/components/feedback/toast.store";
 import type { SubmissionReceipt } from "@/types/api";
+import { IconCheck } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 /**
  * Newsletter subscription.
  *
  * Original behaviour: a bare email input inside a <form> that, on submit,
- * immediately fired a success toast and reset — with no validation beyond the
+ * immediately fired a success toast and reset - with no validation beyond the
  * browser's, no loading state, and no error path.
  *
  * Now: validated, with a real pending state, a success state that survives the
@@ -25,7 +26,7 @@ import { cn } from "@/lib/utils";
  * `panel` is the existing homepage card (dark card on cream). `footer` is the
  * variant the gooey footer needs: a pill-shaped glass field that reads as one
  * control, sitting on the espresso ground next to oversized display type.
- * Both share the same schema, service call and demo-mode honesty — only the
+ * Both share the same schema, service call and demo-mode honesty - only the
  * chrome differs, so a fix to validation fixes both.
  */
 export function NewsletterForm({ variant = "panel" }: { variant?: "panel" | "footer" }) {
@@ -60,7 +61,7 @@ export function NewsletterForm({ variant = "panel" }: { variant?: "panel" | "foo
 
     setReceipt(result.data);
     reset();
-    toast.success("You’re on the list — see you in your inbox ✦");
+    toast.success("You’re on the list. See you in your inbox.");
   };
 
   if (receipt) {
@@ -68,13 +69,13 @@ export function NewsletterForm({ variant = "panel" }: { variant?: "panel" | "foo
       <div className="mx-auto mt-1 max-w-[420px]" role="status">
         <p className="flex items-center justify-center gap-2 text-[14px] font-semibold text-cream">
           <span aria-hidden="true" className="text-gold">
-            ✓
+            <IconCheck className="size-[13px]" />
           </span>
           You’re on the list.
         </p>
         <p className="mt-1.5 text-[11.5px] leading-relaxed text-cream/60">
           {receipt.mode === "demo"
-            ? "Demo mode — no mailing list is connected yet, so nothing was sent."
+            ? "Demo mode: no mailing list is connected yet, so nothing was sent."
             : `Reference ${receipt.reference}`}
         </p>
       </div>
@@ -200,7 +201,7 @@ export function NewsletterForm({ variant = "panel" }: { variant?: "panel" | "foo
 
       {/*
         No permanent "demo mode" caption. The honesty rule is that we never
-        *claim* a send that didn't happen — which the success state still
+        *claim* a send that didn't happen - which the success state still
         handles: in demo mode the receipt says plainly that nothing was sent.
         A working form shouldn't carry an apology underneath it at all times.
       */}

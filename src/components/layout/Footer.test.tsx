@@ -7,7 +7,7 @@ import { Footer } from "./Footer";
 
 /**
  * The gooey footer is the one component where a regression is invisible in a
- * screenshot — bubbles that stop animating, or a Pause button that doesn't
+ * screenshot - bubbles that stop animating, or a Pause button that doesn't
  * actually pause, look fine in a still. So the behaviour is pinned here.
  */
 
@@ -54,7 +54,7 @@ describe("footer", () => {
 
     const goo = container.querySelector(".goo-bubbles");
     expect(goo).not.toBeNull();
-    // 24 bubbles, all hidden from assistive tech — they carry no information.
+    // 24 bubbles, all hidden from assistive tech - they carry no information.
     expect(goo?.querySelectorAll(".morrow-bubble")).toHaveLength(24);
     expect(goo?.getAttribute("aria-hidden")).toBe("true");
   });
@@ -121,7 +121,7 @@ describe("footer", () => {
     expect(screen.getByRole("textbox", { name: /email address/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /join the letter/i })).toBeInTheDocument();
 
-    // The form must NOT carry a standing "demo mode" apology underneath it —
+    // The form must NOT carry a standing "demo mode" apology underneath it -
     // that was removed on request, and a permanent disclaimer under a working
     // form is noise. The honesty requirement is that we never *claim* a send
     // that didn't happen, which the success state handles instead:

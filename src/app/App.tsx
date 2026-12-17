@@ -11,7 +11,7 @@ import { router } from "./router";
  * `services/` module. Fewer layers, less to explain.
  *
  * `v7_startTransition` / `v7_relativeSplatPath` etc. are React Router 7
- * defaults — no future flags are required.
+ * defaults - no future flags are required.
  */
 export function App() {
   return <RouterProvider router={router} />;

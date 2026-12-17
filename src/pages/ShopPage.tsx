@@ -5,6 +5,7 @@ import { Seo } from "@/components/seo/Seo";
 import { Container, Section } from "@/components/ui/Container";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
+import { IconSpark } from "@/components/ui/icons";
 import { BeanCard } from "@/features/shop/components/BeanCard";
 import { CartSummaryPanel } from "@/features/cart/components/CartSummaryPanel";
 import { useCart } from "@/features/cart/hooks/useCart";
@@ -18,7 +19,7 @@ import { cn } from "@/lib/utils";
  * beans and a flat white are different purchases: one is posted, one is handed
  * over the counter. Both still land in the same persisted basket.
  *
- * The roast filter is local state only — there are six coffees, so a deep-link
+ * The roast filter is local state only - there are six coffees, so a deep-link
  * URL would be ceremony for nothing. Search still lives on /menu.
  */
 
@@ -36,7 +37,7 @@ export default function ShopPage() {
     <>
       <Seo
         title="Shop coffee beans"
-        description="Buy Morrow Coffee Co. beans — single origins and house blends, roasted to order in 250g, 500g and 1kg bags, ground the way you brew."
+        description="Buy Morrow Coffee Co. beans: single origins and house blends, roasted to order in 250g, 500g and 1kg bags, ground the way you brew."
         path="/shop"
       />
 
@@ -117,7 +118,7 @@ export default function ShopPage() {
             </div>
 
             {/* Side rail: basket + the practical facts people ask about.
-                A plain div, not an <aside> — CartSummaryPanel already renders
+                A plain div, not an <aside> - CartSummaryPanel already renders
                 the complementary landmark, and nesting landmarks makes the
                 screen-reader outline confusing. */}
             <div className="flex flex-col gap-5 min-[1060px]:sticky min-[1060px]:top-[calc(var(--header-h)+24px)]">
@@ -127,26 +128,26 @@ export default function ShopPage() {
                 <ul className="mt-3 flex flex-col gap-2.5 text-[12.5px] leading-relaxed text-muted-strong">
                   <li className="flex gap-2">
                     <span aria-hidden="true" className="text-gold-ink">
-                      ✦
+                      <IconSpark className="mt-[3px] size-3" />
                     </span>
                     Roasted the week you order, never sitting on a shelf.
                   </li>
                   <li className="flex gap-2">
                     <span aria-hidden="true" className="text-gold-ink">
-                      ✦
+                      <IconSpark className="mt-[3px] size-3" />
                     </span>
                     Whole bean keeps longest; we grind to order if you ask.
                   </li>
                   <li className="flex gap-2">
                     <span aria-hidden="true" className="text-gold-ink">
-                      ✦
+                      <IconSpark className="mt-[3px] size-3" />
                     </span>
                     Ordered with a drink? Collect both at the counter.
                   </li>
                 </ul>
                 <p className="mt-4 border-t border-line pt-3.5 text-[11.5px] leading-relaxed text-muted-strong">
-                  Checkout opens your basket with the beans in it — no card details are taken on
-                  this site, we confirm payment when we reply.
+                  Checkout opens your basket with the beans in it. No card details are taken on this
+                  site, we confirm payment when we reply.
                 </p>
               </div>
             </div>

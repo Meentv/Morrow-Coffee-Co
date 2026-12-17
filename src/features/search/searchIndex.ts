@@ -5,7 +5,7 @@ import { journalLatest } from "@/data/journal";
 import { CATEGORY_LABELS } from "@/features/menu/types";
 
 /**
- * The Smart Search index — one flat list over everything a visitor can reach.
+ * The Smart Search index - one flat list over everything a visitor can reach.
  *
  * Verified menu items, proposed concepts (searchable but clearly labelled and
  * linking to the concept sheet, never to a purchase), retail coffees, journal
@@ -118,7 +118,7 @@ export function getSearchIndex(): SearchEntry[] {
     ...PROPOSED_ITEMS.map<SearchEntry>((item) => ({
       id: `concept-${item.id}`,
       title: item.name,
-      subtitle: "Proposed concept — not on the menu",
+      subtitle: "Proposed concept",
       to: `/menu/${item.id}`,
       kind: "concept",
       keywords: `${item.description} ${item.tagline} ${item.flavour} concept proposal`,
@@ -148,7 +148,7 @@ export function getSearchIndex(): SearchEntry[] {
 /**
  * Rank the index for a query. Title hits beat subtitle hits beat keyword
  * hits; ties keep the index order (menu first). Case-insensitive substring
- * matching — no fuzzy engine, because "cappucino" should not silently return
+ * matching - no fuzzy engine, because "cappucino" should not silently return
  * cappuccino when a typo'd search that finds nothing is the honest outcome.
  */
 export function searchIndex(query: string, limit = 8): SearchEntry[] {
@@ -179,7 +179,7 @@ export function searchIndex(query: string, limit = 8): SearchEntry[] {
     .map((hit) => hit.entry);
 }
 
-/** Suggestions for the empty state — the four places most people want. */
+/** Suggestions for the empty state - the four places most people want. */
 export function defaultSuggestions(): SearchEntry[] {
   const index = getSearchIndex();
   const wanted = ["page-menu", "menu-honey-oat-latte", "page-shop", "page-journal"];

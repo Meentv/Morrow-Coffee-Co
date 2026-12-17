@@ -23,7 +23,7 @@ type OrderReceipt = SubmissionReceipt & { totalCents: number; itemCount: number 
  * Checkout form.
  *
  * Business rules enforced here (none of which the original enforced):
- *  1. Checkout is blocked when the basket is empty — the parent page renders the
+ *  1. Checkout is blocked when the basket is empty - the parent page renders the
  *     empty state, and this form re-checks before submitting.
  *  2. A delivery address is required iff "Local delivery" is selected.
  *  3. The submitted payload carries every line: product id, name, quantity,
@@ -217,7 +217,7 @@ export function OrderForm({ onSuccess }: { onSuccess?: (receipt: OrderReceipt) =
           autoComplete={isDelivery ? "street-address" : "off"}
           fullWidth
           required={isDelivery}
-          hint={isDelivery ? "We only deliver locally — tell us where to find you." : undefined}
+          hint={isDelivery ? "We only deliver locally. Tell us where to find you." : undefined}
           error={errors.address?.message}
           {...register("address")}
         />
@@ -235,7 +235,7 @@ export function OrderForm({ onSuccess }: { onSuccess?: (receipt: OrderReceipt) =
 
       {lines.length === 0 ? (
         <p role="alert" className="mt-4 text-[12.5px] font-semibold text-danger">
-          Your basket is empty — add something from the menu before placing a request.
+          Your basket is empty. Add something from the menu before placing a request.
         </p>
       ) : null}
 

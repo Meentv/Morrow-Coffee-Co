@@ -12,16 +12,16 @@
 
 </div>
 
-![The Morrow homepage — a two-column hero with a latte photograph](docs/screenshots/home-desktop.png)
+![The Morrow homepage - a two-column hero with a latte photograph](docs/screenshots/home-desktop.png)
 
 Morrow Coffee Co. began as a five-page vanilla HTML/CSS/JS site. This repository is
 the rebuild: a **React 19 + Vite + TypeScript** storefront with a typed menu, a real
 cart and checkout flow, a coffee shop, and a private-chef enquiry path. The original
 site is preserved byte-for-byte in [`legacy/vanilla/`](./legacy/vanilla).
 
-> **Status** — Front end complete; unit, build and end-to-end checks all pass. Form
+> **Status** - Front end complete; unit, build and end-to-end checks all pass. Form
 > submissions run against a **mock service layer** (demo mode) until EmailJS
-> credentials are supplied. Not deployed yet — the go-live and acceptance
+> credentials are supplied. Not deployed yet - the go-live and acceptance
 > checklist is in [`docs/HANDOVER.md`](./docs/HANDOVER.md); deployment steps are
 > under [Deployment](#deployment).
 
@@ -176,11 +176,11 @@ npm run build        # → dist/
 npm run preview      # check the production build locally
 ```
 
-- **Vercel** — `vercel.json` is committed (SPA rewrite + immutable asset caching):
+- **Vercel** - `vercel.json` is committed (SPA rewrite + immutable asset caching):
   `vercel --prod`.
-- **Netlify** — `netlify.toml` is committed (`/*` → `/index.html`, 200):
+- **Netlify** - `netlify.toml` is committed (`/*` → `/index.html`, 200):
   `netlify deploy --build --prod`.
-- **Any static host** — upload `dist/` and configure a catch-all rewrite to
+- **Any static host** - upload `dist/` and configure a catch-all rewrite to
   `/index.html`, otherwise deep links 404 on refresh.
 
 Set the environment variables in the host's dashboard, not in a committed file.
@@ -221,26 +221,26 @@ replacement with real photography if the owner prefers.
 
 ## Project docs
 
-- [`docs/HANDOVER.md`](./docs/HANDOVER.md) — what was verified, the go-live
+- [`docs/HANDOVER.md`](./docs/HANDOVER.md) - what was verified, the go-live
   checklist, deployment runbook and the post-deploy acceptance test.
-- [`docs/MIGRATION.md`](./docs/MIGRATION.md) — page/section/component mapping, every
+- [`docs/MIGRATION.md`](./docs/MIGRATION.md) - page/section/component mapping, every
   original interaction, and the token translation table.
-- [`docs/MENU_PROPOSALS.md`](./docs/MENU_PROPOSALS.md) — the 8 concepts and the exact
+- [`docs/MENU_PROPOSALS.md`](./docs/MENU_PROPOSALS.md) - the 8 concepts and the exact
   checklist for activating (or rejecting) them.
-- [`docs/OWNER_APPROVALS.md`](./docs/OWNER_APPROVALS.md) — everything that needs the
+- [`docs/OWNER_APPROVALS.md`](./docs/OWNER_APPROVALS.md) - everything that needs the
   owner's sign-off before deploy or publication.
-- [`docs/EMAIL_SETUP.md`](./docs/EMAIL_SETUP.md) — connecting real email in 5 minutes.
-- [`docs/IMAGE_AUDIT.md`](./docs/IMAGE_AUDIT.md) — every delivered file with true
+- [`docs/EMAIL_SETUP.md`](./docs/EMAIL_SETUP.md) - connecting real email in 5 minutes.
+- [`docs/IMAGE_AUDIT.md`](./docs/IMAGE_AUDIT.md) - every delivered file with true
   dimensions and weights, the watermark disclosure, and the replacement list.
-- [`docs/screenshots/`](./docs/screenshots) — the captures used above.
-- [`legacy/vanilla/`](./legacy/vanilla) — the original site, untouched.
+- [`docs/screenshots/`](./docs/screenshots) - the captures used above.
+- [`legacy/vanilla/`](./legacy/vanilla) - the original site, untouched.
 
 ---
 
 ## Licensing
 
 - **Code** in this repository: © 2025 Morrow Coffee Co.
-- **Fonts**: Inter © The Inter Project Authors, Fraunces © Undercase Type — both SIL
+- **Fonts**: Inter © The Inter Project Authors, Fraunces © Undercase Type - both SIL
   Open Font License 1.1, self-hosted via `@fontsource-variable`.
 - **React**, **Tailwind CSS**, **Motion**, **EmailJS browser SDK**: MIT.
 - **Photography**: supplied by the site owner, cropped and optimised into JPEG + WebP.

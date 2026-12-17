@@ -128,7 +128,7 @@ describe("shop page", () => {
     const basket = screen.getByRole("complementary", { name: /A little table for later/i });
     await waitFor(() => {
       // The panel renders the line name and the accessible remove-button label,
-      // so allow more than one match — the point is that the line is present.
+      // so allow more than one match - the point is that the line is present.
       expect(within(basket).getAllByText(/Night Shift · 250g · Whole bean/).length).toBeGreaterThan(
         0,
       );

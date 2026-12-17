@@ -8,7 +8,7 @@ import { useMemo } from "react";
  * JavaScript: blur every circle, then run the alpha channel through a steep
  * colour matrix so the soft blurred edges snap back into a single hard
  * silhouette. Where two bubbles are close, their blurred edges touch before the
- * matrix applies, so they merge — a `border-radius: 50%` can't do that.
+ * matrix applies, so they merge - a `border-radius: 50%` can't do that.
  *
  * Deliberate choices, all of which differ from the reference:
  *
@@ -24,7 +24,7 @@ import { useMemo } from "react";
  * - **Two hard stops on motion.** Every bubble pauses under
  *   `prefers-reduced-motion` via CSS, *and* the footer's own Pause control can
  *   pause the group. WCAG 2.2.2 wants a mechanism for anything that moves for
- *   more than five seconds — this loops forever, so a control is not optional.
+ *   more than five seconds - this loops forever, so a control is not optional.
  * - **Purely decorative.** `aria-hidden`, `pointer-events: none`. If the filter
  *   is unsupported the bubbles still render as plain circles, which is a fine
  *   degradation; if JS never runs, the footer is still complete.
@@ -32,7 +32,7 @@ import { useMemo } from "react";
 
 const BUBBLE_COUNT = 24;
 
-/** Deterministic 0..1 PRNG — Lehmer / Park–Miller. Stable across reloads. */
+/** Deterministic 0..1 PRNG - Lehmer / Park–Miller. Stable across reloads. */
 function createRandom(seed: number) {
   let state = seed;
   return () => {
@@ -73,7 +73,7 @@ function buildBubbles(count: number, seed: number): Bubble[] {
  *
  * `color-interpolation-filters` defaults to linearRGB, which washes the merged
  * edge out grey over a warm ground; sRGB keeps the espresso silhouette solid.
- * It must live outside the element it filters — an SVG filter defined inside
+ * It must live outside the element it filters - an SVG filter defined inside
  * its own target is not reliably applied.
  */
 export function GooFilter() {

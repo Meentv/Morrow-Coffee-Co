@@ -9,7 +9,7 @@ type Phase = "playing" | "leaving" | "closed";
 /**
  * The begin screen: the MORROW title card that opens the supplied film.
  *
- * It is only the first stretch of the film — the wordmark on its near-black
+ * It is only the first stretch of the film - the wordmark on its near-black
  * ground, up to the point where the ritual starts. Playback stops there and the
  * screen fades into the page, where the homepage hero picks the same film up at
  * the pour. The title card is never shown twice, and there is no playback

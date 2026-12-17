@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 /**
- * Saved favourites — local to this browser, on purpose.
+ * Saved favourites - local to this browser, on purpose.
  *
  * There are no customer accounts on this site, so favourites live in
  * localStorage and go no further. Nothing here implies cross-device
@@ -15,8 +15,8 @@ const MAX_FAVOURITES = 50;
 
 /**
  * The one guard every persisted payload passes through: a list of short
- * strings, capped at MAX_FAVOURITES. Anything else — a string, an object, a
- * million overlong entries — becomes an empty or truncated list rather than a
+ * strings, capped at MAX_FAVOURITES. Anything else - a string, an object, a
+ * million overlong entries - becomes an empty or truncated list rather than a
  * crash on load.
  */
 export function sanitiseFavouritesIds(value: unknown): string[] {
@@ -65,7 +65,7 @@ export const useFavouritesStore = create<FavouritesState>()(
   ),
 );
 
-/** Test helper — restores the pristine, empty store. */
+/** Test helper - restores the pristine, empty store. */
 export function resetFavouritesStore(): void {
   useFavouritesStore.setState({ ids: [] });
 }

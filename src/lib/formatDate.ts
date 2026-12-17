@@ -2,8 +2,8 @@
  * Date formatting that does not touch `Date` parsing.
  *
  * The journal stores ISO dates (yyyy-mm-dd) as plain strings. Parsing those
- * with `new Date()` invites timezone drift — "2025-05-14" becomes the 13th
- * in negative offsets — so the month name is looked up instead.
+ * with `new Date()` invites timezone drift - "2025-05-14" becomes the 13th
+ * in negative offsets - so the month name is looked up instead.
  */
 
 const MONTHS = [

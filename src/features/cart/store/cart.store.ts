@@ -27,7 +27,7 @@ export type CartState = {
   decrement: (id: string) => void;
   setQuantity: (id: string, quantity: number) => void;
   clear: () => void;
-  /** Replace the whole basket — used when another tab broadcasts a change. */
+  /** Replace the whole basket - used when another tab broadcasts a change. */
   replaceAll: (lines: CartLine[], updatedAt: number) => void;
 };
 
@@ -176,7 +176,7 @@ export const useCartStore = create<CartState>()(
         set((state) => {
           const line = state.lines.find((l) => l.id === id);
           if (!line) return { updatedAt: Date.now() };
-          // Decrementing past 1 removes the line — matches the original UI intent.
+          // Decrementing past 1 removes the line - matches the original UI intent.
           if (line.quantity <= 1) {
             return {
               lines: state.lines.filter((l) => l.id !== id),
@@ -259,7 +259,7 @@ export const useCartStore = create<CartState>()(
 export const selectLines = (state: CartState): CartLine[] => state.lines;
 /**
  * WARNING: allocates a new object on every call. Only safe to use with
- * `useMemo` in a component (see useCart), never as a direct store selector —
+ * `useMemo` in a component (see useCart), never as a direct store selector -
  * it would defeat the equality check and loop.
  */
 export const selectTotals = (state: CartState): CartTotals => computeTotals(state.lines);
@@ -270,7 +270,7 @@ export const selectQuantityOf =
   (state: CartState): number =>
     state.lines.find((line) => line.id === id)?.quantity ?? 0;
 
-/** Reset helper for tests — restores the pristine, empty store. */
+/** Reset helper for tests - restores the pristine, empty store. */
 export function resetCartStore(): void {
   useCartStore.setState({ lines: [], updatedAt: 0, lastAddedId: null });
   getCartActions().clear();

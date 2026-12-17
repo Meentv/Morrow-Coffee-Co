@@ -4,7 +4,7 @@
  *
  * Why this exists: `public/` is copied verbatim into `dist/` at build time, so
  * anything placed there is deployed AND downloadable at a predictable URL even
- * if no code references it. That already happened once — a 22.8 MB video master
+ * if no code references it. That already happened once - a 22.8 MB video master
  * sat in `public/images/` and shipped on every build while the site actually
  * served the ~1 MB encodes beside it.
  *
@@ -20,7 +20,7 @@ const PUBLIC_DIR = "public";
 const LIMIT_BYTES = 1.5 * 1024 * 1024;
 
 /**
- * Deliberately large, and reviewed — currently empty.
+ * Deliberately large, and reviewed - currently empty.
  *
  * (The hero video encodes used to live here; the hero is a photograph now, so
  * there is nothing over the limit left to allow.)
@@ -43,7 +43,7 @@ const offenders = walk(PUBLIC_DIR)
   .filter(({ size }) => size > LIMIT_BYTES);
 
 if (offenders.length > 0) {
-  console.error("\n✖ Large files in public/ — these WILL be deployed and downloadable.\n");
+  console.error("\n✖ Large files in public/ - these WILL be deployed and downloadable.\n");
   for (const { file, size } of offenders) {
     console.error(`   ${file}  ${(size / 1024 / 1024).toFixed(1)} MB`);
   }

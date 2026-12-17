@@ -16,10 +16,10 @@ import {
 } from "../configuration";
 
 /**
- * "MAKE IT YOURS" — the drink customiser.
+ * "MAKE IT YOURS" - the drink customiser.
  *
  * What it exposes is exactly what the menu supports: the drink itself, the
- * quantity, and any option group the product actually declares (none do yet —
+ * quantity, and any option group the product actually declares (none do yet -
  * see configuration.ts for why). When the owner approves size/milk options
  * with prices, they appear here as real radio groups with real deltas and
  * nothing else changes.
@@ -33,7 +33,7 @@ export function DrinkCustomiser({
   eagerPreview = false,
 }: {
   item: MenuItem;
-  /** Optional selector — the homepage passes the full drink list. */
+  /** Optional selector - the homepage passes the full drink list. */
   items?: readonly MenuItem[];
   className?: string;
   eagerPreview?: boolean;
@@ -144,7 +144,7 @@ function CustomiserForm({ item }: { item: MenuItem }) {
         {item.description}
       </p>
 
-      {/* Approved option groups render here. None exist today — the honest
+      {/* Approved option groups render here. None exist today - the honest
           note explains the absence instead of faking controls. */}
       {options.length > 0 ? (
         <div className="mt-5 flex flex-col gap-4">
@@ -189,7 +189,7 @@ function CustomiserForm({ item }: { item: MenuItem }) {
       ) : (
         <p className="mt-5 max-w-[46ch] rounded-tile border border-dashed border-line bg-cream-2/50 px-4 py-3.5 text-[12.5px] leading-relaxed text-muted-strong">
           Served exactly as it&rsquo;s listed. Size, milk and extra-shot options aren&rsquo;t
-          confirmed on the menu yet — when they are, they&rsquo;ll appear right here.
+          confirmed on the menu yet. When they are, they&rsquo;ll appear right here.
         </p>
       )}
 

@@ -39,7 +39,7 @@ describe("OpeningFilm", () => {
     expect(video).not.toBeNull();
     expect(video?.muted).toBe(true);
     expect(video).toHaveAttribute("playsinline");
-    // The poster is the finished cup — the title card must never flash it.
+    // The poster is the finished cup - the title card must never flash it.
     expect(video).not.toHaveAttribute("poster");
 
     const sources = Array.from(container.querySelectorAll("video source")).map((source) => ({

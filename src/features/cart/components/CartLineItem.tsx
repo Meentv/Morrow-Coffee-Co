@@ -6,7 +6,7 @@ import { CART_LIMITS } from "@/lib/constants";
 /**
  * One basket line with quantity controls.
  *
- * The original had only a remove (×) button — you could not change quantity
+ * The original had only a remove (×) button - you could not change quantity
  * without re-adding from the menu, and there was no way to add a second of the
  * same item from the basket itself. Quantity steppers are additive to the
  * preserved behaviour, not a replacement for it: the × still removes the line.

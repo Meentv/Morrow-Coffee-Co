@@ -5,8 +5,8 @@ import { getMenuItemById } from "./menu";
 
 /**
  * Journal data invariants. The content rule for this project is that the
- * journal carries original brewing knowledge in the brand voice — no invented
- * people, awards or company history — which is a writing constraint rather
+ * journal carries original brewing knowledge in the brand voice - no invented
+ * people, awards or company history - which is a writing constraint rather
  * than something a test can prove. What a test CAN prove is the structural
  * half: unique slugs, real dates, bodies that exist, and related-product
  * links that resolve.
