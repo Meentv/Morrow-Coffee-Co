@@ -190,8 +190,9 @@ rather than letting `object-cover` slice a 4:3 photo.
 - A warm branded **“photo coming soon”** placeholder if a file 404s, instead of a
   broken-image icon.
 
-The homepage hero is the supplied film itself (`public/media/film.*`) filling the
-first screen behind the headline, and `public/media/film-poster.*` is its final
+The begin screen and the homepage hero are both the supplied film
+(`public/media/film.*`): its title card opens the site, then the same file fills
+the first screen behind the headline. `public/media/film-poster.*` is its final
 frame — the still served to visitors who prefer reduced motion. See
 `docs/MIGRATION.md`.
 

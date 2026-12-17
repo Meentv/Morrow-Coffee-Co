@@ -22,7 +22,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 test.use({ reducedMotion: "reduce" });
 
-/** Open a page and wait for it to render (there is no entrance gate to dismiss). */
+/** Open a page. The begin screen never renders under reduced motion. */
 async function enterSite(page: Page, path = "/") {
   await page.goto(path);
 }

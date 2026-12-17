@@ -7,10 +7,10 @@ That is not hypothetical — it happened, and `scripts/check-public-size.mjs` no
 fails the build if it happens again.
 
 **Only the first file is used by the current site, and only through its encodes.**
-`public/media/film.*` is the whole film, audio stripped, and it is the homepage
-hero — full-bleed behind the headline, played once from the pour. `film-poster.*`
-is its final frame, served as the hero still under reduced motion. The master
-itself is never published.
+`public/media/film.*` is the whole film, audio stripped: its MORROW title card is
+the begin screen, and the rest is the homepage hero — full-bleed behind the
+headline, played once from the pour. `film-poster.*` is its final frame, served
+as the hero still under reduced motion. The master itself is never published.
 
 - `morrow-ritual-master.mp4` — the film (854 × 480, 24 fps, 25.04 s, H.264 + AAC,
   7.9 MB): the MORROW wordmark, the pour, the stir and the finished cup in one
