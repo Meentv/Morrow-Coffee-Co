@@ -8,24 +8,18 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHead } from "@/components/layout/SectionHead";
 import { MenuGrid } from "@/features/menu/components/MenuGrid";
 import { NewsletterForm } from "@/features/contact/components/NewsletterForm";
-import { Marquee } from "@/features/home/components/Marquee";
-import { CinematicHero } from "@/features/cinematic/hero/CinematicHero";
-import { DrinkCustomiser } from "@/features/customiser/components/DrinkCustomiser";
-import { DrinkPreview } from "@/features/ritual/preview/DrinkPreview";
-import { FEATURED_ITEMS, MENU_ITEMS } from "@/data/menu";
+import { HomeHero } from "@/features/home/components/HomeHero";
+import { FEATURED_ITEMS } from "@/data/menu";
 import { FEATURED_BEANS } from "@/data/beans";
 import { journalLatest } from "@/data/journal";
 import { BeanCard } from "@/features/shop/components/BeanCard";
 import { ProductImage } from "@/features/menu/components/ProductImage";
 
 /**
- * The MORROW homepage — seven chapters that pick the story up exactly where
- * the coffee ritual leaves it.
+ * The MORROW homepage — hero, then six short chapters.
  *
- * Chapter order is the brief's: philosophy → menu → customiser → shop →
- * atmosphere → journal → the final ritual. The old homepage's verified
- * content (facts strip, quotes, featured grid, kitchen promo) lives on inside
- * the chapters it belongs to rather than being dropped.
+ * Order: philosophy → menu → shop → atmosphere → journal → the closing note.
+ * Each chapter is ordinary page content: no video, no entrance gate, no 3D.
  */
 
 /* ---------- Content preserved from the original homepage ---------- */
@@ -67,11 +61,6 @@ const PRINCIPLES = [
   },
 ] as const;
 
-/** Drinks with a3D build — the customiser's selector list. */
-const CUSTOMISER_DRINKS = MENU_ITEMS.filter(
-  (item) => item.presentation && item.presentation !== "none",
-);
-
 export default function HomePage() {
   const journal = journalLatest(3);
 
@@ -83,14 +72,9 @@ export default function HomePage() {
         path="/"
       />
 
-      {/* ---------- ACT II: the cinematic coffee hero ---------- */}
-      <CinematicHero />
+      <HomeHero />
 
-      {/* Everything below the hero is opaque: the film is a fixed layer and
-          must never show through the editorial chapters. */}
       <div className="relative z-10 bg-paper">
-        <Marquee />
-
         {/* ---------- Chapter 1 — the philosophy ---------- */}
         <Section
           id="philosophy"
@@ -204,35 +188,7 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* ---------- Chapter 3 — the customiser ---------- */}
-        <Section aria-labelledby="customiser-heading">
-          <Container>
-            <SectionHead
-              id="customiser-heading"
-              eyebrow="make it yours"
-              title={
-                <>
-                  Make it
-                  <br />
-                  <em className="display-em">yours.</em>
-                </>
-              }
-            >
-              <p>
-                Pick the drink, set the quantity, watch the cup change. What you see is what the
-                menu supports today — nothing invented, nothing hidden.
-              </p>
-            </SectionHead>
-
-            <DrinkCustomiser
-              item={CUSTOMISER_DRINKS[0] ?? MENU_ITEMS[0]!}
-              items={CUSTOMISER_DRINKS}
-              className="rounded-card-lg border border-line bg-white p-[clamp(22px,4vw,48px)] shadow-card-soft"
-            />
-          </Container>
-        </Section>
-
-        {/* ---------- Chapter 4 — from bean to bag ---------- */}
+        {/* ---------- Chapter 3 — from bean to bag ---------- */}
         <Section tone="cream" aria-labelledby="beans-heading">
           <Container>
             <div className="flex flex-col justify-between gap-6 min-[860px]:flex-row min-[860px]:items-end">
@@ -271,7 +227,7 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* ---------- Chapter 5 — the atmosphere ---------- */}
+        {/* ---------- Chapter 4 — the atmosphere ---------- */}
         <Section aria-labelledby="atmosphere-heading">
           <Container>
             <SectionHead
@@ -369,7 +325,7 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* ---------- Chapter 6 — the journal ---------- */}
+        {/* ---------- Chapter 5 — the journal ---------- */}
         <Section tone="cream" aria-labelledby="journal-heading">
           <Container>
             <SectionHead
@@ -416,7 +372,7 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* ---------- Chapter 7 — the final ritual ---------- */}
+        {/* ---------- Chapter 6 — the closing note ---------- */}
         <section
           aria-labelledby="final-heading"
           className="relative isolate overflow-hidden bg-espresso-deep py-[clamp(72px,10vw,132px)] text-cream"
@@ -433,8 +389,8 @@ export default function HomePage() {
                 next <em className="font-display text-gold italic">cup.</em>
               </h2>
               <p className="mt-5 max-w-[44ch] text-[15.5px] leading-[1.75] text-cream/72">
-                The same cup, every time — the one from the ritual, waiting at the end of the page.
-                Come find it in the room, or take the coffee home in a bag.
+                The same cup, every time. Come find it in the room, or take the coffee home in a
+                bag.
               </p>
 
               <div className="mt-8 grid max-w-[520px] gap-6 rounded-card-lg border border-cream/14 bg-cream/5 p-[clamp(22px,3vw,30px)]">
@@ -457,17 +413,15 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* The cup, brought back — same asset as the hero and the menu. */}
+            {/* The cup, brought back — same asset as the menu. */}
             <Reveal>
-              <DrinkPreview
-                presentation="latte"
-                fallback={{
-                  src: "/images/honey-oat-latte.jpg",
-                  alt: "Honey oat latte with swirled latte art in a cream ceramic cup",
-                  width: 768,
-                  height: 576,
-                }}
+              <ProductImage
+                src="/images/honey-oat-latte.jpg"
+                alt="Honey oat latte with swirled latte art in a cream ceramic cup"
+                width={768}
+                height={576}
                 className="aspect-square w-full rounded-card-lg min-[900px]:aspect-[4/3.6]"
+                sizes="(max-width: 900px) 92vw, 46vw"
               />
             </Reveal>
           </Container>

@@ -92,7 +92,7 @@ export type MenuItem = {
   imageMismatch?: boolean;
   /** Truth marker — every entry in MENU_ITEMS sets this explicitly. */
   status: "verified";
-  /**3D build for the ritual cup; omitted (none) for food. */
+  /** Drink family; omitted (none) for food. */
   presentation?: DrinkPresentation;
   /** Part of the current seasonal drop. */
   seasonal?: boolean;

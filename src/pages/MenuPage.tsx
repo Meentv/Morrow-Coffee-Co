@@ -9,7 +9,6 @@ import { MenuFilterBar } from "@/features/menu/components/MenuFilterBar";
 import { MenuEmptyState, MenuGrid } from "@/features/menu/components/MenuGrid";
 import { ProposedConcepts } from "@/features/menu/components/ProposedConcepts";
 import { SeasonalBand } from "@/features/menu/components/SeasonalBand";
-import { NextCupQuiz } from "@/features/quiz/components/NextCupQuiz";
 import { useMenuFilters } from "@/features/menu/hooks/useMenuFilters";
 import { useFavouritesStore } from "@/features/favourites/store/favourites.store";
 import { useCart } from "@/features/cart/hooks/useCart";
@@ -64,17 +63,11 @@ export default function MenuPage() {
             <em className="display-em">pick.</em>
           </>
         }
-        lede="From a quick flat white to a long, slow breakfast — every item is made to order and served with care. Proposed concepts live at the bottom of the page, clearly marked."
+        lede="From a quick flat white to a long, slow breakfast — every item is made to order and served with care."
       />
 
       <Section>
         <Container>
-          {/* Your Next Cup — three questions over verified products only. */}
-          <NextCupQuiz />
-
-          {/* Seasonal collection — only rendered while the drop is active. */}
-          <SeasonalBand />
-
           <div className="mb-[clamp(30px,4vw,48px)] flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="text-[11px] font-semibold tracking-[0.19em] text-muted-strong uppercase">
@@ -178,6 +171,11 @@ export default function MenuPage() {
                 </Button>
               </CartSummaryPanel>
             </Reveal>
+          </div>
+
+          {/* Seasonal collection — only rendered while the drop is active. */}
+          <div className="mt-[clamp(40px,6vw,64px)]">
+            <SeasonalBand />
           </div>
         </Container>
       </Section>

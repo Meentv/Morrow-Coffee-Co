@@ -190,9 +190,8 @@ rather than letting `object-cover` slice a 4:3 photo.
 - A warm branded **“photo coming soon”** placeholder if a file 404s, instead of a
   broken-image icon.
 
-The hero deliberately keeps the real photograph as the hero — the 3D cup layers
-_around_ it (upper-right, breaking the frame over the blurred background) instead
-of covering the photographed latte. See `docs/MIGRATION.md`.
+The hero is the real photograph (`coffee-hero`), shown at its own portrait crop —
+nothing is layered over it. See `docs/MIGRATION.md`.
 
 ---
 

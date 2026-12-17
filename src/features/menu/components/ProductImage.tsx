@@ -66,7 +66,7 @@ export function ProductImage({
             onLoad={() => setState("loaded")}
             onError={() => setState("error")}
             className={cn(
-              "h-full w-full object-cover transition-[opacity,transform] duration-500",
+              "h-full w-full object-cover transition-[opacity,transform] duration-200",
               state === "loaded" ? "opacity-100" : "opacity-0",
               // Hold the hover zoom back until the photo has loaded, otherwise the
               // fade-in and the scale animate together and read as a glitch.

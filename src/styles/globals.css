@@ -83,10 +83,6 @@
   --header-h: 76px;
   /* Widened from 1180 so editorial two-column spreads have room to breathe. */
   --container-max: 1280px;
-  /* Phone height of the cinematic film block. `vh` first for browsers without
-     small-viewport units; `svh` keeps the copy above mobile browser chrome. */
-  --cinematic-video-h: 52vh;
-  --cinematic-video-h: clamp(300px, 52svh, 480px);
   color-scheme: light;
 }
 
@@ -188,27 +184,6 @@
   .font-display {
     font-family: var(--font-display);
   }
-
-  /* Marquee: duplicated track slides exactly one copy width. */
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee 26s linear infinite;
-  }
-
-  .marquee-group {
-    display: flex;
-    align-items: center;
-    gap: 44px;
-    padding-right: 44px;
-    flex: none;
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 /* ---------- Reduced motion: global opt-out ---------- */
@@ -224,21 +199,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .marquee-track {
-    animation: none;
-    flex-wrap: wrap;
-    width: 100%;
-  }
-
-  .marquee-group[aria-hidden="true"] {
-    display: none;
-  }
-
-  .marquee-group {
-    flex-wrap: wrap;
-    row-gap: 8px;
   }
 }
 
@@ -344,25 +304,11 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
-/* Dark glass for the cinematic hero nav / stage panels. */
-@utility glass-dark {
-  background: rgba(23, 17, 14, 0.34);
-  backdrop-filter: blur(20px) saturate(130%);
-  -webkit-backdrop-filter: blur(20px) saturate(130%);
-  border: 1px solid rgba(255, 250, 243, 0.16);
-  box-shadow:
-    0 14px 44px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 250, 243, 0.12);
-}
-
 /* Browsers without backdrop-filter (or with it disabled) get a solid
    surface instead of unreadable text over a photo. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass {
     background: rgba(23, 17, 14, 0.88);
-  }
-  .glass-dark {
-    background: rgba(23, 17, 14, 0.9);
   }
   .glass-light {
     background: rgba(255, 253, 249, 0.97);
@@ -427,88 +373,6 @@
 @media (prefers-reduced-motion: reduce) {
   .morrow-bubble {
     animation-play-state: paused !important;
-  }
-}
-
-/* =========================================================
-   Cinematic entrance choreography
-   ---------------------------------------------------------
-   The film is a video layer; this block only choreographs
-   the DOM brand card and the honest loading line above it.
-   The global reduced-motion opt-out stops all of it.
-   ========================================================= */
-@layer components {
-  /* Letters rise from behind a mask, staggered by index. */
-  .cinematic-wordmark {
-    overflow: hidden;
-    padding-bottom: 0.08em;
-  }
-
-  .cinematic-wordmark span {
-    display: inline-block;
-    transform: translateY(118%);
-    opacity: 0;
-    animation: intro-letter 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    animation-delay: calc(0.1s + var(--i) * 0.07s);
-  }
-
-  .cinematic-editorial {
-    opacity: 0;
-    animation: intro-editorial 0.9s ease 0.75s forwards;
-  }
-
-  /* Still card (reduced motion): everything present, nothing moving. */
-  .cinematic-static .cinematic-wordmark span,
-  .cinematic-static .cinematic-editorial {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  /* Honest loading: an indeterminate line, never a fake percentage. */
-  .cinematic-loading {
-    animation: cinematic-loading 1.4s ease-in-out infinite;
-  }
-
-  /* The 3D drink canvas fades in over its photographic base layer. */
-  .ritual-canvas-in {
-    animation: ritual-canvas-in 0.7s ease 0.05s both;
-  }
-}
-
-@keyframes intro-letter {
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes intro-editorial {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes cinematic-loading {
-  0% {
-    transform: translateX(-120%);
-  }
-  100% {
-    transform: translateX(420%);
-  }
-}
-
-@keyframes ritual-canvas-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
   }
 }
 

@@ -38,8 +38,7 @@ export function SeasonalBand() {
           </h2>
         </div>
         <p className="max-w-[46ch] text-[13px] leading-relaxed text-muted-strong">
-          The seasonal rotation is live. What stays and what rotates next is an owner call — the
-          switch lives in one place, not scattered through the menu.
+          A short rotation of drinks and bakes, here while the season lasts.
         </p>
       </div>
 
