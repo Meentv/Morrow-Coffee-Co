@@ -6,25 +6,6 @@ import { useSearchStore } from "./search.store";
 import { defaultSuggestions, searchIndex, type SearchEntry } from "./searchIndex";
 import { cn } from "@/lib/utils";
 
-/**
- * Smart Search (⌘K / Ctrl+K).
- *
- * Rules the brief set for itself:
- *  - it searches the real index built from the same data files the pages use,
- *    so a result can never point at something the site doesn't have;
- *  - proposed concepts are searchable but labelled and routed to their concept
- *    sheet - search is not a checkout bypass;
- *  - Escape, the close button and clicking the backdrop all dismiss it, focus
- *    lands in the field on open and returns to the trigger on close, and the
- *    dialog is inert to screen readers behind `aria-modal`;
- *  - while the entrance is playing (body scroll-locked) the hotkey stays
- *    quiet: the entrance owns the page until it's dismissed.
- *
- * Known limit, stated honestly: results are announced as a count, but each
- * keystroke re-renders the list rather than debouncing - the index is small
- * (tens of entries) and local, so there is nothing to wait for.
- */
-
 export function SearchDialog() {
   const open = useSearchStore((state) => state.open);
   const close = useSearchStore((state) => state.closeSearch);
@@ -36,13 +17,10 @@ export function SearchDialog() {
   const panelRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
 
-  /* ⌘K / Ctrl+K - global, but never while the entrance holds the page. */
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        // The entrance locks body scroll while it plays; opening a dialog on
-        // top of it would steal focus from the entrance's own focus trap.
         if (document.body.style.overflow === "hidden") return;
         toggle();
       }
@@ -51,14 +29,10 @@ export function SearchDialog() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [toggle]);
 
-  /* Close on navigation - a stale search panel over a new page is a bug. */
   useEffect(() => {
     close();
   }, [location.pathname, close]);
 
-  /* Focus handling: into the field on open, back to the opener on close.
-     The query itself lives in SearchPanel, which remounts on every open - so
-     a fresh search starts empty without resetting state inside an effect. */
   useEffect(() => {
     if (!open) return;
 
@@ -74,7 +48,6 @@ export function SearchDialog() {
     };
   }, [open]);
 
-  /* Keep Tab inside the panel while it is open (a small, local trap). */
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -114,7 +87,6 @@ export function SearchDialog() {
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0 }}
           transition={{ duration: 0.16 }}
         >
-          {/* Backdrop */}
           <button
             type="button"
             aria-label="Close search"
@@ -152,8 +124,6 @@ function SearchResult({
       data-search-result
       onClick={onNavigate}
       onKeyDown={(event) => {
-        // Roving focus over the DOM as rendered - no ref reads, no state: the
-        // list order in the DOM is the list order the arrows should walk.
         if (event.key === "ArrowDown" || event.key === "ArrowUp") {
           event.preventDefault();
           const list = event.currentTarget.closest("ul");
@@ -165,8 +135,6 @@ function SearchResult({
           if (target) {
             target.focus();
           } else {
-            // Either direction eventually returns to the field, so Tab never
-            // escapes mid-navigation and ArrowUp from the top isn't a dead end.
             document.getElementById("smart-search-input")?.focus();
           }
         } else if (event.key === "Escape") {
@@ -218,13 +186,6 @@ function SearchResult({
   );
 }
 
-/**
- * The panel body - input, results, hints.
- *
- * Mounted only while the dialog is open, which is what makes "each search
- * starts empty" true by construction rather than by a setState-in-effect
- * reset.
- */
 function SearchPanel({ onNavigate }: { onNavigate: () => void }) {
   const [query, setQuery] = useState("");
 
@@ -234,7 +195,6 @@ function SearchPanel({ onNavigate }: { onNavigate: () => void }) {
 
   return (
     <>
-      {/* Input row */}
       <div className="flex items-center gap-3 border-b border-line px-5">
         <span aria-hidden="true" className="text-[17px] text-muted-strong">
           ⌕
@@ -271,14 +231,12 @@ function SearchPanel({ onNavigate }: { onNavigate: () => void }) {
         </button>
       </div>
 
-      {/* Live count for screen readers */}
       <p aria-live="polite" className="sr-only">
         {query.trim()
           ? `${results.length} result${results.length === 1 ? "" : "s"}`
           : "Suggestions shown"}
       </p>
 
-      {/* Results */}
       <ul className="max-h-[52vh] overflow-y-auto p-2">
         {shown.map((entry) => (
           <li key={entry.id}>
@@ -296,7 +254,6 @@ function SearchPanel({ onNavigate }: { onNavigate: () => void }) {
         ) : null}
       </ul>
 
-      {/* Footer hint */}
       <div className="flex items-center justify-between border-t border-line bg-cream-2/60 px-5 py-2.5 text-[11px] font-semibold tracking-wide text-muted-strong">
         <span aria-hidden="true">↑ ↓ to navigate · ⏎ to open</span>
         <span className="hidden min-[480px]:inline">Smart Search · nothing leaves your device</span>

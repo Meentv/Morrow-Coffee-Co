@@ -7,7 +7,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { journalLatest } from "@/data/journal";
 import { formatJournalDate } from "@/lib/formatDate";
 
-/** `/journal` - the article index. */
 export default function JournalPage() {
   const entries = journalLatest();
 

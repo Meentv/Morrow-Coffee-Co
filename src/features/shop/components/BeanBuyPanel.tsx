@@ -15,17 +15,6 @@ import {
   type WeightOption,
 } from "@/data/beans";
 
-/**
- * The weight/grind/add controls for one coffee.
- *
- * Extracted from BeanCard so the shop grid and the shop detail page share one
- * implementation: the same radio groups, the same basket id rules, the same
- * live price - fix a price bug once and both surfaces are fixed.
- *
- * `idPrefix` keeps every input id unique when more than one panel is on a
- * page. `showPrice` is for placements whose surrounding layout already shows
- * the price (the grid card's header), so the number is never printed twice.
- */
 export function BeanBuyPanel({
   bean,
   idPrefix,

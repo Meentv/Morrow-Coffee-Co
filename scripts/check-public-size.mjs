@@ -1,30 +1,10 @@
 #!/usr/bin/env node
-/**
- * Guards `public/` against large files.
- *
- * Why this exists: `public/` is copied verbatim into `dist/` at build time, so
- * anything placed there is deployed AND downloadable at a predictable URL even
- * if no code references it. That already happened once - a 22.8 MB video master
- * sat in `public/images/` and shipped on every build while the site actually
- * served the ~1 MB encodes beside it.
- *
- * Masters belong in `assets/source/`, which is never published.
- *
- * Runs as part of `npm run build`, so the regression cannot reach production.
- */
 import { readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const PUBLIC_DIR = "public";
-/** Nothing that ships to the browser should be bigger than this. */
 const LIMIT_BYTES = 1.5 * 1024 * 1024;
 
-/**
- * Deliberately large, and reviewed - currently empty.
- *
- * (The hero video encodes used to live here; the hero is a photograph now, so
- * there is nothing over the limit left to allow.)
- */
 const ALLOWED = new Set([]);
 
 function walk(dir) {

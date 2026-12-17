@@ -16,15 +16,6 @@ import { journalLatest } from "@/data/journal";
 import { BeanCard } from "@/features/shop/components/BeanCard";
 import { ProductImage } from "@/features/menu/components/ProductImage";
 
-/**
- * The MORROW homepage - hero, then six short chapters.
- *
- * Order: philosophy → menu → shop → atmosphere → journal → the closing note.
- * Each chapter is ordinary page content: no video, no entrance gate, no 3D.
- */
-
-/* ---------- Content preserved from the original homepage ---------- */
-
 const QUOTES = [
   {
     quote: "The kind of place where a coffee becomes a whole morning.",
@@ -76,7 +67,6 @@ export default function HomePage() {
       <HomeHero />
 
       <div className="relative z-10 bg-paper">
-        {/* ---------- Chapter 1 - the philosophy ---------- */}
         <Section
           id="philosophy"
           aria-labelledby="philosophy-heading"
@@ -150,7 +140,6 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* ---------- Chapter 2 - the menu ---------- */}
         <Section tone="cream" aria-labelledby="menu-heading">
           <Container>
             <SectionHead
@@ -189,7 +178,6 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* ---------- Chapter 3 - from bean to bag ---------- */}
         <Section tone="cream" aria-labelledby="beans-heading">
           <Container>
             <div className="flex flex-col justify-between gap-6 min-[860px]:flex-row min-[860px]:items-end">
@@ -228,7 +216,6 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* ---------- Chapter 4 - the atmosphere ---------- */}
         <Section aria-labelledby="atmosphere-heading">
           <Container>
             <SectionHead
@@ -300,7 +287,6 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* ---------- Kind words (preserved) ---------- */}
             <div className="mt-[clamp(48px,7vw,88px)]">
               <Eyebrow>kind words</Eyebrow>
               <ul className="mt-6 grid gap-5 min-[900px]:grid-cols-3">
@@ -328,7 +314,6 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* ---------- Chapter 5 - the journal ---------- */}
         <Section tone="cream" aria-labelledby="journal-heading">
           <Container>
             <SectionHead
@@ -375,7 +360,6 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* ---------- Chapter 6 - the closing note ---------- */}
         <section
           aria-labelledby="final-heading"
           className="relative isolate overflow-hidden bg-espresso-deep py-[clamp(72px,10vw,132px)] text-cream"
@@ -416,7 +400,6 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* The cup, brought back - same asset as the menu. */}
             <Reveal>
               <ProductImage
                 src="/images/honey-oat-latte.jpg"

@@ -97,7 +97,6 @@ export default function OrderPage() {
         </Container>
       </Section>
 
-      {/* ---------- Kitchen cross-sell ---------- */}
       <Section tone="cream">
         <Container>
           <SectionHead

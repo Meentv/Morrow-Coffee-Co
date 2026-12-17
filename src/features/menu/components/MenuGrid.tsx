@@ -4,13 +4,6 @@ import { Button } from "@/components/ui/Button";
 import { IconSpark } from "@/components/ui/icons";
 import type { MenuItem } from "../types";
 
-/**
- * Responsive product grid.
- *
- * 4 columns on desktop → 2 on tablet → 1 on phones, exactly the original
- * breakpoints (1060px / 640px). Each card is wrapped in its own <Reveal> so the
- * reveal transform and the card's hover transform live on different nodes.
- */
 export function MenuGrid({
   items,
   emptyState,
@@ -41,7 +34,6 @@ export function MenuGrid({
   );
 }
 
-/** Empty state for filtered/searched results - the original had none. */
 export function MenuEmptyState({ onReset, query }: { onReset: () => void; query: string }) {
   return (
     <div className="rounded-card border border-dashed border-line bg-cream-2/60 px-6 py-14 text-center">

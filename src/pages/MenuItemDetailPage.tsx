@@ -18,15 +18,6 @@ import {
   isVerified,
 } from "@/features/menu/types";
 
-/**
- * `/menu/:itemId` - one product, one truth.
- *
- * Verified items get the full order path: the customiser, a real price, a
- * real add-to-basket. Proposed concepts get the concept sheet: flavour,
- * ingredients, preparation, the honest banner - and no price, no cart, no
- * pretending. Unknown ids redirect to the menu rather than rendering a
- * half-empty page.
- */
 export default function MenuItemDetailPage() {
   const { itemId } = useParams();
   const entry = itemId ? (getMenuItemById(itemId) ?? getProposedById(itemId)) : undefined;
@@ -41,10 +32,6 @@ export default function MenuItemDetailPage() {
 
   return <VerifiedDetail item={entry} />;
 }
-
-/* ------------------------------------------------------------------ */
-/* Verified - orderable                                               */
-/* ------------------------------------------------------------------ */
 
 function VerifiedDetail({ item }: { item: NonNullable<ReturnType<typeof getMenuItemById>> }) {
   const related = MENU_ITEMS.filter(
@@ -98,7 +85,6 @@ function VerifiedDetail({ item }: { item: NonNullable<ReturnType<typeof getMenuI
                 </p>
               ) : null}
 
-              {/* Honest about what we do NOT publish: no invented allergens. */}
               <p className="mt-7 rounded-card border border-dashed border-line bg-cream-2/60 px-4 py-3.5 text-[12.5px] leading-relaxed text-muted-strong">
                 Allergen and dietary information isn&rsquo;t published on the site yet. Ask at the
                 counter or{" "}
@@ -138,10 +124,6 @@ function VerifiedDetail({ item }: { item: NonNullable<ReturnType<typeof getMenuI
     </>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Proposed - concept sheet                                           */
-/* ------------------------------------------------------------------ */
 
 function ConceptDetail({ item }: { item: NonNullable<ReturnType<typeof getProposedById>> }) {
   return (

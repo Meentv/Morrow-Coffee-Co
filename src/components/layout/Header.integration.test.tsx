@@ -106,7 +106,6 @@ describe("header: mobile navigation", () => {
     const mobileNav = screen.getByRole("navigation", { name: "Mobile" });
     await user.click(within(mobileNav).getByRole("link", { name: "Menu" }));
 
-    // After navigation the trigger is already in its collapsed state.
     expect(screen.getByRole("button", { name: /Open navigation menu/i })).toHaveAttribute(
       "aria-expanded",
       "false",

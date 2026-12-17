@@ -49,8 +49,6 @@ describe("favourites store", () => {
   });
 
   it("survives a corrupt persisted payload via the sanitiser", () => {
-    // The guard migrate/merge both call - exercised directly, since the store
-    // itself only reads storage once, at module load.
     expect(sanitiseFavouritesIds("not-a-list")).toEqual([]);
     expect(sanitiseFavouritesIds({ ids: ["a"] })).toEqual([]);
     expect(sanitiseFavouritesIds(null)).toEqual([]);

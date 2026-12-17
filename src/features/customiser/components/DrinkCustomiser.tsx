@@ -15,17 +15,6 @@ import {
   unitPriceCents,
 } from "../configuration";
 
-/**
- * "MAKE IT YOURS" - the drink customiser.
- *
- * What it exposes is exactly what the menu supports: the drink itself, the
- * quantity, and any option group the product actually declares (none do yet -
- * see configuration.ts for why). When the owner approves size/milk options
- * with prices, they appear here as real radio groups with real deltas and
- * nothing else changes.
- *
- * The photograph beside it follows the selected drink.
- */
 export function DrinkCustomiser({
   item,
   items,
@@ -33,7 +22,6 @@ export function DrinkCustomiser({
   eagerPreview = false,
 }: {
   item: MenuItem;
-  /** Optional selector - the homepage passes the full drink list. */
   items?: readonly MenuItem[];
   className?: string;
   eagerPreview?: boolean;
@@ -85,8 +73,6 @@ export function DrinkCustomiser({
           </fieldset>
         ) : null}
 
-        {/* Keyed by product: switching drinks remounts the form, so quantity
-            and option state reset with no setState-in-effect anywhere. */}
         <CustomiserForm key={active.id} item={active} />
       </div>
     </div>
@@ -144,8 +130,6 @@ function CustomiserForm({ item }: { item: MenuItem }) {
         {item.description}
       </p>
 
-      {/* Approved option groups render here. None exist today - the honest
-          note explains the absence instead of faking controls. */}
       {options.length > 0 ? (
         <div className="mt-5 flex flex-col gap-4">
           {options.map((group) => (
@@ -193,7 +177,6 @@ function CustomiserForm({ item }: { item: MenuItem }) {
         </p>
       )}
 
-      {/* ---------- quantity + price ---------- */}
       <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-5">
         <div>
           <p className="mb-2 spec-label">Quantity</p>

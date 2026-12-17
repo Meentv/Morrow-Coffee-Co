@@ -3,10 +3,6 @@ import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
-/**
- * Inner-page hero (original `.page-hero`): eyebrow, oversized title with an
- * italic accent word, and a supporting paragraph on the right.
- */
 export function PageHero({
   eyebrow,
   title,

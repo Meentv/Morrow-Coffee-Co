@@ -3,10 +3,6 @@ import type { ReactNode } from "react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { cn } from "@/lib/utils";
 
-/**
- * Section heading block: eyebrow + h2 on the left, supporting copy on the
- * right, collapsing to a stack below 900px. Mirrors the original `.section-head`.
- */
 export function SectionHead({
   eyebrow,
   title,
@@ -17,10 +13,8 @@ export function SectionHead({
 }: {
   eyebrow: string;
   title: ReactNode;
-  /** Supporting paragraph or meta element. */
   children?: ReactNode;
   className?: string;
-  /** `row` = split layout, `stack` = heading only, left aligned. */
   align?: "row" | "stack";
   id?: string;
 }) {

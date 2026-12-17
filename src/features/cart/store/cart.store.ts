@@ -5,20 +5,8 @@ import { lineTotalCents } from "@/lib/currency";
 import { CART_LIMITS, CART_STORAGE_KEY } from "@/lib/constants";
 import type { CartLine, CartTotals, Purchasable } from "@/features/menu/types";
 
-/**
- * Cart store.
- *
- * - Money is integer cents throughout (`priceCents`), never a float.
- * - Persisted to localStorage under the *same key the original site used*
- *   ("morrow-cart"), so an existing visitor's basket survives the migration.
- *   The original stored `{ name, price, qty }` floats; `migrate` upgrades those.
- * - Cross-tab sync is handled by a storage listener (see cartSync) because
- *   Zustand's persist middleware only *writes* to storage, it does not listen.
- */
-
 export type CartState = {
   lines: CartLine[];
-  /** Bumped on every mutation; used to keep tabs in deterministic order. */
   updatedAt: number;
   lastAddedId: string | null;
   addItem: (item: Purchasable, quantity?: number) => void;
@@ -27,30 +15,25 @@ export type CartState = {
   decrement: (id: string) => void;
   setQuantity: (id: string, quantity: number) => void;
   clear: () => void;
-  /** Replace the whole basket - used when another tab broadcasts a change. */
   replaceAll: (lines: CartLine[], updatedAt: number) => void;
 };
 
-/** Pure selector: totals for an arbitrary set of lines. Exported for unit tests. */
 export function computeTotals(lines: readonly CartLine[]): CartTotals {
   const itemCount = lines.reduce((count, line) => count + line.quantity, 0);
   const subtotalCents = lines.reduce(
     (sum, line) => sum + lineTotalCents(line.priceCents, line.quantity),
     0,
   );
-  // No tax/shipping rules exist in the original site, so total === subtotal.
-  // Kept as a distinct field so a future delivery fee has an obvious home.
   return { itemCount, subtotalCents, totalCents: subtotalCents };
 }
 
 function sanitiseQuantity(quantity: number): number {
   if (!Number.isFinite(quantity)) return 1;
   const truncated = Math.trunc(quantity);
-  if (truncated < 1) return 0; // signals "remove"
+  if (truncated < 1) return 0;
   return Math.min(truncated, CART_LIMITS.maxQuantityPerLine);
 }
 
-/** Defensive validation of whatever came out of localStorage. */
 export function sanitiseLines(input: unknown): CartLine[] {
   if (!Array.isArray(input)) return [];
 
@@ -63,7 +46,6 @@ export function sanitiseLines(input: unknown): CartLine[] {
 
     const candidate = raw as Partial<CartLine> & { price?: number; qty?: number };
 
-    // Legacy shape from the vanilla site: { name, price (float), qty }.
     const legacyPrice =
       typeof candidate.price === "number" ? Math.round(candidate.price * 100) : undefined;
     const legacyQty = typeof candidate.qty === "number" ? candidate.qty : undefined;
@@ -121,7 +103,6 @@ export const useCartStore = create<CartState>()(
                   ? {
                       ...line,
                       quantity: Math.min(line.quantity + addQty, CART_LIMITS.maxQuantityPerLine),
-                      // Refresh snapshot fields in case the menu changed.
                       name: item.name,
                       priceCents: item.priceCents,
                       image: item.image,
@@ -176,7 +157,6 @@ export const useCartStore = create<CartState>()(
         set((state) => {
           const line = state.lines.find((l) => l.id === id);
           if (!line) return { updatedAt: Date.now() };
-          // Decrementing past 1 removes the line - matches the original UI intent.
           if (line.quantity <= 1) {
             return {
               lines: state.lines.filter((l) => l.id !== id),
@@ -208,16 +188,6 @@ export const useCartStore = create<CartState>()(
 
       replaceAll: (lines, updatedAt) =>
         set((state) => {
-          /**
-           * Last-write-wins.
-           *
-           * `>=` rather than `>` on purpose: a `storage` event is only emitted
-           * after the other tab's write has already been committed, so an equal
-           * timestamp still represents a real remote change (this is what made
-           * "other tab emptied the basket" silently no-op). Ties go to the
-           * incoming write, and the local clock is bumped so the next local edit
-           * is not mistaken for stale.
-           */
           if (updatedAt < state.updatedAt) return state;
           return {
             lines: sanitiseLines(lines),
@@ -236,7 +206,6 @@ export const useCartStore = create<CartState>()(
       migrate: (persisted, version) => {
         const raw = persisted as { lines?: unknown } | undefined;
         if (version < 2) {
-          // v1 was the vanilla site's bare array of { name, price, qty }.
           const legacy = Array.isArray(persisted) ? persisted : ((raw?.lines as unknown) ?? []);
           return { lines: sanitiseLines(legacy), updatedAt: Date.now() };
         }
@@ -254,14 +223,7 @@ export const useCartStore = create<CartState>()(
   ),
 );
 
-/* ---------- Precomputed selectors ---------- */
-
 export const selectLines = (state: CartState): CartLine[] => state.lines;
-/**
- * WARNING: allocates a new object on every call. Only safe to use with
- * `useMemo` in a component (see useCart), never as a direct store selector -
- * it would defeat the equality check and loop.
- */
 export const selectTotals = (state: CartState): CartTotals => computeTotals(state.lines);
 export const selectItemCount = (state: CartState): number => computeTotals(state.lines).itemCount;
 export const selectIsEmpty = (state: CartState): boolean => state.lines.length === 0;
@@ -270,7 +232,6 @@ export const selectQuantityOf =
   (state: CartState): number =>
     state.lines.find((line) => line.id === id)?.quantity ?? 0;
 
-/** Reset helper for tests - restores the pristine, empty store. */
 export function resetCartStore(): void {
   useCartStore.setState({ lines: [], updatedAt: 0, lastAddedId: null });
   getCartActions().clear();

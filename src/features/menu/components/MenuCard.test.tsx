@@ -8,17 +8,6 @@ import { MENU_ITEMS } from "@/data/menu";
 
 const item = MENU_ITEMS[0]!;
 
-/**
- * Regression guard for the original hover-lift bug.
- *
- * The vanilla site put `.reveal` and `.menu-card:hover` on the same element.
- * Both are specificity (0,2,0), `.reveal` came later in the stylesheet, so
- * `transform: none` from the reveal won and the lift never happened.
- *
- * The structural fix is: reveal transform on an ancestor wrapper, hover lift on
- * the card. These assertions encode that structure so a future refactor cannot
- * quietly merge the two back onto one node.
- */
 describe("MenuCard - reveal/hover transform separation", () => {
   it("keeps the reveal transform on a different element from the card", () => {
     render(
@@ -34,9 +23,7 @@ describe("MenuCard - reveal/hover transform separation", () => {
 
     expect(wrapper).not.toBe(card);
 
-    // The wrapper owns opacity/translate for the scroll reveal...
     expect(wrapper?.className).toContain("transition-[opacity,translate]");
-    // ...and the card itself carries no reveal transition class.
     expect(card.className).not.toContain("transition-[opacity,translate]");
     expect(card.className).not.toMatch(/\breveal\b/);
   });
@@ -49,8 +36,6 @@ describe("MenuCard - reveal/hover transform separation", () => {
     );
 
     const card = screen.getByRole("article");
-    // The lift is delivered by Motion's whileHover (a style), not a competing
-    // Tailwind translate/hover:translate utility.
     expect(card.className).not.toMatch(/hover:translate-y/);
     expect(card.className).not.toMatch(/\btranslate-y-/);
   });

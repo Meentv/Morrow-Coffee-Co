@@ -6,15 +6,6 @@ import { MENU_ITEMS } from "@/data/menu";
 import { PROPOSED_ITEMS } from "@/data/menuProposed";
 import { formatCents } from "@/lib/currency";
 
-/**
- * The seasonal strip - the visible half of the seasonal activation switch.
- *
- * Rendered only while `SEASONAL_DROP.active` is true. Verified seasonal
- * products show their price and join the basket normally; proposed seasonal
- * concepts stay stamped and unpriced. Turning the drop off removes this band
- * and the seasonal family from the concepts section - it never touches a
- * verified product, which stays on the menu all year.
- */
 export function SeasonalBand() {
   if (!isSeasonalActive()) return null;
 

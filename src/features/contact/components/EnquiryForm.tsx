@@ -9,7 +9,6 @@ import { submitForm } from "@/services/form.service";
 import { toast } from "@/components/feedback/toast.store";
 import type { SubmissionReceipt } from "@/types/api";
 
-/** Contact / general enquiry - all four original fields preserved. */
 export function EnquiryForm() {
   const [receipt, setReceipt] = useState<SubmissionReceipt | null>(null);
   const [failure, setFailure] = useState<string | null>(null);

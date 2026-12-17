@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-/** Topic list preserved verbatim from the original enquiry <select>. */
 export const ENQUIRY_TOPICS = [
   "General question",
   "Private event",

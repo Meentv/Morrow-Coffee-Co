@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 
 import { cn } from "@/lib/utils";
 
-/** The "M" monogram + wordmark, exactly as in the original header/footer. */
 export function Brand({
   tone = "dark",
   className,

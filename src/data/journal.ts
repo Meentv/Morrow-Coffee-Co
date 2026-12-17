@@ -1,31 +1,12 @@
-/**
- * The Coffee Journal - the site's editorial system.
- *
- * ── Provenance ──────────────────────────────────────────────────────────────
- * These pieces were written for this redesign. They contain general brewing
- * knowledge and brand voice only: no invented history, no invented people,
- * no awards, no customer stories, and no claims about how the shop operates
- * beyond what the verified menu already says. They are ordinary new content,
- * ready for the owner's read-through before publishing - see
- * docs/OWNER_APPROVALS.md.
- *
- * The shape here is deliberately small (slug, dek, paragraphs) so a real CMS
- * or markdown pipeline can replace it later without touching the components.
- */
-
 export type JournalEntry = {
   slug: string;
   title: string;
-  /** One-line standfirst under the title. */
   dek: string;
-  /** Section eyebrow, e.g. "Brewing". */
   section: string;
   readMinutes: number;
   publishedAt: string;
-  /** Optional pull quote rendered between paragraphs. */
   pullQuote?: string;
   body: readonly string[];
-  /** Related product id on the menu, shown as a quiet link at the end. */
   relatedItemId?: string;
 };
 
@@ -103,7 +84,6 @@ export function getJournalEntry(slug: string): JournalEntry | undefined {
   return JOURNAL_ENTRIES.find((entry) => entry.slug === slug);
 }
 
-/** Newest first - the journal is small enough that insertion order is the order. */
 export function journalLatest(count?: number): readonly JournalEntry[] {
   const sorted = [...JOURNAL_ENTRIES].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   return count === undefined ? sorted : sorted.slice(0, count);

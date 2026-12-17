@@ -4,17 +4,6 @@ import { MemoryRouter } from "react-router-dom";
 
 import { Button } from "./Button";
 
-/**
- * Pins the failure the hero shipped with: a `primary` button given
- * `className="bg-cream text-espresso"` emitted BOTH colour sets, and because
- * `cn` concatenates rather than resolving Tailwind conflicts, stylesheet order
- * decided the winner. The result was espresso text on an espresso fill - a
- * button with an unreadable, effectively invisible label.
- *
- * The fix is the `onDark` variant, so the assertion below is that variant
- * classes never contain a self-cancelling pair.
- */
-
 function renderInRouter(ui: React.ReactElement) {
   return render(<MemoryRouter>{ui}</MemoryRouter>);
 }
@@ -24,7 +13,6 @@ describe("button", () => {
     renderInRouter(<Button variant="primary">Shop</Button>);
     const button = screen.getByRole("button", { name: "Shop" });
 
-    // Exactly one bg-* utility on the element itself.
     const backgrounds = (button.className.match(/(?:^|\s)bg-[^\s]+/g) ?? []).filter(
       (c) => !c.includes("hover:") && !c.includes("active:"),
     );
@@ -39,10 +27,8 @@ describe("button", () => {
     );
     const button = screen.getByRole("link", { name: "Explore our menu" });
 
-    // Cream fill with espresso text: readable by construction, not by cascade.
     expect(button.className).toMatch(/\bbg-cream\b/);
     expect(button.className).toMatch(/\btext-espresso\b/);
-    // And it must not also carry the espresso fill it replaced.
     expect(button.className).not.toMatch(/\bbg-espresso\b/);
   });
 
@@ -58,7 +44,6 @@ describe("button", () => {
   it("marks decorative glyphs as hidden from assistive tech", () => {
     renderInRouter(<Button trailing="→">Continue</Button>);
     const button = screen.getByRole("button", { name: "Continue" });
-    // The arrow must not be part of the accessible name.
     expect(button.textContent).toBe("Continue→");
     expect(button.querySelector('[aria-hidden="true"]')).not.toBeNull();
   });

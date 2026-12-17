@@ -9,7 +9,6 @@ import { journalLatest } from "@/data/journal";
 describe("smart search index", () => {
   it("covers every catalogue the site publishes", () => {
     const index = getSearchIndex();
-    // Menu + concepts + beans + journal + the nine static pages.
     expect(index.length).toBe(
       MENU_ITEMS.length + PROPOSED_ITEMS.length + BEANS.length + journalLatest().length + 9,
     );
@@ -17,8 +16,6 @@ describe("smart search index", () => {
   });
 
   it("finds a drink by name and routes to its detail page", () => {
-    // "Honey Oat" is also a coffee bean - the full name must win for the
-    // drink, and both must be reachable from the same query.
     const hits = searchIndex("honey oat latte");
     expect(hits[0]?.title).toBe("Honey Oat Latte");
     expect(hits[0]?.to).toBe("/menu/honey-oat-latte");

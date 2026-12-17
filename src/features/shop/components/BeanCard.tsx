@@ -7,26 +7,9 @@ import { formatCents } from "@/lib/currency";
 import { cn } from "@/lib/utils";
 import { variantPriceCents, type BeanProduct } from "@/data/beans";
 
-/**
- * A bag of coffee on the shop grid.
- *
- * The variant choice (weight + grind) happens inline on the card rather than on
- * a separate product page, because each coffee has exactly two meaningful
- * choices and a full page would be four clicks deep for a $19 purchase. The
- * card still shows the full spec - origin, process, roast, tasting notes -
- * because that is what makes the purchase feel informed rather than impulsive.
- *
- * Accessibility:
- *  - weight and grind are real radio groups with visible <legend>s;
- *  - the add button's accessible name includes the chosen variant, so a screen
- *    reader user knows exactly what they are adding;
- *  - the live price lives in BeanBuyPanel, so changing weight is announced.
- */
 export function BeanCard({ bean, index = 0 }: { bean: BeanProduct; index?: number }) {
   const reduceMotion = useReducedMotion();
 
-  // The panel owns weight/grind/add; the card keeps its own header price for
-  // the 250g default and lets the panel update it through shared helpers.
   const priceCents = variantPriceCents(bean.basePriceCents, "250g");
 
   return (
@@ -73,8 +56,6 @@ export function BeanCard({ bean, index = 0 }: { bean: BeanProduct; index?: numbe
               {bean.name}
             </Link>
           </h3>
-          {/* The panel below owns the live price; this is the entry point
-              ("from") for the default 250g bag. */}
           <p className="shrink-0 pt-1 text-right">
             <span className="block text-[10.5px] text-muted-strong">from</span>
             <span className="block text-[17px] font-semibold tabular-nums">
@@ -87,7 +68,6 @@ export function BeanCard({ bean, index = 0 }: { bean: BeanProduct; index?: numbe
           {bean.tagline}
         </p>
 
-        {/* Tasting notes as three quiet pills - the way a bag lists them. */}
         <ul className="mt-3 flex flex-wrap gap-1.5">
           {bean.notes.map((note) => (
             <li
@@ -99,7 +79,6 @@ export function BeanCard({ bean, index = 0 }: { bean: BeanProduct; index?: numbe
           ))}
         </ul>
 
-        {/* Spec row: the micro-typography table premium coffee sites use. */}
         <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-line-soft pt-3.5">
           <div>
             <dt className="spec-label">Origin</dt>

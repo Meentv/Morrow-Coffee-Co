@@ -10,7 +10,6 @@ beforeEach(() => {
   resetCartStore();
 });
 
-/** Simulate the `storage` event another tab would fire. */
 function broadcast(payload: unknown) {
   act(() => {
     window.dispatchEvent(

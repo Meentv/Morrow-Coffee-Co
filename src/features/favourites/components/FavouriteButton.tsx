@@ -2,14 +2,6 @@ import { useFavouritesStore } from "../store/favourites.store";
 import { IconHeart } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
-/**
- * Heart toggle for saved favourites.
- *
- * Local-only by design (see the store). The accessible name always includes
- * the product and the current state, so the control is never a mystery to a
- * screen-reader user, and the pressed state is carried by aria-pressed rather
- * than by colour alone.
- */
 export function FavouriteButton({
   id,
   name,

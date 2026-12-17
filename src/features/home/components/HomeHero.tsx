@@ -5,18 +5,6 @@ import { Container } from "@/components/ui/Container";
 import { FILM } from "@/features/film/media";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
-/**
- * The homepage hero - the whole first screen.
- *
- * The supplied film fills the screen behind the words. It opens on the MORROW
- * title card, so playback starts where the ritual does: the headline is the
- * title card here, not a second wordmark over the first. The film plays once
- * and stops on its final frame (the finished latte), so the hero settles into a
- * still instead of looping forever.
- *
- * A visitor who prefers reduced motion gets that final frame as a photograph
- * and no video at all.
- */
 export function HomeHero() {
   const reduceMotion = usePrefersReducedMotion();
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -28,8 +16,6 @@ export function HomeHero() {
 
     const start = () => {
       video.currentTime = FILM.heroStartAt;
-      // Autoplay can still be refused (battery saver, a strict policy). The
-      // poster underneath is the film's last frame, so the hero is never empty.
       void video.play().catch(() => {});
     };
 
@@ -75,7 +61,6 @@ export function HomeHero() {
         </video>
       )}
 
-      {/* Cream rising from the words, so the type stays readable over the pour. */}
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[linear-gradient(to_top,rgba(250,246,240,0.98)_0%,rgba(250,246,240,0.92)_32%,rgba(250,246,240,0.45)_58%,rgba(250,246,240,0.05)_88%)]"

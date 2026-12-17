@@ -13,11 +13,6 @@ beforeEach(() => {
   useToastStore.getState().clear();
 });
 
-/**
- * The catalogue's product cards only. The page also renders proposed-concept
- * articles (`aria-labelledby^="concept-"`) below the catalogue - those are a
- * different species on purpose and are asserted separately.
- */
 const productCards = () =>
   screen
     .queryAllByRole("article")
@@ -144,7 +139,6 @@ describe("menu page: cart interactions", () => {
     expect(state.lines[0]?.quantity).toBe(1);
 
     const basket = screen.getByRole("complementary");
-    // The line shows the unit price ("$5.50 each") and the panel shows the total.
     expect(within(basket).getByText("$5.50 each")).toBeInTheDocument();
     expect(within(basket).getByText("$5.50", { selector: "b" })).toBeInTheDocument();
   });

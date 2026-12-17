@@ -1,11 +1,3 @@
-/**
- * Inline SVG marks for the few places the site needs a pictogram (ticks,
- * hearts, stars, sparks, the nav toggle). They replace the typographic glyphs
- * and emoji the first build used, inherit `currentColor`, and are sized by the
- * caller's classes. All of them are decorative: the surrounding control or
- * text carries the meaning.
- */
-
 type IconProps = { className?: string };
 
 export function IconCheck({ className }: IconProps) {

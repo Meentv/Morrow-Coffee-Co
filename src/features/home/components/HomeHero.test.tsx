@@ -5,7 +5,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { FILM } from "@/features/film/media";
 import { HomeHero } from "./HomeHero";
 
-/** Overrides matchMedia so the component sees a chosen reduced-motion setting. */
 function setReducedMotion(reduce: boolean) {
   vi.stubGlobal(
     "matchMedia",

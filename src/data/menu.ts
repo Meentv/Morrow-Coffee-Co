@@ -1,18 +1,5 @@
 import type { MenuItem } from "@/features/menu/types";
 
-/**
- * The Morrow Coffee Co. menu - migrated verbatim from the original
- * menu.html (12 items) plus the 2 extra featured cards on the homepage.
- *
- * Prices were floats in the original (`data-price="5.50"`); they are now
- * integer cents (`550`) so all arithmetic stays exact.
- *
- * IMAGE NOTE - every `image` path below resolves to a real file in
- * `public/images/`. `width`/`height` are the true pixel dimensions of that
- * file, so the browser reserves the exact layout box and CLS stays at 0.
- * Files are 4:3 for menu cards except where noted. Provenance, cropping and
- * the two remaining product mismatches are documented in docs/IMAGE_AUDIT.md.
- */
 export const MENU_ITEMS: readonly MenuItem[] = [
   {
     id: "honey-oat-latte",
@@ -100,10 +87,6 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     height: 576,
     alt: "Iced matcha latte in a tall glass",
     description: "Cold milk, vanilla bean, and a light espresso float.",
-    // STILL MISMATCHED: the only cold-drink photo supplied is a green matcha
-    // latte, which is not this product. The alt text now describes the photo
-    // honestly instead of the product, and the card shows a "photo pending"
-    // badge. Replacement needed - see docs/IMAGE_AUDIT.md.
     imageMismatch: true,
   },
   {
@@ -177,9 +160,6 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     height: 441,
     alt: "Pastries cooling on a bakery rack",
     description: "Soft crumb, dark honey, and a little sea salt.",
-    // STILL MISMATCHED: the closest supplied photo is a tray of pastries, not a
-    // slice of burnt honey cake. Flagged rather than silently re-captioned.
-    // See docs/IMAGE_AUDIT.md.
     imageMismatch: true,
   },
   {
@@ -198,14 +178,12 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   },
 ] as const;
 
-/** Homepage "what's on" grid - four featured items, in the original order. */
 export const FEATURED_ITEMS: readonly MenuItem[] = MENU_ITEMS.filter((item) => item.featured);
 
 export function getMenuItemById(id: string): MenuItem | undefined {
   return MENU_ITEMS.find((item) => item.id === id);
 }
 
-/** Categories that actually have at least one item, in canonical order. */
 export function getAvailableCategories(): readonly MenuItem["category"][] {
   const present = new Set(MENU_ITEMS.map((item) => item.category));
   return (["coffee", "cold", "kitchen", "bakery"] as const).filter((c) => present.has(c));

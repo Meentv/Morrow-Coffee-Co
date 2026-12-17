@@ -82,7 +82,6 @@ export default function KitchenPage() {
         lede="Our coffee chefs bring a little theatre, a lot of care, and food people talk about after the plates are gone."
       />
 
-      {/* ---------- Intro ---------- */}
       <Section>
         <Container className="grid items-center gap-[clamp(34px,5vw,70px)] min-[900px]:grid-cols-2">
           <Reveal>
@@ -127,7 +126,6 @@ export default function KitchenPage() {
         </Container>
       </Section>
 
-      {/* ---------- Wide banner ---------- */}
       <div className="container-page mb-[clamp(64px,8vw,108px)]">
         <Reveal>
           <div className="h-[clamp(260px,38vw,380px)] overflow-hidden rounded-card">
@@ -143,7 +141,6 @@ export default function KitchenPage() {
         </Reveal>
       </div>
 
-      {/* ---------- Services ---------- */}
       <Section tone="cream">
         <Container>
           <SectionHead
@@ -186,7 +183,6 @@ export default function KitchenPage() {
         </Container>
       </Section>
 
-      {/* ---------- Team gallery ---------- */}
       <Section>
         <Container>
           <SectionHead
@@ -230,7 +226,6 @@ export default function KitchenPage() {
         </Container>
       </Section>
 
-      {/* ---------- Booking form ---------- */}
       <Section id="booking" className="pb-[clamp(64px,8vw,108px)]">
         <Container className="grid items-start gap-[clamp(34px,5vw,70px)] min-[900px]:grid-cols-[0.8fr_1.2fr]">
           <div className="min-[900px]:sticky min-[900px]:top-[calc(var(--header-h)+24px)]">

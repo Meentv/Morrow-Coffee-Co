@@ -1,4 +1,3 @@
-/** FAQ content, migrated verbatim from the original contact.html accordion. */
 export type FaqEntry = {
   id: string;
   question: string;

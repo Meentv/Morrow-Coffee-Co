@@ -97,7 +97,7 @@ describe("basket identity", () => {
 
 describe("pricePer100g", () => {
   it("computes an integer cents-per-100g figure", () => {
-    expect(pricePer100g(1900, 250)).toBe(760); // $19 for 250g → $7.60/100g
+    expect(pricePer100g(1900, 250)).toBe(760);
   });
 
   it("drops as the bag gets bigger", () => {

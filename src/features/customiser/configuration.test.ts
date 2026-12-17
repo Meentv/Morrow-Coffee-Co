@@ -12,12 +12,6 @@ import {
 } from "./configuration";
 import type { MenuItem, MenuOptionGroup } from "@/features/menu/types";
 
-/**
- * The configuration engine, tested against a fixture item rather than shipped
- * data: these rules must hold for whatever options Morrow approves later, not
- * accidentally for today's catalogue.
- */
-
 const SIZE_GROUP: MenuOptionGroup = {
   id: "size",
   label: "Size",
@@ -82,7 +76,6 @@ describe("configuration engine", () => {
   it("adds integer-cent deltas without float drift", () => {
     expect(unitPriceCents(fixture, { size: "large", milk: "oat" })).toBe(660);
     expect(totalPriceCents(fixture, { size: "large" }, 3)).toBe(1800);
-    // Repeating the same sum must stay exact.
     for (let index = 0; index < 50; index += 1) {
       expect(totalPriceCents(fixture, { size: "large", milk: "oat" }, 7)).toBe(4620);
     }

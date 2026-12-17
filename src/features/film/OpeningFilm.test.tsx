@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FILM, OPENING_FADE_MS } from "./media";
 import { OpeningFilm } from "./OpeningFilm";
 
-/** Overrides matchMedia so the component sees a chosen reduced-motion setting. */
 function setReducedMotion(reduce: boolean) {
   vi.stubGlobal(
     "matchMedia",
@@ -39,7 +38,6 @@ describe("OpeningFilm", () => {
     expect(video).not.toBeNull();
     expect(video?.muted).toBe(true);
     expect(video).toHaveAttribute("playsinline");
-    // The poster is the finished cup - the title card must never flash it.
     expect(video).not.toHaveAttribute("poster");
 
     const sources = Array.from(container.querySelectorAll("video source")).map((source) => ({

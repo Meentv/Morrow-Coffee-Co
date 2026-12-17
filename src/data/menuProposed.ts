@@ -1,18 +1,3 @@
-/**
- * PROPOSED menu concepts - original products designed for the redesign.
- *
- * ── Read this before publishing anything from this file ─────────────────────
- * Every entry here is a *proposal*. None of it is on the menu today, none of
- * it has a price, and none of it can be added to a basket - by type, not by
- * convention (`priceCents: null`, `status: "proposed"`). The concepts were
- * written to complete the menu experience the brief asks for; they become
- * real products only when the owner approves the name, the recipe and the
- * price together.
- *
- * The copy follows the same voice as the verified menu: specific, plain,
- * no invented history, no unverifiable claims.
- */
-
 import type { DrinkPresentation, ProposedFamily, ProposedItem } from "@/features/menu/types";
 
 type ConceptSeed = {
@@ -35,7 +20,6 @@ type ConceptSeed = {
 };
 
 const CONCEPTS: readonly ConceptSeed[] = [
-  /* ---------- MORROW Signatures ---------- */
   {
     id: "daybreak-latte",
     name: "Daybreak Latte",
@@ -110,7 +94,6 @@ const CONCEPTS: readonly ConceptSeed[] = [
     badge: "signature concept",
   },
 
-  /* ---------- Seasonal Collection ---------- */
   {
     id: "spiced-pear-cold-brew",
     name: "Spiced Pear Cold Brew",
@@ -150,7 +133,6 @@ const CONCEPTS: readonly ConceptSeed[] = [
     seasonal: true,
   },
 
-  /* ---------- Tea & Refreshments ---------- */
   {
     id: "mint-honey-iced-tea",
     name: "Mint & Honey Iced Tea",
@@ -189,7 +171,6 @@ const CONCEPTS: readonly ConceptSeed[] = [
   },
 ];
 
-/** The proposed catalogue. Browseable, never orderable - see the file header. */
 export const PROPOSED_ITEMS: readonly ProposedItem[] = CONCEPTS.map((seed) => ({
   id: seed.id,
   name: seed.name,
@@ -206,7 +187,6 @@ export const PROPOSED_ITEMS: readonly ProposedItem[] = CONCEPTS.map((seed) => ({
   customisation: seed.customisation,
   presentation: seed.presentation,
   image: seed.image,
-  // Concept images are generated at 4:3; dimensions must match the files.
   width: 1024,
   height: 768,
   alt: seed.alt,
@@ -218,7 +198,6 @@ export function getProposedById(id: string): ProposedItem | undefined {
   return PROPOSED_ITEMS.find((item) => item.id === id);
 }
 
-/** Proposed items grouped in family order, skipping empty families. */
 export function proposedByFamily(): { family: ProposedFamily; items: ProposedItem[] }[] {
   const order: ProposedFamily[] = ["signatures", "seasonal", "tea"];
   return order

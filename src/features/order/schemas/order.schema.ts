@@ -1,14 +1,5 @@
 import { z } from "zod";
 
-/**
- * Order / checkout form.
- *
- * Preserves every original field ("First name", "Phone", "Order type", "When",
- * "Address or pickup note", "Anything else?"), and adds the validation the
- * original was missing entirely - it had no names, no ids, no required flags
- * on phone, and happily "submitted" an empty order.
- */
-
 export const ORDER_TYPES = ["Pickup from Morrow", "Local delivery"] as const;
 export const ORDER_TIMINGS = [
   "As soon as possible",
@@ -40,7 +31,6 @@ export const orderSchema = z
       .regex(/^\+?[\d\s().-]{7,20}$/, "Enter a valid phone number"),
     orderType: z.enum(ORDER_TYPES, { message: "Choose pickup or delivery" }),
     timing: z.enum(ORDER_TIMINGS, { message: "Choose when you would like it" }),
-    /** Required only for delivery - enforced below via superRefine. */
     address: z.string().trim().max(240, "Please keep the address under 240 characters"),
     notes: z.string().trim().max(600, "Please keep notes under 600 characters"),
   })

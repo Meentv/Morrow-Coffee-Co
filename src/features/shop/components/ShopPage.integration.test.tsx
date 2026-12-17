@@ -7,11 +7,6 @@ import { resetCartStore, useCartStore } from "@/features/cart/store/cart.store";
 import { formatCents } from "@/lib/currency";
 import { BEANS, variantPriceCents } from "@/data/beans";
 
-/**
- * The shop is the revenue path now, so it gets behaviour tests rather than
- * snapshot tests: choosing a variant must change what lands in the basket, and
- * the basket must carry the exact weight/grind the customer picked.
- */
 function totals() {
   return useCartStore.getState().lines;
 }
@@ -27,7 +22,6 @@ describe("shop page", () => {
 
     for (const bean of BEANS) {
       expect(screen.getByRole("heading", { name: bean.name })).toBeInTheDocument();
-      // Three tasting notes per coffee.
       for (const note of bean.notes) {
         expect(screen.getAllByText(note).length).toBeGreaterThan(0);
       }
@@ -63,7 +57,6 @@ describe("shop page", () => {
     await user.selectOptions(within(card).getByLabelText(/Grind/i), "Espresso");
 
     const expected = variantPriceCents(BEANS[0]!.basePriceCents, "500g");
-    // The card's own price updates before adding.
     expect(within(card).getAllByText(formatCents(expected)).length).toBeGreaterThan(0);
 
     await user.click(within(card).getByRole("button", { name: /Add Morrow House/i }));
@@ -105,7 +98,6 @@ describe("shop page", () => {
       expect(screen.getByRole("heading", { name: bean.name })).toBeInTheDocument();
     }
 
-    // aria-pressed reflects the toggle state for assistive tech.
     expect(screen.getByRole("button", { name: "Light" })).toHaveAttribute("aria-pressed", "true");
 
     await user.click(screen.getByRole("button", { name: "All roasts" }));
@@ -123,12 +115,8 @@ describe("shop page", () => {
     ) as HTMLElement;
     await user.click(within(card).getByRole("button", { name: /Add Night Shift/i }));
 
-    // The side panel lists the line, scoped to the basket so the product card
-    // above it cannot satisfy the assertion.
     const basket = screen.getByRole("complementary", { name: /A little table for later/i });
     await waitFor(() => {
-      // The panel renders the line name and the accessible remove-button label,
-      // so allow more than one match - the point is that the line is present.
       expect(within(basket).getAllByText(/Night Shift · 250g · Whole bean/).length).toBeGreaterThan(
         0,
       );

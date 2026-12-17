@@ -1,10 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { Skeleton } from "@/components/ui/Skeleton";
 
-/**
- * Suspense fallback for lazy route chunks. Rendered while a page's JS is in
- * flight, so the user sees the shell's structure rather than a blank flash.
- */
 export function PageLoading() {
   return (
     <Container className="py-[clamp(52px,7vw,88px)]" role="status" aria-live="polite">

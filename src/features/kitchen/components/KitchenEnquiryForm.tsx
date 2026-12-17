@@ -14,14 +14,6 @@ import { submitForm } from "@/services/form.service";
 import { toast } from "@/components/feedback/toast.store";
 import type { SubmissionReceipt } from "@/types/api";
 
-/**
- * Private-chef / kitchen enquiry.
- *
- * Preserves all five original fields. Fixes: fields are named and labelled,
- * validation exists, there is a pending state, duplicate submission is blocked
- * by `isSubmitting`, and success is announced in-page (role=status) as well as
- * via toast, then focus moves to the confirmation so keyboard users land on it.
- */
 export function KitchenEnquiryForm() {
   const [receipt, setReceipt] = useState<SubmissionReceipt | null>(null);
   const [failure, setFailure] = useState<string | null>(null);

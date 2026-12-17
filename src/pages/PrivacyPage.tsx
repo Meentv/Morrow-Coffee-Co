@@ -4,14 +4,6 @@ import { Seo } from "@/components/seo/Seo";
 import { Container, Section } from "@/components/ui/Container";
 import { PageHero } from "@/components/layout/PageHero";
 
-/**
- * `/privacy` - written from what the site actually does, not from a template.
- *
- * Every claim here maps to real behaviour: no analytics scripts, no tracking
- * cookies, no accounts, form data delivered through EmailJS, and preferences
- * kept in this browser's localStorage. If a behaviour changes, this page must
- * change with it.
- */
 export default function PrivacyPage() {
   return (
     <>
