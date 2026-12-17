@@ -196,10 +196,10 @@ export function Footer({ inert = false }: { inert?: boolean } = {}) {
           </span>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link to="/contact" className="transition-colors hover:text-cream">
+            <Link to="/privacy" className="transition-colors hover:text-cream">
               Privacy
             </Link>
-            <Link to="/contact" className="transition-colors hover:text-cream">
+            <Link to="/terms" className="transition-colors hover:text-cream">
               Terms
             </Link>
 

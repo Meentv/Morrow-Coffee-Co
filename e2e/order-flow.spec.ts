@@ -6,9 +6,9 @@ import { expect, test, type Page } from "@playwright/test";
  * Runs against the production build with the mock service layer — no real
  * payment processing and no external API.
  *
- * Reconciled by hand with the redesigned site (the sandbox this branch was
- * built in has no browser binary, so this file was NOT executed — see the
- * verification report). Three deliberate choices:
+ * Reconciled by hand with the redesigned site and executed against the
+ * production build in the Base44 sandbox (desktop + mobile Chromium). Three
+ * deliberate choices:
  *
  *  1. `reducedMotion: "reduce"` — the hero renders the film's finished-cup
  *     poster instead of playing it, so CI stays deterministic and never
@@ -27,6 +27,25 @@ async function enterSite(page: Page, path = "/") {
   await page.goto(path);
 }
 
+/**
+ * Open a top-level page from the header. The desktop nav is hidden below
+ * 900px, so a phone reaches the same links through the mobile drawer.
+ */
+async function openFromHeader(page: Page, name: string) {
+  const desktopLink = page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name, exact: true });
+  if (await desktopLink.isVisible().catch(() => false)) {
+    await desktopLink.click();
+    return;
+  }
+  await page.getByRole("button", { name: /Open navigation menu/i }).click();
+  await page
+    .getByRole("navigation", { name: "Mobile" })
+    .getByRole("link", { name, exact: true })
+    .click();
+}
+
 /** Only the catalogue's verified product cards — never the concept cards. */
 function productArticles(page: Page) {
   return page.locator('article[aria-labelledby^="item-"]');
@@ -41,10 +60,7 @@ test.describe("order flow", () => {
     );
 
     // 2. Navigate to the menu.
-    await page
-      .getByRole("navigation", { name: "Main" })
-      .getByRole("link", { name: "Menu" })
-      .click();
+    await openFromHeader(page, "Menu");
     await expect(page).toHaveURL(/\/menu$/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Take your");
 
@@ -60,16 +76,13 @@ test.describe("order flow", () => {
     // 5. Increase its quantity from the basket panel.
     const basket = page.getByRole("complementary");
     await basket.getByRole("button", { name: /Increase quantity of Honey Oat Latte/i }).click();
-    await expect(basket.getByText("$11.00")).toBeVisible();
+    // Assert the basket total itself — the line price carries the same amount,
+    // so a bare text match resolves to two elements.
+    await expect(basket.locator("b[aria-describedby='basket-total-note']")).toHaveText("$11.00");
 
-    // Cart survives a navigation (persisted, not just in memory). The
-    // cinematic entrance opens on every full load, so dismiss it again.
+    // Cart survives a navigation (persisted, not just in memory). The begin
+    // screen is skipped under reduced motion, so no dismissal is needed.
     await page.reload();
-    const introAfterReload = page.getByRole("dialog", { name: /the morrow coffee ritual/i });
-    if (await introAfterReload.isVisible().catch(() => false)) {
-      await page.keyboard.press("Escape");
-      await expect(introAfterReload).toBeHidden();
-    }
     await expect(page.getByRole("link", { name: /basket, 2 items/i })).toBeVisible();
 
     // 6. Navigate to checkout.
@@ -78,6 +91,8 @@ test.describe("order flow", () => {
 
     // 7. Complete the order form.
     await page.getByLabel(/First name/i).fill("Ada");
+    // Exact match: the footer newsletter also carries an "Email address" label.
+    await page.getByLabel("Email", { exact: true }).fill("ada@example.com");
     await page.getByLabel(/^Phone/i).fill("+234 801 234 5678");
 
     // Delivery must demand an address before it will submit.
@@ -124,12 +139,6 @@ test.describe("navigation and content", () => {
 
     for (const entry of pages) {
       await page.goto(entry.path);
-      // The entrance only exists on entry to the site; a direct deep link to a
-      // subpage still mounts it, so dismiss it the same way every time.
-      const intro = page.getByRole("dialog", { name: /the morrow coffee ritual/i });
-      if (await intro.isVisible().catch(() => false)) {
-        await page.keyboard.press("Escape");
-      }
       await expect(page).toHaveTitle(entry.title);
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     }
@@ -137,10 +146,6 @@ test.describe("navigation and content", () => {
 
   test("a proposed concept can never be added to the basket", async ({ page }) => {
     await page.goto("/menu/daybreak-latte");
-    const intro = page.getByRole("dialog", { name: /the morrow coffee ritual/i });
-    if (await intro.isVisible().catch(() => false)) {
-      await page.keyboard.press("Escape");
-    }
 
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Daybreak Latte");
     await expect(page.getByText(/Price on approval/i)).toBeVisible();
@@ -209,7 +214,8 @@ test.describe("forms", () => {
 
     await form.fill("you@email.com");
     await page.getByRole("main").getByRole("button", { name: "Subscribe" }).click();
-    await expect(page.getByText(/You’re on the list/i)).toBeVisible();
+    // The toast repeats this copy, so scope the assertion to the in-page receipt.
+    await expect(page.getByRole("main").getByText(/You’re on the list/i)).toBeVisible();
   });
 
   test("kitchen enquiry submits", async ({ page }) => {
@@ -220,7 +226,9 @@ test.describe("forms", () => {
     }
 
     await page.getByLabel(/Your name/i).fill("Ada");
-    await page.getByLabel(/Email or phone/i).fill("ada@example.com");
+    // The original's single "Email or phone" field is now split: email is
+    // required (used as Reply-To) and phone is optional.
+    await page.getByLabel("Email", { exact: true }).fill("ada@example.com");
     await page
       .getByLabel(/Tell us about it/i)
       .fill("A launch party for 40 people next month, coffee bar plus small plates.");

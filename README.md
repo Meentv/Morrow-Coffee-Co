@@ -8,7 +8,7 @@
 ![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white)
 ![Vite 7](https://img.shields.io/badge/Vite-7-646cff?logo=vite&logoColor=white)
 ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?logo=tailwindcss&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-248_passing-2f7d4f)
+![Tests](https://img.shields.io/badge/tests-257_passing-2f7d4f)
 
 </div>
 
@@ -19,9 +19,11 @@ the rebuild: a **React 19 + Vite + TypeScript** storefront with a typed menu, a 
 cart and checkout flow, a coffee shop, and a private-chef enquiry path. The original
 site is preserved byte-for-byte in [`legacy/vanilla/`](./legacy/vanilla).
 
-> **Status** — Front end complete and verified locally. Form submissions run against a
-> **mock service layer** (demo mode) until EmailJS credentials are supplied. Not
-> deployed yet; see [Deployment](#deployment).
+> **Status** — Front end complete; unit, build and end-to-end checks all pass. Form
+> submissions run against a **mock service layer** (demo mode) until EmailJS
+> credentials are supplied. Not deployed yet — the go-live and acceptance
+> checklist is in [`docs/HANDOVER.md`](./docs/HANDOVER.md); deployment steps are
+> under [Deployment](#deployment).
 
 ---
 
@@ -150,13 +152,16 @@ npm run test:e2e           # Playwright, builds + previews automatically
 
 Results from this checkout:
 
-| Check               | Result                                                                             |
-| ------------------- | ---------------------------------------------------------------------------------- |
-| `npm test`          | **25 files · 248 tests · all passing**                                             |
-| `npm run typecheck` | passes, no type errors                                                             |
-| `npm run lint`      | 0 errors, 0 warnings                                                               |
-| `npm run build`     | succeeds; largest chunk 643 kB (209 kB gzip)                                       |
-| `npm run test:e2e`  | not run here — Playwright's browser download is unavailable; the spec is committed |
+| Check               | Result                                                                      |
+| ------------------- | --------------------------------------------------------------------------- |
+| `npm test`          | **27 files · 257 tests · all passing**                                      |
+| `npm run typecheck` | passes, no type errors                                                      |
+| `npm run lint`      | 0 errors, 0 warnings                                                        |
+| `npm run build`     | succeeds; largest chunk 644 kB (209 kB gzip)                                |
+| `npm run test:e2e`  | **20 tests · desktop + Pixel 7 · all passing** against the production build |
+
+On a bare Linux container the Playwright browser also needs its system libraries:
+`npx playwright install-deps chromium`.
 
 Coverage includes the cart and cross-tab sync, money maths, form schemas, the
 verified/proposed split, search indexing, favourites, the customiser engine, and
@@ -216,6 +221,8 @@ replacement with real photography if the owner prefers.
 
 ## Project docs
 
+- [`docs/HANDOVER.md`](./docs/HANDOVER.md) — what was verified, the go-live
+  checklist, deployment runbook and the post-deploy acceptance test.
 - [`docs/MIGRATION.md`](./docs/MIGRATION.md) — page/section/component mapping, every
   original interaction, and the token translation table.
 - [`docs/MENU_PROPOSALS.md`](./docs/MENU_PROPOSALS.md) — the 8 concepts and the exact
