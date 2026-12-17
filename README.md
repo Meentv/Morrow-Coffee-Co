@@ -184,15 +184,15 @@ Set the environment variables in the host's dashboard, not in a committed file.
 
 ## Performance notes
 
-- No 3D and no entrance gate: a page is interactive as soon as its chunk lands. The
-  film is used twice, lightly — a 2.6 s wordmark opening that fades itself away once
-  per session (skippable, skipped entirely under reduced motion) and a 15 s muted hero
-  clip (~0.5 MB) that plays once and rests on its final frame.
+- No 3D and no entrance gate. The site opens with the supplied film — one 25 s
+  muted encode (~0.8 MB), played once per full page load, skippable and skipped
+  entirely under reduced motion — and the hero is the frame it stops on. There is
+  no second video and no playback controls.
 - Photography ships as WebP with a JPEG fallback (`ProductImage`), every image has
   intrinsic `width`/`height` (CLS 0), offscreen photos are `loading="lazy"`, and only
   the hero and first row are eager with `fetchpriority="high"`.
-- The hero film is a 0.5 MB muted encode over a 7 kB poster; the whole
-  `public/media` folder is 1.2 MB and the whole `public/images` folder is 2.8 MB.
+- The film is one ~0.8 MB muted encode with a 7 kB final-frame poster; the whole
+  `public/media` folder is 1.6 MB and the whole `public/images` folder is 2.8 MB.
 - `npm run build` refuses to ship any single file in `public/` over 1.5 MB
   (`scripts/check-public-size.mjs`).
 

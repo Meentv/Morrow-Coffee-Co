@@ -1,46 +1,24 @@
 /**
- * The supplied MORROW film, cut into the two moments the site actually uses.
+ * The supplied MORROW film, as the browser receives it.
  *
- * Both clips are re-encoded from `assets/source/morrow-ritual-master.mp4`
- * (854 × 480, 24 fps) with the audio track stripped, so neither is more than
- * ~0.55 MB and neither can start playing sound a visitor did not ask for:
+ * One film, one file pair: the whole 25-second take — the wordmark, the pour,
+ * the stir, the milk and the finished cup — re-encoded from
+ * `assets/source/morrow-ritual-master.mp4` with the audio track stripped
+ * (VP9 ~0.75 MB, H.264 ~0.85 MB). It is the opening screen; nothing else on the
+ * site loads a video.
  *
- *  - `opening` — 0.0–2.9 s: the film's own title card, the wordmark on black.
- *  - `hero`    — 9.2–24.6 s: water and coffee into the cup, the stir, the milk,
- *                ending on the finished latte. It plays once and holds there.
- *
- * Each poster is a frame from its clip, so a visitor who asked for reduced
- * motion — or whose browser refuses to autoplay — sees the same image the film
- * rests on rather than a black rectangle.
+ * `poster` is the film's final held frame, so the homepage hero is literally
+ * the image the opening stops on — the finished latte — and a visitor who
+ * prefers reduced motion sees that still without any video at all.
  */
 export const FILM = {
-  opening: {
-    webm: "/media/opening.webm",
-    mp4: "/media/opening.mp4",
-    posterWebp: "/media/opening-poster.webp",
-    posterJpg: "/media/opening-poster.jpg",
-    width: 854,
-    height: 480,
-  },
-  hero: {
-    webm: "/media/hero.webm",
-    mp4: "/media/hero.mp4",
-    posterWebp: "/media/hero-poster.webp",
-    posterJpg: "/media/hero-poster.jpg",
-    width: 854,
-    height: 480,
-  },
+  webm: "/media/film.webm",
+  mp4: "/media/film.mp4",
+  posterWebp: "/media/film-poster.webp",
+  posterJpg: "/media/film-poster.jpg",
+  width: 854,
+  height: 480,
 } as const;
-
-/** How long the opening holds before it starts fading (motion allowed). */
-export const OPENING_HOLD_MS = 2600;
 
 /** The opening's fade-out; also how long it stays mounted afterwards. */
 export const OPENING_FADE_MS = 700;
-
-/**
- * `sessionStorage` key: the opening is a first-impression, not a toll gate.
- * One full entry per browser session sees it; client-side navigation and
- * later reloads go straight to the page.
- */
-export const OPENING_SESSION_KEY = "morrow:opening-seen";

@@ -7,9 +7,8 @@ That is not hypothetical — it happened, and `scripts/check-public-size.mjs` no
 fails the build if it happens again.
 
 **Only the first file is used by the current site, and only through its encodes.**
-`public/media/` holds two audio-stripped cuts of it — the 2.9 s wordmark opening and
-the 15.4 s pour-to-latte hero — plus their poster frames. The master itself is never
-published.
+`public/media/film.*` is the whole film, audio stripped, and `film-poster.*` is its
+final frame — the homepage hero. The master itself is never published.
 
 - `morrow-ritual-master.mp4` — the film (854 × 480, 24 fps, 25.04 s, H.264 + AAC,
   7.9 MB): the MORROW wordmark, the pour, the stir and the finished cup in one

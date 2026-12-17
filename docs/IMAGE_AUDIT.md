@@ -190,8 +190,8 @@ rather than letting `object-cover` slice a 4:3 photo.
 - A warm branded **“photo coming soon”** placeholder if a file 404s, instead of a
   broken-image icon.
 
-The homepage hero is the supplied film (`public/media/hero.*`) resting on its own
-final frame; `coffee-hero` remains in use as cart-thumbnail imagery. See
+The homepage hero is the final frame of the supplied film
+(`public/media/film-poster.*`); the film itself plays only in the opening. See
 `docs/MIGRATION.md`.
 
 ---

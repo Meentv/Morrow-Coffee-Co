@@ -1,14 +1,13 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { HeroFilm } from "@/features/film/HeroFilm";
+import { ProductImage } from "@/features/menu/components/ProductImage";
 
 /**
  * The homepage hero.
  *
- * The words, and the film of the cup being made. The clip is a 0.5 MB muted
- * encode that plays once and rests on the finished latte; its poster is that
- * same frame, so the hero is painted immediately and stays a photograph for
- * anyone who prefers reduced motion.
+ * The words, and the frame the opening film stops on — the finished latte. The
+ * film itself plays only in the opening overlay; the hero is that last still,
+ * so there is no second video on the page and nothing to press.
  */
 export function HomeHero() {
   return (
@@ -46,7 +45,15 @@ export function HomeHero() {
           </p>
         </div>
 
-        <HeroFilm className="aspect-[16/10] w-full" />
+        <ProductImage
+          src="/media/film-poster.jpg"
+          alt="The finished latte in a white cup — the last frame of the Morrow film"
+          width={854}
+          height={480}
+          priority
+          className="aspect-[16/9] w-full rounded-card-lg shadow-card-soft"
+          sizes="(max-width: 900px) 92vw, 46vw"
+        />
       </Container>
     </section>
   );
