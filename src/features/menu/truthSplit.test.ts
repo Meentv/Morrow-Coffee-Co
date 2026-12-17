@@ -5,7 +5,7 @@ import { MENU_ITEMS } from "@/data/menu";
 import { PROPOSED_ITEMS } from "@/data/menuProposed";
 
 /**
- * The truth split — the single most important invariant in the rebuild.
+ * The truth split - the single most important invariant in the rebuild.
  *
  * Verified products carry integer prices and can be ordered. Proposed
  * concepts carry `priceCents: null` and `status: "proposed"` and can never
@@ -51,7 +51,7 @@ describe("menu truth split", () => {
   });
 
   it("keeps proposed images on the page but never as cart input", () => {
-    // Purchasable requires priceCents: number — the structural reason a
+    // Purchasable requires priceCents: number - the structural reason a
     // proposal cannot be passed to addItem. Assert the data would fail that
     // shape at runtime too.
     for (const item of PROPOSED_ITEMS) {

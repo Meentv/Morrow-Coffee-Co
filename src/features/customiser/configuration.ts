@@ -14,7 +14,7 @@
  * Rules enforced here, not in the UI:
  *  - unknown option ids are ignored rather than priced;
  *  - a required group without a valid selection makes the configuration
- *    invalid — never "valid with a surprise price";
+ *    invalid - never "valid with a surprise price";
  *  - price maths is integer cents only;
  *  - the cart id encodes every selection, so two different configurations of
  *     the same drink are two different basket lines (and the same
@@ -32,7 +32,7 @@ export type Configuration = {
 
 export const DEFAULT_CONFIGURATION: Configuration = { selections: {}, quantity: 1 };
 
-/** Pre-select the first choice of each required group — a valid starting point. */
+/** Pre-select the first choice of each required group - a valid starting point. */
 export function defaultSelections(item: MenuItem): Record<string, string> {
   const selections: Record<string, string> = {};
   for (const group of item.options ?? []) {

@@ -19,7 +19,7 @@ const item = MENU_ITEMS[0]!;
  * the card. These assertions encode that structure so a future refactor cannot
  * quietly merge the two back onto one node.
  */
-describe("MenuCard — reveal/hover transform separation", () => {
+describe("MenuCard - reveal/hover transform separation", () => {
   it("keeps the reveal transform on a different element from the card", () => {
     render(
       <MemoryRouter>

@@ -20,7 +20,7 @@ export function CartSummaryPanel({
   lines: CartLine[];
   totals: CartTotals;
   className?: string;
-  /** Compact rows (no images/steppers) — used where space is tight. */
+  /** Compact rows (no images/steppers) - used where space is tight. */
   compact?: boolean;
   /** Slot for the primary action, so the panel owns layout not behaviour. */
   children?: React.ReactNode;
@@ -40,7 +40,7 @@ export function CartSummaryPanel({
       {lines.length === 0 ? (
         <div className="py-5">
           <p className="text-[12.5px] leading-relaxed text-muted-strong italic">
-            Your basket is empty — add something good from the menu.
+            Your basket is empty. Add something good from the menu.
           </p>
           <Link
             to="/menu"

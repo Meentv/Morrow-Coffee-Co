@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 /**
  * Tracks whether a product has been added to the basket recently, for the
- * short "Added ✓" confirmation on the card itself.
+ * short "Added" confirmation on the card itself.
  *
  * A toast alone is not enough feedback for a control the user's pointer is
  * still resting on; the card also confirms inline. The flag clears on a timer

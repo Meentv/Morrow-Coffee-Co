@@ -19,11 +19,11 @@ import {
 } from "@/features/menu/types";
 
 /**
- * `/menu/:itemId` — one product, one truth.
+ * `/menu/:itemId` - one product, one truth.
  *
  * Verified items get the full order path: the customiser, a real price, a
  * real add-to-basket. Proposed concepts get the concept sheet: flavour,
- * ingredients, preparation, the honest banner — and no price, no cart, no
+ * ingredients, preparation, the honest banner - and no price, no cart, no
  * pretending. Unknown ids redirect to the menu rather than rendering a
  * half-empty page.
  */
@@ -43,7 +43,7 @@ export default function MenuItemDetailPage() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Verified — orderable                                               */
+/* Verified - orderable                                               */
 /* ------------------------------------------------------------------ */
 
 function VerifiedDetail({ item }: { item: NonNullable<ReturnType<typeof getMenuItemById>> }) {
@@ -100,7 +100,7 @@ function VerifiedDetail({ item }: { item: NonNullable<ReturnType<typeof getMenuI
 
               {/* Honest about what we do NOT publish: no invented allergens. */}
               <p className="mt-7 rounded-card border border-dashed border-line bg-cream-2/60 px-4 py-3.5 text-[12.5px] leading-relaxed text-muted-strong">
-                Allergen and dietary information isn&rsquo;t published on the site yet — ask at the
+                Allergen and dietary information isn&rsquo;t published on the site yet. Ask at the
                 counter or{" "}
                 <Link to="/contact" className="border-b border-line font-semibold text-espresso">
                   send a note
@@ -140,14 +140,14 @@ function VerifiedDetail({ item }: { item: NonNullable<ReturnType<typeof getMenuI
 }
 
 /* ------------------------------------------------------------------ */
-/* Proposed — concept sheet                                           */
+/* Proposed - concept sheet                                           */
 /* ------------------------------------------------------------------ */
 
 function ConceptDetail({ item }: { item: NonNullable<ReturnType<typeof getProposedById>> }) {
   return (
     <>
       <Seo
-        title={`${item.name} — concept`}
+        title={`${item.name}: concept`}
         description={`${item.name} is a proposed Morrow drink. ${item.tagline} Not yet on the menu.`}
         path={`/menu/${item.id}`}
       />
@@ -178,10 +178,10 @@ function ConceptDetail({ item }: { item: NonNullable<ReturnType<typeof getPropos
 
             <div>
               <div className="rounded-card border border-dashed border-gold/70 bg-ivory px-5 py-4">
-                <p className="spec-label text-gold-ink">proposed · not on the menu</p>
+                <p className="spec-label text-gold-ink">proposed</p>
                 <p className="mt-2 text-[13px] leading-[1.7] text-muted-strong">
-                  This drink doesn&rsquo;t exist yet. It can&rsquo;t be ordered, priced or promised
-                  — it becomes real only if Morrow approves the recipe and the price.
+                  A recipe in development. It becomes real once Morrow approves the recipe and sets
+                  the price.
                 </p>
               </div>
 
@@ -232,7 +232,7 @@ function ConceptDetail({ item }: { item: NonNullable<ReturnType<typeof getPropos
 
               <div className="mt-7 flex flex-wrap items-center gap-5">
                 <span className="text-[13px] font-semibold text-muted-strong">
-                  Price on approval — not for sale
+                  Price on approval, not for sale
                 </span>
                 <Link
                   to="/contact"

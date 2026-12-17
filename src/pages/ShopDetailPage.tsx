@@ -11,12 +11,12 @@ import { BEANS, getBeanBySlug } from "@/data/beans";
 import { formatCents } from "@/lib/currency";
 
 /**
- * `/shop/:slug` — one coffee, whole story.
+ * `/shop/:slug` - one coffee, whole story.
  *
  * The grid card already carries the full spec, so this page earns its length
  * with the parts a bag page actually needs: the story behind the roast, the
  * tasting notes at size, the brew guidance we can honestly give (only what the
- * data supports), and the same buy panel the card uses — one implementation,
+ * data supports), and the same buy panel the card uses - one implementation,
  * two placements.
  */
 export default function ShopDetailPage() {
@@ -30,7 +30,7 @@ export default function ShopDetailPage() {
   return (
     <>
       <Seo
-        title={`${bean.name} — coffee`}
+        title={`${bean.name} · coffee`}
         description={`${bean.tagline} ${bean.notes.join(", ")}. Roasted ${bean.roast.toLowerCase()}, ${bean.origin}.`}
         path={`/shop/${bean.slug}`}
       />
@@ -124,7 +124,7 @@ export default function ShopDetailPage() {
                 </div>
                 <p className="mt-4 text-[12.5px] leading-relaxed text-muted-strong">
                   Ground to order and bagged the same day it ships. Prices update with the bag size
-                  you pick — no surprises at checkout.
+                  you pick. No surprises at checkout.
                 </p>
               </div>
             </div>

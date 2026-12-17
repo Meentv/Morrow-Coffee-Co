@@ -1,7 +1,7 @@
 /**
  * Site-wide configuration.
  *
- * The production domain is intentionally a placeholder — the brief says not to
+ * The production domain is intentionally a placeholder - the brief says not to
  * invent one. Set VITE_SITE_URL in .env to switch canonical URLs and OG tags
  * from the placeholder to the real origin.
  */
@@ -11,7 +11,7 @@ export const SITE = {
   shortName: "Morrow",
   tagline: "Good coffee, made human",
   description:
-    "Morrow Coffee Co. — warm coffee, thoughtful food, and a kitchen worth gathering around.",
+    "Morrow Coffee Co. Warm coffee, thoughtful food, and a kitchen worth gathering around.",
   /** Placeholder until the real domain is supplied. */
   url: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "") ?? "",
   /** 1200×630 share card, cropped from a supplied photo. See docs/IMAGE_AUDIT.md. */
@@ -24,7 +24,7 @@ export const SITE = {
 export const CONTACT = {
   address: "14 Morrow Lane, somewhere warm",
   hours: "Monday–Sunday · 7am–8pm",
-  hoursShort: "Open daily · 7am — 8pm",
+  hoursShort: "Open daily · 7am to 8pm",
   phone: "+1 234 567 890",
   phoneHref: "tel:+1234567890",
   email: "hello@morrowcoffee.co",
@@ -42,7 +42,7 @@ export const NAV_LINKS = [
 ] as const;
 
 /**
- * Cart limits — guard rails so a persisted/stale localStorage payload or a
+ * Cart limits - guard rails so a persisted/stale localStorage payload or a
  * stuck auto-increment can never produce a nonsense quantity.
  */
 export const CART_LIMITS = {

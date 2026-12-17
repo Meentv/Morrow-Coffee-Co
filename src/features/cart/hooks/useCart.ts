@@ -17,7 +17,7 @@ type CartApi = {
  * One hook for components that need the basket.
  *
  * IMPORTANT: subscribe to `lines` (a stable array reference) and derive totals
- * with `useMemo` — do *not* return a freshly-built totals object from the
+ * with `useMemo` - do *not* return a freshly-built totals object from the
  * selector. A selector that allocates on every call makes the store's
  * equality check fail forever, which is an infinite render loop (this actually
  * happened during development; the integration tests caught it).

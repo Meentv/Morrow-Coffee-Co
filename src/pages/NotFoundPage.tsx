@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
-/** The original site had no 404 — a bad URL simply showed the host's error. */
+/** The original site had no 404 - a bad URL simply showed the host's error. */
 export default function NotFoundPage() {
   return (
     <>

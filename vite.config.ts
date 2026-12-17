@@ -36,7 +36,7 @@ export default defineConfig({
      * An earlier hand-written `manualChunks` grouped "anything three-ish" into
      * one chunk. Because Vite's `__vitePreload` helper lives in a module that
      * is only reachable from lazy routes, grouping it against Three.js made the
-     * *entry* statically import the 940 kB 3D chunk just to get the helper — a
+     * *entry* statically import the 940 kB 3D chunk just to get the helper - a
      * modulepreload on every page, exactly the opposite of the goal.
      *
      * Rollup's automatic splitting already isolates the 3D graph correctly:

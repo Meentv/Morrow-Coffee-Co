@@ -5,7 +5,7 @@ import { Container, Section } from "@/components/ui/Container";
 import { PageHero } from "@/components/layout/PageHero";
 
 /**
- * `/privacy` — written from what the site actually does, not from a template.
+ * `/privacy` - written from what the site actually does, not from a template.
  *
  * Every claim here maps to real behaviour: no analytics scripts, no tracking
  * cookies, no accounts, form data delivered through EmailJS, and preferences
@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     <>
       <Seo
         title="Privacy"
-        description="How Morrow Coffee Co. handles your information — what we collect, what we don't, and your rights."
+        description="How Morrow Coffee Co. handles your information: what we collect, what we don't, and your rights."
         path="/privacy"
       />
 
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
               <p>
                 Nothing, in the usual sense. There are no accounts, no tracking cookies and no
                 analytics scripts on this site. We don&rsquo;t build profiles of visitors and we
-                don&rsquo;t sell or share information about you — there is no information about you
+                don&rsquo;t sell or share information about you. There is no information about you
                 to sell.
               </p>
             </section>
@@ -61,7 +61,7 @@ export default function PrivacyPage() {
                 you type: your name, your email address and your message (plus your phone number if
                 you give one). Those messages are delivered to Morrow through EmailJS, a
                 form-delivery service, and are used only to answer you. The newsletter form
-                currently runs in demo mode — until a mailing list is connected, subscribing sends
+                currently runs in demo mode. Until a mailing list is connected, subscribing sends
                 nothing anywhere.
               </p>
             </section>
@@ -84,7 +84,7 @@ export default function PrivacyPage() {
               </h2>
               <p>
                 The site prepares an order request; it does not process payments. When you place an
-                order, the details you provide are used to prepare and confirm that order — see the{" "}
+                order, the details you provide are used to prepare and confirm that order. See the{" "}
                 <Link to="/terms" className="border-b border-line font-semibold text-espresso">
                   terms of service
                 </Link>{" "}

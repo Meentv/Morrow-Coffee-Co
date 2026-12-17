@@ -1,5 +1,5 @@
 /**
- * Retail coffee — the beans we sell by the bag.
+ * Retail coffee - the beans we sell by the bag.
  *
  * Every product is a single coffee with one or more purchasable variants. A
  * variant is a weight option; a grind choice is applied to it without changing
@@ -49,7 +49,7 @@ export type BeanProduct = {
   region: string;
   process: string;
   roast: RoastLevel;
-  /** Tasting notes — three words, the way a bag would list them. */
+  /** Tasting notes - three words, the way a bag would list them. */
   notes: readonly [string, string, string];
   description: string;
   image: string;
@@ -74,7 +74,7 @@ export const WEIGHT_GRAMS: Record<WeightOption, number> = {
 };
 
 /**
- * Bigger bags are cheaper per gram — 500g is 1.85× the 250g price rather than
+ * Bigger bags are cheaper per gram - 500g is 1.85× the 250g price rather than
  * 2×, and 1kg is 3.4×. Rounded to whole cents so the arithmetic stays exact.
  */
 export function variantPriceCents(basePriceCents: number, weight: WeightOption): number {
@@ -107,7 +107,7 @@ export function variantsFor(bean: BeanProduct): BeanVariant[] {
 
 /**
  * The basket id for one exact purchase. The grind is part of the id because a
- * bag ground for espresso is not interchangeable with a bag left whole — they
+ * bag ground for espresso is not interchangeable with a bag left whole - they
  * must be separate lines, not the same line twice.
  */
 export function basketIdFor(bean: BeanProduct, weight: WeightOption, grind: GrindOption): string {
@@ -230,7 +230,7 @@ export function getBeanBySlug(slug: string): BeanProduct | undefined {
 
 export const FEATURED_BEANS: readonly BeanProduct[] = BEANS.filter((bean) => bean.featured);
 
-/** Price per 100g, in cents — used for the honest "value per gram" line. */
+/** Price per 100g, in cents - used for the honest "value per gram" line. */
 export function pricePer100g(priceCents: number, grams: number): number {
   return Math.round((priceCents / grams) * 100);
 }

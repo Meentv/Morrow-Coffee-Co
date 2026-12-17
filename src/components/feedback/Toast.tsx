@@ -1,8 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import { useToastStore } from "./toast.store";
 import type { Toast, ToastVariant } from "./toast.store";
+import { IconCheck, IconSpark } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 const VARIANT_STYLES: Record<ToastVariant, string> = {
@@ -11,10 +12,10 @@ const VARIANT_STYLES: Record<ToastVariant, string> = {
   info: "bg-espresso-2 text-cream",
 };
 
-const VARIANT_ICON: Record<ToastVariant, string> = {
-  success: "✓",
+const VARIANT_ICON: Record<ToastVariant, ReactNode> = {
+  success: <IconCheck className="size-3" />,
   error: "!",
-  info: "✦",
+  info: <IconSpark className="size-3" />,
 };
 
 function ToastItem({ toast }: { toast: Toast }) {

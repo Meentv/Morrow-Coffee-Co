@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 /**
  * Playwright configuration.
  *
- * The E2E spec targets the real app against the mock service layer — no payment
+ * The E2E spec targets the real app against the mock service layer - no payment
  * provider, no external API. `npm run test:e2e:install` downloads Chromium the
  * first time.
  */

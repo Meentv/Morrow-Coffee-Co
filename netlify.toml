@@ -1,4 +1,4 @@
-# Netlify configuration — SPA routing + long-lived asset caching.
+# Netlify configuration - SPA routing + long-lived asset caching.
 [build]
   command = "npm run build"
   publish = "dist"

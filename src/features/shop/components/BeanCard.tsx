@@ -13,7 +13,7 @@ import { variantPriceCents, type BeanProduct } from "@/data/beans";
  * The variant choice (weight + grind) happens inline on the card rather than on
  * a separate product page, because each coffee has exactly two meaningful
  * choices and a full page would be four clicks deep for a $19 purchase. The
- * card still shows the full spec — origin, process, roast, tasting notes —
+ * card still shows the full spec - origin, process, roast, tasting notes -
  * because that is what makes the purchase feel informed rather than impulsive.
  *
  * Accessibility:
@@ -87,7 +87,7 @@ export function BeanCard({ bean, index = 0 }: { bean: BeanProduct; index?: numbe
           {bean.tagline}
         </p>
 
-        {/* Tasting notes as three quiet pills — the way a bag lists them. */}
+        {/* Tasting notes as three quiet pills - the way a bag lists them. */}
         <ul className="mt-3 flex flex-wrap gap-1.5">
           {bean.notes.map((note) => (
             <li

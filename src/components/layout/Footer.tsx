@@ -9,7 +9,7 @@ import { CONTACT, SITE } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 /**
- * Site footer — rebuilt around the Sodaworks gooey-footer reference.
+ * Site footer - rebuilt around the Sodaworks gooey-footer reference.
  *
  * Structure follows the reference's four-part rhythm because it's a good one:
  * a masthead (brand + back to top), an oversized headline paired with the
@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
  *
  * 1. **The motion toggle lives in the legal bar** and drives `aria-pressed`. The
  *    goo animation loops forever, so WCAG 2.2.2 requires a pause mechanism. Note
- *    it pauses the *bubbles only* — it does not claim to stop the whole page.
+ *    it pauses the *bubbles only* - it does not claim to stop the whole page.
  * 2. **The signup uses the real newsletter form**, not a fake submit that always
  *    says "You're in". This one shows demo mode honestly and surfaces real
  *    failures.
@@ -65,7 +65,7 @@ const DIRECTORY: readonly FooterColumn[] = [
 
 export function Footer({ inert = false }: { inert?: boolean } = {}) {
   /**
-   * Motion starts from the visitor's OS preference — if they've asked for
+   * Motion starts from the visitor's OS preference - if they've asked for
    * reduced motion, the bubbles are already still and the control already reads
    * "Play motion". See useMotionSwitch for why this isn't a useEffect+useState.
    */
@@ -86,7 +86,7 @@ export function Footer({ inert = false }: { inert?: boolean } = {}) {
       <GooBubbles paused={paused} />
 
       <Container className="relative z-10">
-        {/* 1 — Masthead */}
+        {/* 1 - Masthead */}
         <div className="flex items-center justify-between gap-4 pt-[clamp(36px,4vw,48px)]">
           <Brand tone="light" />
 
@@ -110,7 +110,7 @@ export function Footer({ inert = false }: { inert?: boolean } = {}) {
           </a>
         </div>
 
-        {/* 2 — Headline + signup, bottom-aligned on one baseline */}
+        {/* 2 - Headline + signup, bottom-aligned on one baseline */}
         <div className="grid gap-8 border-b border-cream/15 py-[clamp(36px,4vw,56px)] min-[820px]:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] min-[820px]:items-end min-[820px]:gap-14">
           <h2 className="m-0 text-[clamp(3.2rem,10vw,8.5rem)] display-tight">
             Stay for
@@ -120,18 +120,18 @@ export function Footer({ inert = false }: { inert?: boolean } = {}) {
           <div>
             <p className="mb-5 max-w-[38ch] text-[15px] leading-[1.55] text-cream/70">
               <strong className="font-medium text-cream">The Morrow letter.</strong> New lots,
-              tasting notes and kitchen dates — roughly once a month, never more.
+              tasting notes and kitchen dates, roughly once a month, never more.
             </p>
             <NewsletterForm variant="footer" />
           </div>
         </div>
 
-        {/* 3 — Directory */}
+        {/* 3 - Directory */}
         <nav
           aria-label="Footer"
           className="grid grid-cols-1 border-b border-cream/15 min-[1000px]:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] sm:grid-cols-2"
         >
-          {/* Visit card — the one column with real business facts in it. */}
+          {/* Visit card - the one column with real business facts in it. */}
           <div className="border-b border-cream/15 py-9 min-[1000px]:col-span-1 min-[1000px]:border-r min-[1000px]:border-b-0 min-[1000px]:pr-8 sm:col-span-2">
             <h3 className="mb-4 text-[11px] font-bold tracking-[0.14em] text-gold uppercase">
               Visit Morrow
@@ -189,7 +189,7 @@ export function Footer({ inert = false }: { inert?: boolean } = {}) {
           ))}
         </nav>
 
-        {/* 4 — Legal bar, including the motion control */}
+        {/* 4 - Legal bar, including the motion control */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-[18px] pb-7 text-[13px] text-cream/60">
           <span>
             © {new Date().getFullYear()} {SITE.name}

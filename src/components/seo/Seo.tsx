@@ -52,7 +52,7 @@ function upsertLink(rel: string, href: string): void {
 
 export function Seo({ title, description, path, image, noIndex = false }: SeoProps) {
   useEffect(() => {
-    const fullTitle = title.includes(SITE.name) ? title : `${title} — ${SITE.name}`;
+    const fullTitle = title.includes(SITE.name) ? title : `${title} · ${SITE.name}`;
     const canonical = SITE.url ? `${SITE.url}${path === "/" ? "/" : path}` : "";
     const absoluteImage = (image ?? SITE.ogImage).startsWith("http")
       ? (image ?? SITE.ogImage)
@@ -79,7 +79,7 @@ export function Seo({ title, description, path, image, noIndex = false }: SeoPro
     upsertMeta("name", "twitter:description", description);
     upsertMeta("name", "twitter:image", absoluteImage);
 
-    // Canonical is only emitted when a real origin is configured — the brief
+    // Canonical is only emitted when a real origin is configured - the brief
     // says not to invent a domain, and a canonical pointing at a placeholder
     // host would be actively harmful.
     if (canonical) upsertLink("canonical", canonical);

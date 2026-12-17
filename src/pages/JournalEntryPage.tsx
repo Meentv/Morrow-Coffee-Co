@@ -10,11 +10,11 @@ import { getMenuItemById } from "@/data/menu";
 import { formatCents } from "@/lib/currency";
 
 /**
- * `/journal/:slug` — a single article.
+ * `/journal/:slug` - a single article.
  *
  * Unknown slugs redirect to the index rather than rendering an empty shell.
  * The related-product link only renders when the entry declares one and the
- * product actually exists — a broken "read more" link would be worse than no
+ * product actually exists - a broken "read more" link would be worse than no
  * link at all.
  */
 export default function JournalEntryPage() {

@@ -38,7 +38,7 @@ export function useCartSync(): void {
 
         useCartStore.getState().replaceAll(lines, updatedAt);
       } catch {
-        // Corrupt payload from another tab — ignore rather than clobber good state.
+        // Corrupt payload from another tab - ignore rather than clobber good state.
       }
     };
 

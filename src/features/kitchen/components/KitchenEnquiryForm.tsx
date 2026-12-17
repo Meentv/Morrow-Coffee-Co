@@ -115,7 +115,7 @@ export function KitchenEnquiryForm() {
             />
             <TextField
               label="Phone"
-              placeholder="Optional — for the day of the event"
+              placeholder="Optional, for the day of the event"
               type="tel"
               inputMode="tel"
               autoComplete="tel"

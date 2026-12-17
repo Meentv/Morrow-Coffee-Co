@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-/** Small uppercase label with a gold dot — used above every section heading. */
+/** Small uppercase label with a gold dot - used above every section heading. */
 export function Eyebrow({
   children,
   tone = "default",

@@ -15,7 +15,7 @@ beforeEach(() => {
 
 /**
  * The catalogue's product cards only. The page also renders proposed-concept
- * articles (`aria-labelledby^="concept-"`) below the catalogue — those are a
+ * articles (`aria-labelledby^="concept-"`) below the catalogue - those are a
  * different species on purpose and are asserted separately.
  */
 const productCards = () =>
@@ -200,6 +200,6 @@ describe("menu page: cart interactions", () => {
     await user.click(screen.getByRole("button", { name: /Continue order/i }));
 
     const messages = useToastStore.getState().toasts.map((toast) => toast.message);
-    expect(messages).toContain("Your basket is empty — add something first ☕");
+    expect(messages).toContain("Your basket is empty. Add something first.");
   });
 });

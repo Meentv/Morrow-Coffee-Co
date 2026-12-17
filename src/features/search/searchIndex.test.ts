@@ -17,7 +17,7 @@ describe("smart search index", () => {
   });
 
   it("finds a drink by name and routes to its detail page", () => {
-    // "Honey Oat" is also a coffee bean — the full name must win for the
+    // "Honey Oat" is also a coffee bean - the full name must win for the
     // drink, and both must be reachable from the same query.
     const hits = searchIndex("honey oat latte");
     expect(hits[0]?.title).toBe("Honey Oat Latte");
@@ -33,7 +33,7 @@ describe("smart search index", () => {
     const hits = searchIndex("daybreak");
     expect(hits[0]?.title).toBe("Daybreak Latte");
     expect(hits[0]?.kind).toBe("concept");
-    expect(hits[0]?.subtitle).toMatch(/not on the menu/i);
+    expect(hits[0]?.subtitle).toMatch(/proposed concept/i);
   });
 
   it("finds a coffee and a journal note", () => {

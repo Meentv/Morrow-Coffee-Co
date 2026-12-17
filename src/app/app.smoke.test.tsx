@@ -20,7 +20,7 @@ beforeEach(() => {
 });
 
 describe("every route mounts and renders its content", () => {
-  it("/ — home", async () => {
+  it("/ - home", async () => {
     renderAt("/");
     // Hero headline.
     expect(
@@ -32,12 +32,12 @@ describe("every route mounts and renders its content", () => {
     expect(screen.getByRole("heading", { name: /From bean/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /more to a good/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Until the/i })).toBeInTheDocument();
-    // The homepage has two newsletter placements — the closing chapter and the
-    // gooey footer — so assert both exist rather than assuming a single field.
+    // The homepage has two newsletter placements - the closing chapter and the
+    // gooey footer - so assert both exist rather than assuming a single field.
     expect(screen.getAllByLabelText("Email address").length).toBeGreaterThanOrEqual(2);
   });
 
-  it("/menu — menu", async () => {
+  it("/menu - menu", async () => {
     renderAt("/menu");
     expect(await screen.findByRole("heading", { level: 1, name: /Take your/i })).toBeVisible();
     expect(screen.getByRole("searchbox", { name: "Search the menu" })).toBeInTheDocument();
@@ -53,7 +53,7 @@ describe("every route mounts and renders its content", () => {
     expect(screen.getByRole("heading", { name: /Ideas we/i })).toBeInTheDocument();
   });
 
-  it("/menu/honey-oat-latte — menu detail", async () => {
+  it("/menu/honey-oat-latte - menu detail", async () => {
     renderAt("/menu/honey-oat-latte");
     expect(
       await screen.findByRole("heading", { level: 1, name: /Honey Oat Latte/i }),
@@ -63,41 +63,41 @@ describe("every route mounts and renders its content", () => {
     ).toBeInTheDocument();
   });
 
-  it("/menu/daybreak-latte — proposed concept detail (no price, no cart)", async () => {
+  it("/menu/daybreak-latte - proposed concept detail (no price, no cart)", async () => {
     renderAt("/menu/daybreak-latte");
     expect(await screen.findByRole("heading", { level: 1, name: /Daybreak Latte/i })).toBeVisible();
-    expect(screen.getByText(/not on the menu/i)).toBeInTheDocument();
+    expect(screen.getByText(/recipe in development/i)).toBeInTheDocument();
     expect(screen.getByText(/Price on approval/i)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Add .* to basket/i })).not.toBeInTheDocument();
   });
 
-  it("/journal — journal index", async () => {
+  it("/journal - journal index", async () => {
     renderAt("/journal");
     expect(await screen.findByRole("heading", { level: 1, name: /Notes from/i })).toBeVisible();
     expect(screen.getAllByRole("link", { name: /min read/i }).length).toBeGreaterThanOrEqual(4);
   });
 
-  it("/journal/a-simple-way-to-brew-filter-coffee — article", async () => {
+  it("/journal/a-simple-way-to-brew-filter-coffee - article", async () => {
     renderAt("/journal/a-simple-way-to-brew-filter-coffee");
     expect(
       await screen.findByRole("heading", { level: 1, name: /A simple way to brew/i }),
     ).toBeVisible();
   });
 
-  it("/shop/first-light — coffee detail", async () => {
+  it("/shop/first-light - coffee detail", async () => {
     renderAt("/shop/first-light");
     expect(await screen.findByRole("heading", { level: 1, name: /First Light/i })).toBeVisible();
     expect(screen.getByRole("button", { name: /Add First Light/i })).toBeInTheDocument();
   });
 
-  it("/privacy and /terms — legal pages", async () => {
+  it("/privacy and /terms - legal pages", async () => {
     renderAt("/privacy");
     expect(await screen.findByRole("heading", { level: 1, name: /Privacy/i })).toBeVisible();
     renderAt("/terms");
     expect(await screen.findByRole("heading", { level: 1, name: /terms/i })).toBeVisible();
   });
 
-  it("/shop — bean shop", async () => {
+  it("/shop - bean shop", async () => {
     renderAt("/shop");
     expect(await screen.findByRole("heading", { level: 1, name: /Beans worth/i })).toBeVisible();
     // Six coffees, each rendered as an article with its own add button.
@@ -105,25 +105,25 @@ describe("every route mounts and renders its content", () => {
     expect(screen.getAllByRole("button", { name: /Add .* to basket/i }).length).toBe(6);
   });
 
-  it("/kitchen — kitchen", async () => {
+  it("/kitchen - kitchen", async () => {
     renderAt("/kitchen");
     expect(await screen.findByRole("heading", { level: 1, name: /Order a chef/i })).toBeVisible();
     expect(screen.getByRole("button", { name: /Send kitchen request/i })).toBeInTheDocument();
   });
 
-  it("/order — order", async () => {
+  it("/order - order", async () => {
     renderAt("/order");
     expect(await screen.findByRole("heading", { level: 1, name: /Let us make/i })).toBeVisible();
     expect(screen.getByRole("button", { name: /Place request/i })).toBeInTheDocument();
   });
 
-  it("/contact — contact", async () => {
+  it("/contact - contact", async () => {
     renderAt("/contact");
     expect(await screen.findByRole("heading", { level: 1, name: /There’s always/i })).toBeVisible();
     expect(screen.getByRole("button", { name: /Send enquiry/i })).toBeInTheDocument();
   });
 
-  it("/nope — 404 for unknown paths", async () => {
+  it("/nope - 404 for unknown paths", async () => {
     renderAt("/nope");
     expect(await screen.findByRole("heading", { level: 1, name: /on the menu/i })).toBeVisible();
   });
@@ -148,7 +148,7 @@ describe("document structure on every page", () => {
 describe("metadata", () => {
   it("sets a page-specific document title", async () => {
     renderAt("/menu");
-    await waitFor(() => expect(document.title).toBe("Menu — Morrow Coffee Co."));
+    await waitFor(() => expect(document.title).toBe("Menu · Morrow Coffee Co."));
   });
 
   it("writes a page-specific meta description", async () => {

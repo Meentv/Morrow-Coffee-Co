@@ -20,7 +20,7 @@ export default function ContactPage() {
     <>
       <Seo
         title="Contact"
-        description="Contact Morrow Coffee Co. — visit, enquire, book private events, or ask about wholesale."
+        description="Contact Morrow Coffee Co. Visit, enquire, book private events, or ask about wholesale."
         path="/contact"
       />
 
@@ -90,7 +90,7 @@ export default function ContactPage() {
               </>
             }
           >
-            <p>Still curious? Send the enquiry — a human will reply.</p>
+            <p>Still curious? Send the enquiry. A human will reply.</p>
           </SectionHead>
 
           <FaqAccordion entries={FAQ_ENTRIES} />

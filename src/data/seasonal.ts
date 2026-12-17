@@ -1,7 +1,7 @@
 /**
  * Seasonal drop activation.
  *
- * A single flag the site reads — turning the seasonal collection off hides
+ * A single flag the site reads - turning the seasonal collection off hides
  * the seasonal band and the seasonal concepts everywhere at once, with no
  * code changes. It never hides verified products from the main catalogue:
  * a product that is genuinely on the menu today stays orderable regardless

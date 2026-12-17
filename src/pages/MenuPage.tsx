@@ -16,6 +16,7 @@ import { CartSummaryPanel } from "@/features/cart/components/CartSummaryPanel";
 import { MENU_ITEMS } from "@/data/menu";
 import { toast } from "@/components/feedback/toast.store";
 import { Reveal } from "@/components/ui/Reveal";
+import { IconHeart } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 export default function MenuPage() {
@@ -24,7 +25,7 @@ export default function MenuPage() {
   const { items, resultCount, activeCategory, query, setCategory, setQuery, reset, isFiltered } =
     useMenuFilters(MENU_ITEMS);
 
-  // Favourites are a second, optional lens on the same catalogue — a local
+  // Favourites are a second, optional lens on the same catalogue - a local
   // list, never a server one (see the favourites store).
   const favouriteIds = useFavouritesStore((state) => state.ids);
   const [favouritesOnly, setFavouritesOnly] = useState(false);
@@ -40,7 +41,7 @@ export default function MenuPage() {
    */
   const handleContinue = () => {
     if (lines.length === 0) {
-      toast.info("Your basket is empty — add something first ☕");
+      toast.info("Your basket is empty. Add something first.");
       return;
     }
     navigate("/order");
@@ -50,7 +51,7 @@ export default function MenuPage() {
     <>
       <Seo
         title="Menu"
-        description="The Morrow Coffee Co. menu — coffee, cold drinks, kitchen plates, and bakery, made to order."
+        description="The Morrow Coffee Co. menu: coffee, cold drinks, kitchen plates, and bakery, made to order."
         path="/menu"
       />
 
@@ -63,7 +64,7 @@ export default function MenuPage() {
             <em className="display-em">pick.</em>
           </>
         }
-        lede="From a quick flat white to a long, slow breakfast — every item is made to order and served with care."
+        lede="From a quick flat white to a long, slow breakfast. Every item is made to order and served with care."
       />
 
       <Section>
@@ -115,7 +116,10 @@ export default function MenuPage() {
                           : "border-line bg-white text-espresso hover:border-gold",
                       )}
                     >
-                      ♥ Saved ({favouriteIds.length})
+                      <span className="inline-flex items-center gap-1.5">
+                        <IconHeart filled className="size-[13px]" />
+                        Saved ({favouriteIds.length})
+                      </span>
                     </button>
                   ) : null}
 
@@ -173,14 +177,14 @@ export default function MenuPage() {
             </Reveal>
           </div>
 
-          {/* Seasonal collection — only rendered while the drop is active. */}
+          {/* Seasonal collection - only rendered while the drop is active. */}
           <div className="mt-[clamp(40px,6vw,64px)]">
             <SeasonalBand />
           </div>
         </Container>
       </Section>
 
-      {/* Concept menu — proposals, clearly labelled, never orderable. */}
+      {/* Concept menu - proposals, clearly labelled, never orderable. */}
       <Section tone="cream">
         <Container>
           <ProposedConcepts />

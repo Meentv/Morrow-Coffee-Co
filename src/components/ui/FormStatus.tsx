@@ -1,4 +1,5 @@
 import type { SubmissionReceipt } from "@/types/api";
+import { IconCheck } from "@/components/ui/icons";
 
 /**
  * Inline success panel for a submitted form.
@@ -29,7 +30,9 @@ export function FormSuccess({
       className="mt-5 rounded-xl border border-success/25 bg-success/6 px-4 py-3.5"
     >
       <p className="flex items-center gap-2 text-[13.5px] font-bold text-success">
-        <span aria-hidden="true">✓</span>
+        <span aria-hidden="true">
+          <IconCheck className="size-4" />
+        </span>
         {title}
       </p>
 

@@ -34,7 +34,7 @@ export function Brand({
       <span>
         Morrow<span className="text-gold">.</span>
       </span>
-      <span className="sr-only">— home</span>
+      <span className="sr-only">, home</span>
     </Link>
   );
 }

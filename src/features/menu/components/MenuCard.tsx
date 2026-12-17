@@ -7,6 +7,7 @@ import { FavouriteButton } from "@/features/favourites/components/FavouriteButto
 import { useAddedFeedback } from "../hooks/useAddedFeedback";
 import { useCartStore } from "@/features/cart/store/cart.store";
 import { toast } from "@/components/feedback/toast.store";
+import { IconCheck } from "@/components/ui/icons";
 import { formatCents } from "@/lib/currency";
 import { CATEGORY_LABELS, type MenuItem } from "../types";
 import { cn } from "@/lib/utils";
@@ -59,7 +60,7 @@ export function MenuCard({
     >
       <div className="relative">
         {/* The photo and badges live inside the detail link; the heart sits
-            outside it — a button inside a link would be nested controls. */}
+            outside it - a button inside a link would be nested controls. */}
         <Link to={`/menu/${item.id}`} className="block" aria-labelledby={`item-${item.id}-name`}>
           <ProductImage
             src={item.image}
@@ -84,11 +85,11 @@ export function MenuCard({
           ) : null}
 
           {/* Honest flag for the two cards whose only available photo is the wrong
-              product. Visible in the UI rather than hidden — see docs/IMAGE_AUDIT.md. */}
+              product. Visible in the UI rather than hidden - see docs/IMAGE_AUDIT.md. */}
           {item.imageMismatch ? (
             <span
               className="absolute right-[11px] bottom-[11px] rounded-full border border-dashed border-cream/60 bg-white/92 px-2.5 py-1 text-[9.5px] font-bold tracking-[0.08em] text-espresso uppercase backdrop-blur-sm"
-              title="The photo for this item does not match the product yet — a correct photo has been requested."
+              title="The photo for this item does not match the product yet. A correct photo has been requested."
             >
               photo pending
             </span>
@@ -143,7 +144,7 @@ export function MenuCard({
                 aria-hidden="true"
                 className="text-[18px] leading-none font-medium"
               >
-                {added ? "✓" : "+"}
+                {added ? <IconCheck className="size-[18px]" /> : "+"}
               </motion.span>
             </AnimatePresence>
           </button>

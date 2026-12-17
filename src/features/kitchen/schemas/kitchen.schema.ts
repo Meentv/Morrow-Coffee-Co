@@ -54,7 +54,7 @@ export const kitchenSchema = z.object({
     .string()
     .trim()
     .min(1, "Tell us a little about your event")
-    .min(10, "The more context the better — at least 10 characters")
+    .min(10, "The more context the better, at least 10 characters")
     .max(2000, "Please keep this under 2000 characters"),
 });
 

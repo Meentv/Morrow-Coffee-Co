@@ -1,11 +1,12 @@
 import { isRouteErrorResponse, useRouteError, Link } from "react-router-dom";
 
 import { Container } from "@/components/ui/Container";
+import { IconSpark } from "@/components/ui/icons";
 
 /**
  * Route-level error boundary. A failed lazy chunk (common on flaky mobile
  * networks after a redeploy) shows a recoverable message with a retry, rather
- * than a blank page — which is what the original did on any JS error.
+ * than a blank page - which is what the original did on any JS error.
  */
 export function RouteError() {
   const error = useRouteError();
@@ -14,15 +15,15 @@ export function RouteError() {
     error instanceof Error && /dynamically imported module|Loading chunk/i.test(error.message);
 
   const title = isRouteErrorResponse(error)
-    ? `${error.status} — ${error.statusText}`
+    ? `${error.status}: ${error.statusText}`
     : isChunkError
       ? "That page didn’t finish loading."
       : "Something went wrong.";
 
   return (
     <Container className="py-24 text-center">
-      <p aria-hidden="true" className="text-2xl text-gold">
-        ✦
+      <p aria-hidden="true" className="text-gold">
+        <IconSpark className="mx-auto size-6" />
       </p>
       <h1 className="mt-4 text-[clamp(2rem,5vw,3rem)]">{title}</h1>
       <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-strong">

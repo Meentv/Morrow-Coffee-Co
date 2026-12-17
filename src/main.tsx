@@ -1,5 +1,5 @@
 // Self-hosted variable fonts (no Google Fonts request, no third-party FOUT).
-// Inter: upright variable weights. Fraunces: italic only — the site uses it
+// Inter: upright variable weights. Fraunces: italic only - the site uses it
 // exclusively for the `em` accent, so upright Fraunces is never shipped.
 // Both CSS files are unicode-range split, so the browser only downloads the
 // latin woff2 subset it actually renders.

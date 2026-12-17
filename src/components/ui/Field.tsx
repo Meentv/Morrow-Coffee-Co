@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
  *    against (Penzo, Wroblewski, NN/g, Baymard): tiny 11px text over a border is
  *    harder to read, and it fails at 200% zoom.
  * 2. It collided. The control kept `pt-[22px]` to leave room for the label while
- *    lifted, so in the resting state the label sat *on top of* the placeholder —
+ *    lifted, so in the resting state the label sat *on top of* the placeholder -
  *    "FIRST NAME *" over "Your name" in the same 22px band. That is unreadable,
  *    and it happened on every empty required field.
  *
@@ -240,7 +240,7 @@ export const SelectField = forwardRef<HTMLSelectElement, SelectFieldProps>(funct
               CONTROL_CLASSES,
               "cursor-pointer appearance-none pr-11",
               // A native select shows its chosen option, so vertical centring
-              // (from h-12) is exactly what's wanted — no label to dodge.
+              // (from h-12) is exactly what's wanted - no label to dodge.
               className,
             )}
             {...rest}

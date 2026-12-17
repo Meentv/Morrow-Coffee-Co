@@ -17,7 +17,7 @@ import type { SubmissionResult } from "@/types/api";
  *   VITE_EMAILJS_TEMPLATE_ID  e.g. "template_xyz987"
  *   VITE_EMAILJS_PUBLIC_KEY   e.g. "dQw4w9WgXcQ…"
  *
- * These are *publishable* keys by design — EmailJS expects them in the client.
+ * These are *publishable* keys by design - EmailJS expects them in the client.
  * They are not secrets. Do not put a private key here; there is no private key
  * in this flow at all.
  *
@@ -28,7 +28,7 @@ import type { SubmissionResult } from "@/types/api";
  * are present, the same call really sends and returns `mode: "live"`.
  *
  * Every submission is tagged with a `form_type` field so one EmailJS template
- * can serve all the site's forms — see docs/EMAIL_SETUP.md for the exact
+ * can serve all the site's forms - see docs/EMAIL_SETUP.md for the exact
  * template body to paste in the dashboard.
  * ────────────────────────────────────────────────────────────────────────────
  */
@@ -64,7 +64,7 @@ type EmailJsConfig = {
    * Where the notification lands.
    *
    * EmailJS's own template has a "To email" setting in the dashboard, so this is
-   * not strictly required — but it is passed as `to_email` on every submission
+   * not strictly required - but it is passed as `to_email` on every submission
    * so the template can interpolate `{{to_email}}` and the address lives in one
    * reviewable place in the repo rather than only inside a dashboard nobody can
    * diff. If the dashboard lists a different address, the dashboard wins; see
@@ -130,7 +130,7 @@ function toTemplateParams(
     /** Available to the template as {{to_email}}. */
     to_email: toEmail,
     /** Convenience: a prefilled subject the template can use directly. */
-    subject: `${FORM_LABELS[kind]}${options.replyName ? ` — ${options.replyName}` : ""} (${reference})`,
+    subject: `${FORM_LABELS[kind]}${options.replyName ? `, ${options.replyName}` : ""} (${reference})`,
   };
 
   for (const [key, value] of Object.entries(payload)) {
@@ -226,7 +226,7 @@ async function liveSubmit(
     }
 
     if (status === 400 || status === 412 || status === 422) {
-      // Misconfigured template or service — a deployment problem, not the
+      // Misconfigured template or service - a deployment problem, not the
       // visitor's fault, so the copy does not blame them.
       return {
         ok: false,
@@ -249,7 +249,7 @@ async function liveSubmit(
 }
 
 /**
- * Submit any of the site's forms. Never throws — always returns a result.
+ * Submit any of the site's forms. Never throws - always returns a result.
  *
  * `payload` should already be validated by a Zod schema; this layer only
  * transports it.
@@ -270,7 +270,7 @@ export async function submitForm<T extends object>(
 }
 
 /**
- * Whether the app is currently in demo mode — used to word the UI honestly.
+ * Whether the app is currently in demo mode - used to word the UI honestly.
  * True when the EmailJS identifiers are absent.
  */
 export function isDemoMode(): boolean {

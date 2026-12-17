@@ -1,5 +1,5 @@
 /* =========================================================
-   Self-hosted variable fonts — latin + latin-ext only.
+   Self-hosted variable fonts - latin + latin-ext only.
 
    The @fontsource-variable packages also ship Cyrillic, Greek and Vietnamese
    subsets. This site is English-only, so importing their default CSS pulled
@@ -12,7 +12,7 @@
    /assets, so there is no third-party request and no hardcoded machine path.
    ========================================================= */
 
-/* ---------- Inter Variable — upright, all weights ---------- */
+/* ---------- Inter Variable - upright, all weights ---------- */
 @font-face {
   font-family: "Inter Variable";
   font-style: normal;
@@ -38,7 +38,7 @@
     U+A720-A7FF;
 }
 
-/* ---------- Fraunces Variable — italic only (the display accent) ---------- */
+/* ---------- Fraunces Variable - italic only (the display accent) ---------- */
 @font-face {
   font-family: "Fraunces Variable";
   font-style: italic;

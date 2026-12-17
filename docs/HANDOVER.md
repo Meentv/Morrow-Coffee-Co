@@ -4,7 +4,7 @@ Everything the site needs to go live, what has already been verified, and the
 short list of decisions only the owner can make. Written for a hand-off: work
 top to bottom, tick each box, and keep this file with the project.
 
-> **Where things stand** — the build is complete and every automated check
+> **Where things stand** - the build is complete and every automated check
 > passes in the development environment. The site is **not deployed** and is
 > **not connected to real email**: both need the owner (items 1–3 below).
 
@@ -55,13 +55,13 @@ for each decision is in [`OWNER_APPROVALS.md`](./OWNER_APPROVALS.md).
 - [ ] **`VITE_SITE_URL`.** Set it to the final origin (no trailing slash) so
       canonical URLs and absolute social images are emitted.
 - [ ] **Legal pages.** `/privacy` and `/terms` are honest drafts written from the
-      site's real behaviour — have them reviewed before launch.
+      site's real behaviour - have them reviewed before launch.
 - [ ] **Photography sign-off.** Nine AI-generated images and two product photos
-      flagged "photo pending" — accept or replace
+      flagged "photo pending" - accept or replace
       ([`IMAGE_AUDIT.md`](./IMAGE_AUDIT.md)).
 - [ ] **Menu proposals.** Approve or reject the eight concept drinks; none can be
       bought until promoted ([`MENU_PROPOSALS.md`](./MENU_PROPOSALS.md)).
-- [ ] **Newsletter list.** Optional — connect a provider or keep the honest
+- [ ] **Newsletter list.** Optional - connect a provider or keep the honest
       "nothing was sent" demo receipt.
 
 ---
@@ -76,24 +76,24 @@ npm run build      # → dist/
 npm run preview    # check the production build locally on :4173
 ```
 
-**Vercel** — `vercel.json` is committed (SPA rewrite + immutable asset caching):
+**Vercel** - `vercel.json` is committed (SPA rewrite + immutable asset caching):
 
 ```bash
 npx vercel --prod
 ```
 
-**Netlify** — `netlify.toml` is committed (`/*` → `/index.html`, 200):
+**Netlify** - `netlify.toml` is committed (`/*` → `/index.html`, 200):
 
 ```bash
 npx netlify deploy --build --prod
 ```
 
-**Any other static host** — upload `dist/` and configure a catch-all rewrite to
+**Any other static host** - upload `dist/` and configure a catch-all rewrite to
 `/index.html`. Without it, refreshing a deep link such as `/menu/honey-oat-latte`
 returns a 404 from the host.
 
 Set environment variables in the host's dashboard, never in a committed file.
-`VITE_`-prefixed values are public by design — never put a secret in one.
+`VITE_`-prefixed values are public by design - never put a secret in one.
 
 ---
 
@@ -101,23 +101,23 @@ Set environment variables in the host's dashboard, never in a committed file.
 
 Five minutes, on a phone and a desktop:
 
-1. **Home** — the film plays once, the headline and both buttons sit legibly
+1. **Home** - the film plays once, the headline and both buttons sit legibly
    over it, and the page settles on the finished cup. With reduced motion on,
    the still poster shows instead.
-2. **Menu** — filters and search work; a product card opens its detail page;
+2. **Menu** - filters and search work; a product card opens its detail page;
    a concept drink shows "Price on approval" and cannot be added.
-3. **Basket** — add two items, reload the page, and the basket is still there.
-4. **Order** — checkout blocks an empty basket; "Local delivery" demands an
+3. **Basket** - add two items, reload the page, and the basket is still there.
+4. **Order** - checkout blocks an empty basket; "Local delivery" demands an
    address; a valid request reaches the success screen. **With real EmailJS
    keys**, confirm the email actually arrives.
-5. **Kitchen / Contact** — submit each form once and confirm the receipt (and
+5. **Kitchen / Contact** - submit each form once and confirm the receipt (and
    the email, if configured).
-6. **Deep link** — open `/menu?cat=coffee` directly and refresh; it must render,
+6. **Deep link** - open `/menu?cat=coffee` directly and refresh; it must render,
    not 404.
-7. **Legal + 404** — footer Privacy/Terms open their own pages; a made-up URL
+7. **Legal + 404** - footer Privacy/Terms open their own pages; a made-up URL
    shows the site's 404.
 
-If any item fails, note the page, the device, and what you saw — that is enough
+If any item fails, note the page, the device, and what you saw - that is enough
 to reproduce it from the spec.
 
 ---
@@ -136,7 +136,7 @@ to reproduce it from the spec.
 
 Prices are stored in **cents** and formatted at render time, so `550` renders as
 `$5.50`. Business facts (hours, allergens, availability) must come from the owner
-— nothing is invented.
+- nothing is invented.
 
 ---
 

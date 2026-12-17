@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* =========================================================
-   Morrow Coffee Co. — design tokens
+   Morrow Coffee Co. - design tokens
    Ported 1:1 from the original assets/css/styles.css `:root`
    block, then exposed to Tailwind v4 via @theme so utilities
    such as bg-cream / text-espresso / rounded-card exist.
@@ -17,7 +17,7 @@
   --color-gold: #c98a45;
   --color-gold-2: #e3aa63;
   /**
-   * Text-safe gold. The brand gold (#c98a45) is only 2.87:1 on paper — fine for
+   * Text-safe gold. The brand gold (#c98a45) is only 2.87:1 on paper - fine for
    * a 14px+ decorative dot or a background, but it fails WCAG AA as small
    * uppercase label text. #94601f is the same hue, darkened to 5.23:1 on paper
    * and 4.49:1 on cream-2. Used for eyebrow labels and the menu "category" text.
@@ -31,7 +31,7 @@
 
   /* --- Derived, contrast-checked --- */
   --color-muted: rgba(42, 28, 21, 0.62);
-  --color-muted-strong: #6b5647; /* 4.6:1 on paper — replaces low-contrast muted for small text */
+  --color-muted-strong: #6b5647; /* 4.6:1 on paper - replaces low-contrast muted for small text */
   --color-line: rgba(42, 28, 21, 0.12);
   --color-line-soft: rgba(42, 28, 21, 0.07);
   --color-success: #2f7a4e;
@@ -173,7 +173,7 @@
 
 /* ---------- Shared editorial primitives ---------- */
 @layer components {
-  /* h1 <em> — the Fraunces italic accent used on every page title */
+  /* h1 <em> - the Fraunces italic accent used on every page title */
   .display-em {
     font-family: var(--font-display);
     font-style: italic;
@@ -239,7 +239,7 @@
 }
 
 /* The micro spec row used on bean cards and product panels. Uppercase, wide
-   tracking, quiet colour — the opposite of the big display type beside it. */
+   tracking, quiet colour - the opposite of the big display type beside it. */
 @utility spec-label {
   font-size: var(--text-micro);
   font-weight: 600;
@@ -254,12 +254,12 @@
 }
 
 /* =========================================================
-   Liquid glass layer — 2026 redesign
+   Liquid glass layer - 2026 redesign
    ---------------------------------------------------------
    Glass is ADDITIVE, not a repaint. The paper/cream editorial
    system stays the foundation; glass is for floating UI only
    (nav, cart drawer, modals, toasts) and for panels that sit
-   ON photography. Never for body copy on a light ground —
+   ON photography. Never for body copy on a light ground -
    coffee is tactile, and a transparent reading surface is a
    legibility tax with no visual payoff.
 
@@ -292,7 +292,7 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Glass that sits on light grounds — cream-tinted instead of white,
+/* Glass that sits on light grounds - cream-tinted instead of white,
    with a darker hairline so the edge is visible on paper. */
 @utility glass-light {
   background: rgba(255, 253, 249, 0.72);
@@ -329,7 +329,7 @@
   height: 1rem;
   background: var(--goo-color, var(--color-espresso-deep));
   filter: url("#morrow-blob");
-  /* Clip AFTER the filter so bubbles only show above the edge — otherwise the
+  /* Clip AFTER the filter so bubbles only show above the edge - otherwise the
      blurred ring leaks a faint halo inside the footer. */
   clip-path: inset(-16rem 0 0 0);
   pointer-events: none;
@@ -391,7 +391,7 @@
   color: var(--text-muted-strong);
 }
 
-/* Drop cap — editorial signal that this is a long read, not a product page. */
+/* Drop cap - editorial signal that this is a long read, not a product page. */
 .article-first::first-letter {
   float: left;
   font-family: var(--font-display);

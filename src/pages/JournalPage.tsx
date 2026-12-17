@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { journalLatest } from "@/data/journal";
 import { formatJournalDate } from "@/lib/formatDate";
 
-/** `/journal` — the article index. */
+/** `/journal` - the article index. */
 export default function JournalPage() {
   const entries = journalLatest();
 
@@ -15,7 +15,7 @@ export default function JournalPage() {
     <>
       <Seo
         title="The Journal"
-        description="Brewing guides, ingredient explainers and notes from the Morrow counter — written by us, read at your own pace."
+        description="Brewing guides, ingredient explainers and notes from the Morrow counter, written by us, read at your own pace."
         path="/journal"
       />
 
@@ -28,7 +28,7 @@ export default function JournalPage() {
             the <em className="display-em">counter.</em>
           </>
         }
-        lede="No newsletters masquerading as essays — just brewing guides, ingredient explainers, and the occasional defence of taking your time."
+        lede="No newsletters masquerading as essays. Just brewing guides, ingredient explainers, and the occasional defence of taking your time."
       />
 
       <Section>

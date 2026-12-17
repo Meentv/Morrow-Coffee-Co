@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
  *
  * Every photo shipped in `public/images/` is present twice: a `.jpg` and a
  * `.webp` derivative of the same crop (see docs/IMAGE_AUDIT.md). This renders a
- * `<picture>` so browsers that accept WebP take the lighter file — typically
- * 40–70% fewer bytes — while everything else falls back to the JPEG. The `src`
+ * `<picture>` so browsers that accept WebP take the lighter file - typically
+ * 40–70% fewer bytes - while everything else falls back to the JPEG. The `src`
  * prop therefore stays the canonical `.jpg` path and the WebP is derived, so no
  * caller has to know or care about the second file.
  *

@@ -7,13 +7,13 @@ import { PROPOSED_FAMILY_LABELS, type ProposedFamily } from "../types";
 import { PROPOSED_ITEMS } from "@/data/menuProposed";
 
 /**
- * The concept menu — every proposed product, grouped by family, behind one
+ * The concept menu - every proposed product, grouped by family, behind one
  * unmistakable notice.
  *
  * This section is the difference between "an idea on a page" and "a product
  * for sale": the notice says it in plain language, the cards repeat it on
  * every photo, and nothing here can reach the cart because no entry carries a
- * price. Remove this section and the proposals simply stop being visible —
+ * price. Remove this section and the proposals simply stop being visible -
  * the activation switch lives in `PROPOSED_ITEMS`, not in the markup.
  */
 export function ProposedConcepts({ id = "concepts" }: { id?: string }) {
@@ -41,9 +41,9 @@ export function ProposedConcepts({ id = "concepts" }: { id?: string }) {
           Ideas we&rsquo;d like your opinion on.
         </h2>
         <p className="mt-3 max-w-[62ch] text-[14px] leading-[1.75] text-muted-strong">
-          These are original drink concepts proposed for the menu — not products, not prices, not
-          orderable. Nothing here becomes real until Morrow approves the recipe and sets the price.
-          Read them, tell us what you&rsquo;d try first, and watch this space.
+          These are original drink concepts we&rsquo;re developing. Nothing here becomes real until
+          Morrow approves the recipe and sets the price. Read them, tell us what you&rsquo;d try
+          first, and watch this space.
         </p>
         <p className="mt-3 text-[13px] text-muted-strong">
           Want a say?{" "}

@@ -6,9 +6,9 @@
  *
  * Two catalogues exist and they are deliberately different types:
  *
- *  - `MenuItem` — VERIFIED. Real products with real prices, migrated from the
+ *  - `MenuItem` - VERIFIED. Real products with real prices, migrated from the
  *    original site. These can be ordered.
- *  - `ProposedItem` — PROPOSED. Original menu concepts written for the
+ *  - `ProposedItem` - PROPOSED. Original menu concepts written for the
  *    redesign, marked `status: "proposed"`, with **no price** until the owner
  *    approves one. These can be browsed and read, never ordered.
  *
@@ -48,7 +48,7 @@ export type DrinkPresentation = (typeof DRINK_PRESENTATIONS)[number];
 /**
  * An approved customisation option on a product (size, milk, …).
  *
- * No verified product declares one today — the original menu has none — so
+ * No verified product declares one today - the original menu has none - so
  * the customiser ships the engine and the rendering, and the data fills in
  * the moment the owner approves real options with real prices. Options are
  * never invented here.
@@ -90,7 +90,7 @@ export type MenuItem = {
    * Surfaced in docs/IMAGE_AUDIT.md rather than hidden behind inaccurate alt text.
    */
   imageMismatch?: boolean;
-  /** Truth marker — every entry in MENU_ITEMS sets this explicitly. */
+  /** Truth marker - every entry in MENU_ITEMS sets this explicitly. */
   status: "verified";
   /** Drink family; omitted (none) for food. */
   presentation?: DrinkPresentation;
@@ -98,7 +98,7 @@ export type MenuItem = {
   seasonal?: boolean;
   /** Short editorial line used on the product page. */
   tagline?: string;
-  /** Approved customisation options — none exist yet; see MenuOptionGroup. */
+  /** Approved customisation options - none exist yet; see MenuOptionGroup. */
   options?: readonly MenuOptionGroup[];
 };
 
@@ -120,7 +120,7 @@ export type ProposedItem = {
   /** Family groups the concept menu; category keeps it filter-compatible. */
   family: ProposedFamily;
   category: MenuCategory;
-  /** Always null — a price exists only after the owner approves one. */
+  /** Always null - a price exists only after the owner approves one. */
   priceCents: null;
   status: "proposed";
   tagline: string;
@@ -141,7 +141,7 @@ export type ProposedItem = {
 
 export type CatalogueEntry = MenuItem | ProposedItem;
 
-/** Type guard for the two catalogues — the cart only ever sees MenuItem. */
+/** Type guard for the two catalogues - the cart only ever sees MenuItem. */
 export function isProposed(entry: CatalogueEntry): entry is ProposedItem {
   return entry.status === "proposed";
 }

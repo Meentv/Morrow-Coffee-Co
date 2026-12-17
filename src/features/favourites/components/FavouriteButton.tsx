@@ -1,4 +1,5 @@
 import { useFavouritesStore } from "../store/favourites.store";
+import { IconHeart } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 /**
@@ -41,11 +42,8 @@ export function FavouriteButton({
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className={cn("leading-none", size === "sm" ? "text-[14px]" : "text-[15px]")}
-      >
-        {active ? "♥" : "♡"}
+      <span aria-hidden="true" className="leading-none">
+        <IconHeart filled={active} className={size === "sm" ? "size-[15px]" : "size-[17px]"} />
       </span>
     </button>
   );

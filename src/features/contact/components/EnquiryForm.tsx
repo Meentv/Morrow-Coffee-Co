@@ -9,7 +9,7 @@ import { submitForm } from "@/services/form.service";
 import { toast } from "@/components/feedback/toast.store";
 import type { SubmissionReceipt } from "@/types/api";
 
-/** Contact / general enquiry — all four original fields preserved. */
+/** Contact / general enquiry - all four original fields preserved. */
 export function EnquiryForm() {
   const [receipt, setReceipt] = useState<SubmissionReceipt | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
@@ -61,7 +61,7 @@ export function EnquiryForm() {
             receipt={receipt}
             businessPromise="A human will get back to you soon."
           >
-            <p>Thanks for reaching out — we read every message.</p>
+            <p>Thanks for reaching out. We read every message.</p>
           </FormSuccess>
           <button
             type="button"

@@ -1,9 +1,9 @@
 /**
- * PROPOSED menu concepts — original products designed for the redesign.
+ * PROPOSED menu concepts - original products designed for the redesign.
  *
  * ── Read this before publishing anything from this file ─────────────────────
  * Every entry here is a *proposal*. None of it is on the menu today, none of
- * it has a price, and none of it can be added to a basket — by type, not by
+ * it has a price, and none of it can be added to a basket - by type, not by
  * convention (`priceCents: null`, `status: "proposed"`). The concepts were
  * written to complete the menu experience the brief asks for; they become
  * real products only when the owner approves the name, the recipe and the
@@ -43,7 +43,7 @@ const CONCEPTS: readonly ConceptSeed[] = [
     category: "coffee",
     tagline: "The first ten minutes, poured.",
     description:
-      "A double espresso lengthened with steamed milk and a spoon of brown-butter honey — sweet, toasted, and built for the quiet start of the day.",
+      "A double espresso lengthened with steamed milk and a spoon of brown-butter honey: sweet, toasted, and built for the quiet start of the day.",
     flavour: "Toasted butter, brown sugar, soft malt.",
     ingredients: ["Double espresso", "Steamed milk of choice", "Brown-butter honey", "Sea salt"],
     preparation:
@@ -80,7 +80,7 @@ const CONCEPTS: readonly ConceptSeed[] = [
     category: "coffee",
     tagline: "Long, bright, unhurried.",
     description:
-      "Two shots opened with hot water and finished with a strip of orange peel — the long version of our espresso, for the second hour.",
+      "Two shots opened with hot water and finished with a strip of orange peel: the long version of our espresso, for the second hour.",
     flavour: "Cocoa, warm citrus oil, clean finish.",
     ingredients: ["Double espresso", "Hot water", "Orange peel"],
     preparation: "Water first, espresso poured over, peel twisted above the cup.",
@@ -102,7 +102,7 @@ const CONCEPTS: readonly ConceptSeed[] = [
     flavour: "Hot bitter, cold sweet, melting into caramel cream.",
     ingredients: ["Vanilla gelato", "Double espresso"],
     preparation: "Shot pulled to order and poured at the table.",
-    visual: "Cream clouds breaking through dark coffee — serve immediately.",
+    visual: "Cream clouds breaking through dark coffee. Serve immediately.",
     customisation: ["Extra shot"],
     presentation: "mocha",
     image: "/images/concepts/slow-affogato.jpg",
@@ -137,7 +137,7 @@ const CONCEPTS: readonly ConceptSeed[] = [
     category: "coffee",
     tagline: "Nutty, toasted, quietly strange.",
     description:
-      "Espresso with a spoon of black-sesame paste and steamed milk — savoury, roasty, and better than it sounds.",
+      "Espresso with a spoon of black-sesame paste and steamed milk: savoury, roasty, and better than it sounds.",
     flavour: "Toasted sesame, malt, dark caramel.",
     ingredients: ["Double espresso", "Black sesame paste", "Steamed milk"],
     preparation: "Paste loosened under the shot, milk poured straight through.",
@@ -189,7 +189,7 @@ const CONCEPTS: readonly ConceptSeed[] = [
   },
 ];
 
-/** The proposed catalogue. Browseable, never orderable — see the file header. */
+/** The proposed catalogue. Browseable, never orderable - see the file header. */
 export const PROPOSED_ITEMS: readonly ProposedItem[] = CONCEPTS.map((seed) => ({
   id: seed.id,
   name: seed.name,
