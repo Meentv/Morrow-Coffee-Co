@@ -151,6 +151,14 @@ describe("footer", () => {
     expect(headings).toEqual(["Visit Morrow", "Explore the menu", "Our kitchen", "Say hello"]);
   });
 
+  it("points the legal links at the real privacy and terms routes", () => {
+    setReducedMotion(false);
+    renderFooter();
+
+    expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
+    expect(screen.getByRole("link", { name: "Terms" })).toHaveAttribute("href", "/terms");
+  });
+
   it("year is computed, never hardcoded", () => {
     setReducedMotion(false);
     renderFooter();

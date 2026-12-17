@@ -5,7 +5,7 @@ merged, deployed, or published without explicit owner sign-off.
 
 | #   | Item                                       | What's waiting                                                                                                   | Where                                                  |
 | --- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| 1   | **Merge the PR**                           | Review of this branch + all gates green in CI (incl. e2e)                                                        | GitHub PR                                              |
+| 1   | **Merge the PR**                           | Review of this branch; unit, build and e2e (desktop + mobile) all pass locally — see `docs/HANDOVER.md`          | GitHub PR                                              |
 | 2   | **Deploy**                                 | Deployment target + domain decision; live experience changes                                                     | hosting                                                |
 | 3   | **8 proposed drinks**                      | Approve/reject each recipe and set its price                                                                     | `docs/MENU_PROPOSALS.md`, `src/data/menuProposed.ts`   |
 | 4   | **Seasonal drop**                          | On/off + which verified products rotate                                                                          | `src/data/seasonal.ts` (`SEASONAL_DROP.active`)        |
